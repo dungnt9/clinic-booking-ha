@@ -5,9 +5,10 @@
 A clinic appointment service that stays up when a server dies: highly available
 on-premises VMs, configured with Ansible.
 
-**Status: in development.** The load balancer, database, backup and monitoring roles pass
-their tests in containers on every push. Nothing runs on VMs yet, so the targets below
-have not been measured.
+**Status: in development.** On every push, CI builds the whole platform on six containers,
+then kills a load balancer, an application server and the primary database in turn, and
+checks that booking works again. Nothing runs on VMs yet, so the targets below have not
+been measured there.
 
 ![Booking page, with the status strip showing which server answered](docs/images/website.png)
 
