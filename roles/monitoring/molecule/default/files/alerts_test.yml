@@ -78,10 +78,11 @@ tests:
             value: 1
 
   - name: Backup older than 26 hours
-    interval: 1h
+    # Prometheus forgets a sample after five minutes, so the test data must be denser
+    interval: 1m
     input_series:
       - series: clinicup_backup_last_success_timestamp_seconds{instance="lb2"}
-        values: 0x40
+        values: 0x1800
     promql_expr_test:
       - expr: count(ALERTS{alertname="BackupTooOld", alertstate="firing"})
         eval_time: 25h
