@@ -53,3 +53,12 @@ Chỉ ghi sự cố thật đã gặp. Sự cố tạo có chủ đích ở giai
   cao nhất nên đè cả lên `localhost`, và Ansible tìm Python ở sai máy.
 - **Khắc phục:** đặt biến vào `group_vars/all`. `localhost` tự có `ansible_connection: local` ở
   mức host nên không bị ảnh hưởng.
+
+## 2026-12-26: test báo hệ thống không hồi phục sau khi tắt lb1
+
+- **Triệu chứng:** `not writable again after 120 s`, dù Keepalived đã đạt test riêng.
+- **Nguyên nhân:** biến đếm phút được tăng bên trong `$(book)`, tức là trong subshell, nên giá trị
+  mới bị mất. Mọi lần thử đặt cùng một giờ và bị từ chối với mã 409, đúng thiết kế.
+- **Khắc phục:** tăng biến ở ngoài subshell, và ghi thử khi hệ thống còn nguyên trước khi tắt máy.
+- **Bài học:** test phải chứng minh nó đạt lúc mọi thứ bình thường. Nếu không, lỗi của test trông
+  giống lỗi của hệ thống.

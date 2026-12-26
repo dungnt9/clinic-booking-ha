@@ -10,9 +10,9 @@ status() {
   curl --silent --cacert /tmp/tls.crt --output /dev/null --max-time 2 --write-out '%{http_code}' "$@" || true
 }
 
-# Every attempt books its own time, because a time can only be booked once
+# Books the time given by $minute. The caller moves it on after every attempt, because a time
+# can only be booked once and a change made inside $(book) would be lost.
 book() {
-  minute=$((minute + 1))
   status --header 'Content-Type: application/json' \
     --data "{\"patientName\":\"Test\",\"scheduledAt\":\"2031-01-01T$(printf '%02d:%02d' $((minute / 60)) $((minute % 60))):00Z\"}" \
     "$site/api/appointments"
@@ -23,6 +23,7 @@ measure() {
   local limit=$1 event=$2 started first_success='' streak=0
   started=$(date +%s%N)
   while ((streak < 5)); do
+    minute=$((minute + 1))
     if [[ $(book) == 201 ]]; then
       first_success=${first_success:-$(date +%s%N)}
       streak=$((streak + 1))
@@ -43,6 +44,9 @@ measure() {
     exit 1
   fi
 }
+
+# Proves that the test itself works before anything is broken
+measure 5 "Everything running"
 
 docker kill clinicup-lb1 >/dev/null
 measure 5 "Load balancer lb1 killed"
