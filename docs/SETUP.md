@@ -148,3 +148,15 @@ Cần trống ít nhất 7.5 GB:
 ```powershell
 [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)
 ```
+
+## 4. Khoá mở Ansible Vault
+
+Mật khẩu của hệ thống nằm trong `inventories/lab/group_vars/all/vault.yml`, đã mã hoá.
+Khoá mở nằm ở `~/.config/clinicup/vault_pass` trong WSL. **Hãy sao lưu khoá này** vào trình
+quản lý mật khẩu và không đưa vào repo.
+
+```bash
+export ANSIBLE_VAULT_PASSWORD_FILE=~/.config/clinicup/vault_pass
+ansible-vault view inventories/lab/group_vars/all/vault.yml
+ansible-vault edit inventories/lab/group_vars/all/vault.yml
+```

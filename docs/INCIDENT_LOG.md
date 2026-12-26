@@ -21,3 +21,19 @@ Chỉ ghi sự cố thật đã gặp. Sự cố tạo có chủ đích ở giai
 - **Triệu chứng:** cài collection trong WSL thất bại dù DNS vẫn hoạt động.
 - **Nguyên nhân:** mạng chậm vì đang tải ISO cùng lúc, thời gian chờ mặc định quá ngắn.
 - **Khắc phục:** thêm `--timeout 300`.
+
+## 2026-12-26: PostgreSQL báo `Destination directory .../conf.d does not exist`
+
+- **Triệu chứng:** role `postgresql` dừng khi ghi cấu hình, dù cluster đã được tạo.
+- **Nguyên nhân:** role ghi đè toàn bộ `/etc/postgresql-common/createcluster.conf`, làm mất
+  thiết lập mặc định `add_include_dir = 'conf.d'`.
+- **Khắc phục:** dùng `lineinfile` để chỉ sửa dòng `create_main_cluster`.
+- **Bài học:** không thay cả file cấu hình của gói phần mềm khi chỉ cần đổi một giá trị.
+
+## 2026-12-26: `pg_createcluster` báo `required configuration file ... does not exist`
+
+- **Triệu chứng:** primary chạy đúng, replica dừng sau khi `pg_basebackup` đã thành công.
+- **Nguyên nhân:** Ubuntu để cấu hình ở `/etc/postgresql`, ngoài thư mục dữ liệu, nên bản
+  clone không có `postgresql.conf` để `pg_createcluster` dùng lại.
+- **Khắc phục:** tạo cluster trước để có cấu hình, bỏ thư mục dữ liệu rỗng vừa tạo, rồi
+  clone. Bước bỏ thư mục chỉ chạy khi chính lần chạy đó vừa tạo ra nó.

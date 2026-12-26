@@ -9,13 +9,13 @@
 |---|---|---|
 | Máy điều khiển (WSL, Ansible) | TESTED (2026-12-26) | `ansible --version` → core 2.21.7; `ansible-lint` đạt profile production |
 | VM và mạng VMware | NOT STARTED | |
-| Ansible: inventory, role, Vault | IMPLEMENTED | Inventory và 5 role có code; Vault chưa làm |
+| Ansible: inventory, role, Vault | IMPLEMENTED | Vault mã hoá và đọc được; chưa chạy toàn bộ `site.yml` |
 | common, hardening | IMPLEMENTED | Đã lint, chưa chạy trên máy nào |
 | HAProxy | TESTED trong container (2026-12-26) | `molecule test`: idempotent, bỏ server chết; chưa chạy trên VM |
 | Keepalived, VRRP | TESTED trong container (2026-12-26) | `molecule test`: IP ảo chuyển 1 → 2 → 1; chưa đo thời gian trên VM |
 | App .NET với systemd | IMPLEMENTED | API trong container: tắt primary → `/readyz` 503; promote replica → ghi lại được, không sửa cấu hình. Role chưa chạy |
-| PostgreSQL replication | NOT STARTED | |
+| PostgreSQL replication | TESTED trong container (2026-12-26) | `molecule test`: streaming, promote, idempotent, chặn inventory cũ; chưa đo RPO/RTO trên VM |
 | Backup và restore | NOT STARTED | |
 | Prometheus, Alertmanager, Grafana | NOT STARTED | |
-| Molecule, GitHub Actions | IMPLEMENTED | Molecule 2 role đạt trên máy; xem CI trên GitHub |
+| Molecule, GitHub Actions | IMPLEMENTED | Molecule 3 role đạt trên máy; CI chạy trên mỗi lần push |
 | Điều tra sự cố, post-mortem | NOT STARTED | |
