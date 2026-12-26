@@ -6,6 +6,17 @@
     update_cache: true
     cache_valid_time: 3600
 
+- name: Install the certificate
+  ansible.builtin.copy:
+    content: "{{ haproxy_tls_certificate }}"
+    dest: /etc/haproxy/clinicup.pem
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  when: haproxy_tls_certificate | length > 0
+  notify: Reload haproxy
+
 - name: Configure HAProxy
   ansible.builtin.template:
     src: haproxy.cfg.j2

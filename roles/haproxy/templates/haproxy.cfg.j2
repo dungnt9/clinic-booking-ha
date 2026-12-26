@@ -4,6 +4,7 @@ global
     user haproxy
     group haproxy
     maxconn 2000
+    ssl-default-bind-options ssl-min-ver TLSv1.2
 
 defaults
     log global
@@ -21,6 +22,10 @@ defaults
 
 frontend web
     bind *:{{ haproxy_frontend_port }}
+{% if haproxy_tls_certificate | length > 0 %}
+    bind *:{{ haproxy_tls_port }} ssl crt /etc/haproxy/clinicup.pem alpn h2,http/1.1
+    http-request redirect scheme https code 301 unless { ssl_fc }
+{% endif %}
     default_backend app
 
 backend app

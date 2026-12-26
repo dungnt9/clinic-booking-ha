@@ -9,9 +9,15 @@ hardening_admin_sources: "{{ clinicup_admin_sources }}"
 
 # Every inbound port in the platform. A host gets the rules of its own groups.
 hardening_firewall_rules:
-  - comment: Public web traffic
+  - comment: Public web traffic, redirected to HTTPS
     group: loadbalancers
     port: "80"
+    proto: tcp
+    sources:
+      - "{{ clinicup_lab_cidr }}"
+  - comment: Public web traffic over HTTPS
+    group: loadbalancers
+    port: "443"
     proto: tcp
     sources:
       - "{{ clinicup_lab_cidr }}"

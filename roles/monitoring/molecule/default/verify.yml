@@ -13,6 +13,21 @@
       ansible.builtin.command: promtool test rules /tmp/alerts_test.yml
       changed_when: false
 
+- name: Test the optional Telegram receiver
+  hosts: all
+  gather_facts: false
+  tasks:
+    # Only checks the syntax. This file is not used, so nothing is sent.
+    - name: Render the configuration with a made-up token
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../../templates/alertmanager.yml.j2"
+        dest: /tmp/alertmanager-telegram.yml
+        mode: "0600"
+        validate: amtool check-config %s
+      vars:
+        monitoring_telegram_bot_token: "123:made-up"
+        monitoring_telegram_chat_id: 1
+
 - name: Test the running services
   hosts: all
   gather_facts: false

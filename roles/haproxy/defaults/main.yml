@@ -11,3 +11,8 @@ haproxy_backend_health_path: /readyz
 haproxy_check_interval: 2s
 haproxy_check_fall: 2
 haproxy_check_rise: 2
+
+# Certificate and private key in one PEM text, from Ansible Vault. When set, the site is
+# served over HTTPS and plain HTTP only redirects to it.
+haproxy_tls_certificate: ""
+haproxy_tls_port: 443

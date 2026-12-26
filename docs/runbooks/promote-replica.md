@@ -5,7 +5,7 @@ trò hai máy trong mọi lệnh.
 
 Mục tiêu: ghi lại được trong ≤ 10 phút (C2). Trạng thái: **chưa diễn tập trên VM**.
 
-Chạy các lệnh trong WSL, ở thư mục gốc repo. Chuẩn bị:
+Chạy các lệnh trong WSL, ở thư mục gốc repo. `curl -k` vì chứng chỉ của lab là tự ký. Chuẩn bị:
 
 ```bash
 source ~/.venvs/clinicup/bin/activate
@@ -18,7 +18,7 @@ date    # ghi lại giờ bắt đầu
 ```bash
 ansible db1 -m ping
 ansible db1 -b -m command -a "systemctl is-active postgresql@16-main"
-curl -i http://192.168.77.10/api/appointments
+curl -ki https://192.168.77.10/api/appointments
 ```
 
 - SSH được và PostgreSQL chỉ bị dừng: thử khởi động lại trước, **không promote**.
@@ -46,7 +46,7 @@ Lệnh cuối phải trả về `f`. Lưu output của lệnh đầu để tính
 App tự tìm primary mới, không cần sửa cấu hình:
 
 ```bash
-curl -i -X POST http://192.168.77.10/api/appointments \
+curl -ki -X POST https://192.168.77.10/api/appointments \
   -H 'Content-Type: application/json' \
   -d '{"patientName":"Sau failover","scheduledAt":"2027-01-05T09:00:00+07:00"}'
 date

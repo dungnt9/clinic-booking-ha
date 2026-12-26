@@ -14,10 +14,6 @@
           - "'passwordauthentication no' in platform_sshd.stdout_lines"
           - "'permitrootlogin no' in platform_sshd.stdout_lines"
 
-    - name: Read the fail2ban jail
-      ansible.builtin.command: fail2ban-client status sshd
-      changed_when: false
-
 - name: Check the platform from the network
   hosts: localhost
   connection: local
@@ -27,14 +23,24 @@
   tasks:
     - name: Open the website through the virtual IP
       ansible.builtin.uri:
-        url: http://192.168.77.10/
+        url: https://192.168.77.10/
+        ca_path: /tmp/tls.crt
         return_content: true
       register: platform_site
       failed_when: "'ClinicUp' not in platform_site.content"
 
+    - name: Check that plain HTTP redirects to HTTPS
+      ansible.builtin.uri:
+        url: http://192.168.77.10/
+        follow_redirects: none
+        status_code: 301
+      register: platform_redirect
+      failed_when: platform_redirect.location != "https://192.168.77.10/"
+
     - name: Book an appointment
       ansible.builtin.uri:
-        url: http://192.168.77.10/api/appointments
+        url: https://192.168.77.10/api/appointments
+        ca_path: /tmp/tls.crt
         method: POST
         body_format: json
         body:

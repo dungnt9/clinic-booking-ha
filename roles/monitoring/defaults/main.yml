@@ -15,3 +15,7 @@ monitoring_postgres_targets: {}
 
 # No default: must come from Ansible Vault
 monitoring_grafana_admin_password: ""
+
+# Optional. When both are set, alerts are also sent to this Telegram chat.
+monitoring_telegram_bot_token: ""
+monitoring_telegram_chat_id: ""

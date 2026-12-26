@@ -3,7 +3,7 @@ galaxy_info:
   role_name: hardening
   namespace: clinicup
   author: dungnt9
-  description: SSH, firewall, fail2ban and automatic security updates
+  description: SSH, firewall and automatic security updates
   license: MIT
   min_ansible_version: "2.20"
   platforms:

@@ -3,11 +3,11 @@
 # These are container numbers. They show that failover works, not how fast the VMs are.
 set -euo pipefail
 
-site=http://192.168.77.10
+site=https://192.168.77.10
 minute=0
 
 status() {
-  curl --silent --output /dev/null --max-time 2 --write-out '%{http_code}' "$@" || true
+  curl --silent --cacert /tmp/tls.crt --output /dev/null --max-time 2 --write-out '%{http_code}' "$@" || true
 }
 
 # Every attempt books its own time, because a time can only be booked once

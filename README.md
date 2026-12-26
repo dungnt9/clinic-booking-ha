@@ -48,11 +48,11 @@ no quorum, so automatic promotion would risk split-brain.
 | Need | Choice |
 |---|---|
 | Six servers configured the same way every time | Ansible |
-| Keep serving when an application server dies | HAProxy |
+| Keep serving when an application server dies, over HTTPS | HAProxy |
 | Keep serving when a load balancer dies | Keepalived |
 | Keep the data when the database server dies | PostgreSQL streaming replication |
 | Undo an accidental delete, which replication copies too | pgBackRest |
-| Find out before patients call | Prometheus, Alertmanager, Grafana |
+| Find out before patients call | Prometheus, Alertmanager (optional Telegram messages), Grafana |
 | Catch mistakes before they reach a server | Molecule, GitHub Actions |
 
 The application is a small React and .NET booking page. It exists to give the
@@ -66,6 +66,7 @@ infrastructure something real to protect.
 | Patroni, etcd | Automatic failover needs a third node for a quorum. The clinic accepts a ten-minute manual promotion |
 | Log aggregation | With six servers, `journalctl` is enough for now |
 | HashiCorp Vault | One operator and three passwords fit in Ansible Vault |
+| fail2ban | SSH accepts keys only and the firewall admits only known addresses, so there is nobody left to ban |
 
 ## Documentation
 

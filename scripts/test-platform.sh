@@ -45,12 +45,20 @@ start_control_node() {
     && rm /work/inventories/lab/group_vars/all/vault.yml'
 }
 
+# A throwaway certificate for the virtual IP, passed to the playbook like the real one
+create_certificate() {
+  control sh -c 'openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=clinicup-test" \
+      -addext "subjectAltName=IP:192.168.77.10" -keyout /tmp/tls.key -out /tmp/tls.crt 2>/dev/null
+    python -c "import json; pem = open(\"/tmp/tls.crt\").read() + open(\"/tmp/tls.key\").read()
+json.dump({\"vault_haproxy_tls_certificate\": pem}, open(\"/tmp/tls.json\", \"w\"))"'
+}
+
 control() {
   docker exec --workdir /work clinicup-control "$@"
 }
 
 playbook() {
-  control ansible-playbook --extra-vars @tests/platform/vars.yml "$@"
+  control ansible-playbook --extra-vars @tests/platform/vars.yml --extra-vars @/tmp/tls.json "$@"
 }
 
 trap cleanup EXIT
@@ -58,6 +66,7 @@ cleanup
 start_servers
 start_control_node
 
+create_certificate
 playbook tests/platform/prepare.yml
 playbook playbooks/site.yml
 

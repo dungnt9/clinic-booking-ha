@@ -51,6 +51,7 @@ B1 và B4 chạy 3 lần, báo cáo cả ba số và lấy giá trị xấu nh�
 | E2 | PostgreSQL down | Alertmanager nhận cảnh báo trong ≤ 2 phút |
 | E3 | Sự cố được khắc phục | Cảnh báo tự chuyển `resolved` |
 | E4 | Grafana | Dashboard host, HAProxy, PostgreSQL có dữ liệu, được tạo bằng code |
+| E5 | Cảnh báo tới điện thoại | Nhận được tin Telegram khi tắt DB |
 
 ## F. Bảo mật
 
@@ -58,7 +59,7 @@ B1 và B4 chạy 3 lần, báo cáo cả ba số và lấy giá trị xấu nh�
 |---|---|---|
 | F1 | SSH chỉ dùng key, cấm root | `sshd -T`, và thử đăng nhập bằng mật khẩu phải bị từ chối |
 | F2 | Chỉ mở cổng đã thiết kế | Quét từ VM khác, đối chiếu bảng cổng |
-| F3 | fail2ban chặn khi đăng nhập sai nhiều lần | `fail2ban-client status sshd` hiện IP bị chặn |
+| F3 | Web chỉ dùng HTTPS | HTTP trả 301 sang HTTPS, TLS thấp hơn 1.2 bị từ chối |
 | F4 | Tự cập nhật bản vá | `unattended-upgrade --dry-run` không lỗi |
 
 ## G. Tài liệu

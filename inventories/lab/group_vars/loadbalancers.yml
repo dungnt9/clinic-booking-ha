@@ -5,3 +5,5 @@ haproxy_backend_servers: >-
 keepalived_virtual_ip: "{{ clinicup_vip }}/24"
 keepalived_source_ip: "{{ ansible_host }}"
 keepalived_unicast_peers: "{{ clinicup_loadbalancer_ips | difference([ansible_host]) }}"
+
+haproxy_tls_certificate: "{{ vault_haproxy_tls_certificate }}"

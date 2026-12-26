@@ -1,16 +1,22 @@
 # {{ ansible_managed }}
 route:
-  receiver: ui
+  receiver: operator
   group_by:
     - alertname
   group_wait: 10s
   group_interval: 1m
   repeat_interval: 4h
 
-# Alerts are shown in the Alertmanager and Grafana UIs. Add a webhook or Telegram
-# receiver here to also send them out.
+{% set telegram = monitoring_telegram_bot_token | length > 0 and monitoring_telegram_chat_id | string | length > 0 %}
+# Alerts always show in the Alertmanager and Grafana pages
 receivers:
-  - name: ui
+  - name: operator
+{% if telegram %}
+    telegram_configs:
+      - bot_token: "{{ monitoring_telegram_bot_token }}"
+        chat_id: {{ monitoring_telegram_chat_id }}
+        send_resolved: true
+{% endif %}
 
 inhibit_rules:
   # A dead server explains the warnings about it. Critical alerts still get through,

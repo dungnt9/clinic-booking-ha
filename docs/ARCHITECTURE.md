@@ -23,7 +23,7 @@ DHCP của VMware chỉ cấp `.128-.254` để không đụng IP tĩnh.
 
 | Từ | Đến | Cổng | Mục đích |
 |---|---|---|---|
-| Client | VIP | 80 | Truy cập web |
+| Client | VIP | 443, 80 | Truy cập web; cổng 80 chỉ chuyển sang HTTPS |
 | lb1 ↔ lb2 | nhau | VRRP (IP protocol 112) | Bầu chọn máy giữ VIP |
 | lb1, lb2 | app1, app2 | 8080 | Proxy và health check |
 | app1, app2 | db1, db2 | 5432 | Truy vấn |
@@ -71,6 +71,15 @@ Runbook bắt buộc cô lập primary cũ (fencing) **trước** khi promote.
 Connection string khai báo cả db1 và db2, kèm yêu cầu chỉ nối vào máy cho phép
 ghi (Npgsql: `Target Session Attributes=read-write`). Sau khi promote không cần
 sửa cấu hình app.
+
+### HTTPS kết thúc tại HAProxy
+Tên bệnh nhân không được đi qua mạng dạng rõ. Hai LB dùng chung một chứng chỉ cho VIP. Chứng
+chỉ của lab là tự ký nên trình duyệt sẽ cảnh báo; môi trường thật cần chứng chỉ do CA cấp.
+Chặng từ HAProxy vào app vẫn là HTTP trong mạng nội bộ.
+
+### Không dùng fail2ban
+SSH chỉ nhận key, và ufw chỉ cho máy quản trị cùng các máy backup kết nối. Không còn ai bên
+ngoài để fail2ban chặn, nên thêm nó chỉ là thêm một thứ phải bảo trì.
 
 ### App mẫu nhỏ
 API .NET đặt lịch khám và trang web React (`app/web`). API phục vụ luôn trang web nên không
@@ -132,7 +141,7 @@ trách nhiệm.
 
 ## 6. Bí mật
 
-- Mật khẩu DB và Grafana nằm trong file mã hoá bằng Ansible Vault.
+- Mật khẩu DB, Grafana và khoá riêng của chứng chỉ HTTPS nằm trong file mã hoá bằng Ansible Vault.
 - Mật khẩu mở Vault nằm ở `~/.config/clinicup/vault_pass` trong WSL, ngoài repo.
 - SSH private key chỉ nằm trong WSL.
 

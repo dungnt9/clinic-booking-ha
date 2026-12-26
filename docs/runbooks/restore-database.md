@@ -69,7 +69,7 @@ Sai thời điểm: dừng PostgreSQL rồi lặp lại bước 4 với thời �
 
 ```bash
 ansible app -b -m service -a "name=appointments-api state=started"
-curl -i http://192.168.77.10/api/appointments
+curl -ki https://192.168.77.10/api/appointments
 ```
 
 ## 7. Tạo lại replica

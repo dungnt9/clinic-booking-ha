@@ -40,6 +40,7 @@
     group: alertmanager
     mode: "0640"
     validate: /usr/local/bin/amtool check-config %s
+  no_log: true
   notify: Restart alertmanager
 
 - name: Install the Alertmanager service
