@@ -15,7 +15,7 @@
 | Keepalived, VRRP | TESTED trong container (2026-12-26) | `molecule test`: IP ảo chuyển 1 → 2 → 1; chưa đo thời gian trên VM |
 | App .NET với systemd | IMPLEMENTED | API trong container: tắt primary → `/readyz` 503; promote replica → ghi lại được, không sửa cấu hình. Role chưa chạy |
 | PostgreSQL replication | TESTED trong container (2026-12-26) | `molecule test`: streaming, promote, idempotent, chặn inventory cũ; chưa đo RPO/RTO trên VM |
-| Backup và restore | NOT STARTED | |
+| Backup và restore | TESTED trong container (2026-12-26) | `molecule test`: xoá bảng rồi khôi phục 101/101 dòng, checksum khớp; chưa đo thời gian trên VM |
 | Prometheus, Alertmanager, Grafana | NOT STARTED | |
-| Molecule, GitHub Actions | IMPLEMENTED | Molecule 3 role đạt trên máy; CI chạy trên mỗi lần push |
+| Molecule, GitHub Actions | IMPLEMENTED | Molecule 4 role đạt trên máy; CI chạy trên mỗi lần push |
 | Điều tra sự cố, post-mortem | NOT STARTED | |
