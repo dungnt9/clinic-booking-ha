@@ -1,0 +1,29 @@
+# Secrets
+.vault_pass*
+*.pem
+*.key
+id_*
+.env
+.env.*
+!.env.example
+
+# Python / Ansible
+.venv/
+__pycache__/
+.ansible/
+.cache/
+*.retry
+
+# Virtual machines
+*.iso
+*.vmdk
+*.vmem
+
+# Build output
+bin/
+obj/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+# Linux targets need LF, even when files are edited on Windows
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
