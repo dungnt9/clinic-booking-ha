@@ -1,0 +1,21 @@
+---
+- name: Converge
+  hosts: all
+  # The primary must be ready before the replica clones it
+  serial: 1
+  pre_tasks:
+    - name: Collect the addresses of both nodes
+      ansible.builtin.setup:
+        gather_subset: network
+      delegate_to: "{{ item }}"
+      delegate_facts: true
+      loop: "{{ groups['all'] }}"
+  roles:
+    - role: postgresql
+      vars:
+        postgresql_node_addresses: >-
+          {{ groups['all'] | map('extract', hostvars, ['ansible_facts', 'default_ipv4', 'address']) | list }}
+        postgresql_app_addresses: "{{ postgresql_node_addresses }}"
+        postgresql_primary_address: "{{ hostvars['clinicup-db1']['ansible_facts']['default_ipv4']['address'] }}"
+        postgresql_schema_file: "{{ playbook_dir }}/../../../../app/database/schema.sql"
+        postgresql_schema_marker_table: appointments

@@ -1,0 +1,8 @@
+---
+- name: Configure the application servers
+  hosts: app
+  become: true
+  # One server at a time, so the other keeps serving
+  serial: 1
+  roles:
+    - role: app

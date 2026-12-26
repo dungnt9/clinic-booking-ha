@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+# TYPE  DATABASE  USER  ADDRESS  METHOD
+local all all peer
+{% for address in postgresql_app_addresses %}
+host {{ postgresql_database }} {{ postgresql_app_user }} {{ address }}/32 scram-sha-256
+{% endfor %}
+{% for address in postgresql_node_addresses %}
+host replication {{ postgresql_replication_user }} {{ address }}/32 scram-sha-256
+{% endfor %}

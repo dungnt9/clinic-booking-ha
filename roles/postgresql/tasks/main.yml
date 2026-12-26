@@ -1,0 +1,24 @@
+---
+- name: Check the required variables
+  ansible.builtin.import_tasks: assert.yml
+
+- name: Install PostgreSQL
+  ansible.builtin.import_tasks: install.yml
+
+- name: Refuse a role that contradicts the data on disk
+  ansible.builtin.import_tasks: guard.yml
+
+- name: Create the primary cluster
+  ansible.builtin.include_tasks: primary.yml
+  when: postgresql_role == 'primary'
+
+- name: Create the replica from the primary
+  ansible.builtin.include_tasks: replica.yml
+  when: postgresql_role == 'replica'
+
+- name: Configure the cluster
+  ansible.builtin.import_tasks: configure.yml
+
+- name: Create the database objects
+  ansible.builtin.include_tasks: database.yml
+  when: postgresql_role == 'primary'

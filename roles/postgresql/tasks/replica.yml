@@ -1,0 +1,31 @@
+---
+# Ubuntu keeps the configuration outside the data directory, so pg_basebackup does not
+# copy it. Creating a cluster first is what writes the files under /etc/postgresql.
+- name: Create the cluster configuration
+  ansible.builtin.command:
+    cmd: pg_createcluster {{ postgresql_version }} main
+    creates: "{{ postgresql_config_dir }}/postgresql.conf"
+  register: postgresql_new_cluster
+
+# Runs only when the task above has just created this empty directory. Existing data is
+# never deleted. Not a handler, because the clone below needs it to happen first.
+- name: Remove the empty data directory that was just created # noqa: no-handler
+  ansible.builtin.file:
+    path: "{{ postgresql_data_dir }}"
+    state: absent
+  when: postgresql_new_cluster is changed
+
+# --write-recovery-conf adds standby.signal and the connection settings for the primary
+- name: Clone the primary
+  ansible.builtin.command:
+    argv:
+      - "/usr/lib/postgresql/{{ postgresql_version }}/bin/pg_basebackup"
+      - --host={{ postgresql_primary_address }}
+      - --username={{ postgresql_replication_user }}
+      - --pgdata={{ postgresql_data_dir }}
+      - --write-recovery-conf
+      - --checkpoint=fast
+      - --no-password
+    creates: "{{ postgresql_data_dir }}/PG_VERSION"
+  become: true
+  become_user: postgres

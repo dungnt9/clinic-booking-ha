@@ -1,0 +1,3 @@
+{% for address in postgresql_node_addresses %}
+{{ address }}:5432:*:{{ postgresql_replication_user }}:{{ postgresql_replication_password }}
+{% endfor %}

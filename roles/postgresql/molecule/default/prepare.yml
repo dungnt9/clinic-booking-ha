@@ -1,0 +1,9 @@
+---
+- name: Prepare
+  hosts: all
+  tasks:
+    - name: Install the package Ansible needs to become the postgres user
+      ansible.builtin.apt:
+        name: acl
+        state: present
+        update_cache: true

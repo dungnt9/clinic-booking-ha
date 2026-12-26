@@ -1,0 +1,30 @@
+---
+- name: Install the cluster management tools
+  ansible.builtin.apt:
+    name: postgresql-common
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+# Otherwise the package creates an empty cluster, and a replica could not be cloned
+- name: Do not create a cluster automatically
+  ansible.builtin.lineinfile:
+    path: /etc/postgresql-common/createcluster.conf
+    regexp: ^#?\s*create_main_cluster\s*=
+    line: create_main_cluster = false
+
+- name: Install PostgreSQL and the Ansible driver
+  ansible.builtin.apt:
+    name:
+      - "postgresql-{{ postgresql_version }}"
+      - python3-psycopg2
+    state: present
+
+- name: Store the replication password for the postgres user
+  ansible.builtin.template:
+    src: pgpass.j2
+    dest: /var/lib/postgresql/.pgpass
+    owner: postgres
+    group: postgres
+    mode: "0600"
+  no_log: true

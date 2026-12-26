@@ -2,5 +2,11 @@
 - name: Configure every server
   ansible.builtin.import_playbook: base.yml
 
+- name: Configure the databases
+  ansible.builtin.import_playbook: database.yml
+
+- name: Configure the application servers
+  ansible.builtin.import_playbook: app.yml
+
 - name: Configure the load balancers
   ansible.builtin.import_playbook: loadbalancers.yml

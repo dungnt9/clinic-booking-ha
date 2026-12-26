@@ -1,0 +1,28 @@
+---
+- name: Write the server settings
+  ansible.builtin.template:
+    src: clinicup.conf.j2
+    dest: "{{ postgresql_config_dir }}/conf.d/clinicup.conf"
+    owner: postgres
+    group: postgres
+    mode: "0644"
+  notify: Restart postgresql
+
+- name: Write the client access rules
+  ansible.builtin.template:
+    src: pg_hba.conf.j2
+    dest: "{{ postgresql_config_dir }}/pg_hba.conf"
+    owner: postgres
+    group: postgres
+    mode: "0640"
+  notify: Reload postgresql
+
+- name: Enable PostgreSQL
+  ansible.builtin.service:
+    name: "postgresql@{{ postgresql_version }}-main"
+    state: started
+    enabled: true
+
+# The next tasks and the replica need the new settings now
+- name: Apply pending configuration changes
+  ansible.builtin.meta: flush_handlers

@@ -1,0 +1,12 @@
+---
+- name: Configure the primary database
+  hosts: database_primary
+  become: true
+  roles:
+    - role: postgresql
+
+- name: Configure the replica database
+  hosts: database_replica
+  become: true
+  roles:
+    - role: postgresql

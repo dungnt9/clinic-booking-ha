@@ -1,0 +1,21 @@
+---
+- name: Look for an existing cluster
+  ansible.builtin.stat:
+    path: "{{ postgresql_data_dir }}/PG_VERSION"
+  register: postgresql_existing_cluster
+
+- name: Look for the replica marker
+  ansible.builtin.stat:
+    path: "{{ postgresql_data_dir }}/standby.signal"
+  register: postgresql_standby_marker
+
+# After a failover the inventory is out of date until an operator updates it.
+# Continuing could create two primaries, so stop and let a person decide.
+- name: Compare the data on disk with the inventory
+  ansible.builtin.assert:
+    that: postgresql_standby_marker.stat.exists == (postgresql_role == 'replica')
+    fail_msg: >-
+      {{ inventory_hostname }} is listed as {{ postgresql_role }}, but its data directory
+      says otherwise. See docs/runbooks/promote-replica.md
+    quiet: true
+  when: postgresql_existing_cluster.stat.exists

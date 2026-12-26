@@ -1,0 +1,29 @@
+---
+postgresql_version: "16"
+postgresql_data_dir: "/var/lib/postgresql/{{ postgresql_version }}/main"
+postgresql_config_dir: "/etc/postgresql/{{ postgresql_version }}/main"
+
+# primary or replica
+postgresql_role: ""
+# Address of the primary, used by replicas
+postgresql_primary_address: ""
+
+postgresql_database: clinicup
+postgresql_app_user: clinicup
+postgresql_replication_user: replicator
+# No defaults: must come from Ansible Vault
+postgresql_app_password: ""
+postgresql_replication_password: ""
+
+# Addresses allowed to connect
+postgresql_app_addresses: []
+postgresql_node_addresses: []
+
+# SQL file applied once, when the marker table does not exist yet
+postgresql_schema_file: ""
+postgresql_schema_marker_table: ""
+
+postgresql_max_connections: 60
+postgresql_shared_buffers: 128MB
+# WAL kept so that a replica can catch up after a short outage
+postgresql_wal_keep_size: 512MB

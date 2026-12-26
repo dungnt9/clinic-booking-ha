@@ -1,0 +1,11 @@
+# {{ ansible_managed }}
+listen_addresses = '*'
+max_connections = {{ postgresql_max_connections }}
+shared_buffers = {{ postgresql_shared_buffers }}
+password_encryption = 'scram-sha-256'
+
+# Replication. Identical on both nodes, so either one can be the primary.
+wal_level = replica
+max_wal_senders = 5
+wal_keep_size = {{ postgresql_wal_keep_size }}
+hot_standby = on

@@ -1,0 +1,6 @@
+---
+# Checksums detect silent corruption and allow pg_rewind
+- name: Create an empty cluster
+  ansible.builtin.command:
+    cmd: pg_createcluster {{ postgresql_version }} main -- --data-checksums
+    creates: "{{ postgresql_data_dir }}/PG_VERSION"

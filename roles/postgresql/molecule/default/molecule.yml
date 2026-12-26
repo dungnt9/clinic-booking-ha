@@ -1,0 +1,40 @@
+---
+driver:
+  name: docker
+platforms:
+  - name: clinicup-db1
+    image: geerlingguy/docker-ubuntu2404-ansible:latest
+    pre_build_image: true
+    privileged: true
+    command: /lib/systemd/systemd
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    networks:
+      - name: clinicup-db
+  - name: clinicup-db2
+    image: geerlingguy/docker-ubuntu2404-ansible:latest
+    pre_build_image: true
+    privileged: true
+    command: /lib/systemd/systemd
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    networks:
+      - name: clinicup-db
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..
+  inventory:
+    group_vars:
+      all:
+        postgresql_app_password: molecule-only-app
+        postgresql_replication_password: molecule-only-replication
+    host_vars:
+      clinicup-db1:
+        postgresql_role: primary
+      clinicup-db2:
+        postgresql_role: replica
+verifier:
+  name: ansible

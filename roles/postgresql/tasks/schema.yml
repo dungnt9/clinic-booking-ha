@@ -1,0 +1,15 @@
+---
+- name: Check whether the schema is already there
+  community.postgresql.postgresql_query:
+    login_db: "{{ postgresql_database }}"
+    query: SELECT to_regclass(%s) IS NOT NULL AS present
+    positional_args:
+      - "public.{{ postgresql_schema_marker_table }}"
+  register: postgresql_schema
+
+- name: Apply the schema as the application user
+  community.postgresql.postgresql_query:
+    login_db: "{{ postgresql_database }}"
+    session_role: "{{ postgresql_app_user }}"
+    query: "{{ lookup('ansible.builtin.file', postgresql_schema_file) }}"
+  when: not postgresql_schema.query_result[0].present

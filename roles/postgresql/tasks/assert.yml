@@ -1,0 +1,10 @@
+---
+- name: Check the role and passwords
+  ansible.builtin.assert:
+    that:
+      - postgresql_role in ['primary', 'replica']
+      - postgresql_role == 'primary' or postgresql_primary_address | length > 0
+      - postgresql_app_password | length > 0
+      - postgresql_replication_password | length > 0
+      - postgresql_node_addresses | length > 0
+    quiet: true
