@@ -21,3 +21,4 @@
     owner: root
     group: root
     mode: "0644"
+    unsafe_writes: "{{ common_hosts_unsafe_writes }}"

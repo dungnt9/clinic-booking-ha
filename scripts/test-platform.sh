@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Runs playbooks/site.yml against six containers that use the addresses of the lab, checks
+# that a second run changes nothing, then kills servers. Needs about 4 GB of free memory
+# and dist/appointments-api.tar.gz from scripts/build-app.sh.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+repository=$(pwd -W 2>/dev/null || pwd)
+export MSYS_NO_PATHCONV=1
+
+network=clinicup-lab
+declare -A servers=([lb1]=11 [lb2]=12 [app1]=21 [app2]=22 [db1]=31 [db2]=32)
+
+cleanup() {
+  docker rm --force --volumes "${!servers[@]/#/clinicup-}" clinicup-control >/dev/null 2>&1 || true
+  docker network rm "$network" >/dev/null 2>&1 || true
+}
+
+start_servers() {
+  docker network create --subnet 192.168.77.0/24 "$network" >/dev/null
+  for name in "${!servers[@]}"; do
+    docker run --detach --name "clinicup-$name" --hostname "$name" \
+      --network "$network" --ip "192.168.77.${servers[$name]}" \
+      --privileged --cgroupns host --volume /sys/fs/cgroup:/sys/fs/cgroup:rw \
+      geerlingguy/docker-ubuntu2404-ansible:latest /lib/systemd/systemd >/dev/null
+  done
+}
+
+start_control_node() {
+  docker build --quiet --tag clinicup-test --file tests/runner/Dockerfile . >/dev/null
+  docker run --detach --name clinicup-control --network "$network" --ip 192.168.77.100 \
+    --env PYTHONWARNINGS=ignore --env ANSIBLE_FORCE_COLOR=0 \
+    --volume /var/run/docker.sock:/var/run/docker.sock \
+    --volume "$repository:/repository:ro" \
+    clinicup-test sleep infinity >/dev/null
+  # The real vault file is removed from the copy: the test has its own passwords
+  docker exec clinicup-control sh -c 'cp -r /repository /work && chmod -R go-w /work \
+    && rm /work/inventories/lab/group_vars/all/vault.yml'
+}
+
+control() {
+  docker exec --workdir /work clinicup-control "$@"
+}
+
+playbook() {
+  control ansible-playbook --extra-vars @tests/platform/vars.yml "$@"
+}
+
+trap cleanup EXIT
+cleanup
+start_servers
+start_control_node
+
+playbook tests/platform/prepare.yml
+playbook playbooks/site.yml
+
+echo "Second run: nothing may change"
+second_run=$(playbook playbooks/site.yml) || { echo "$second_run"; exit 1; }
+if grep -E 'changed=[1-9]' <<<"$second_run"; then
+  grep -B 3 '^changed:' <<<"$second_run"
+  echo "FAIL: the second run changed something"
+  exit 1
+fi
+
+playbook tests/platform/verify.yml
+docker exec clinicup-lb2 systemctl start pgbackrest-backup@full.service clinicup-backup-metrics.service
+control python tests/platform/check_dashboards.py
+control bash tests/platform/failures.sh

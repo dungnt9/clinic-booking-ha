@@ -1,0 +1,66 @@
+---
+- name: Check the security baseline
+  hosts: all
+  become: true
+  tasks:
+    - name: Read the effective SSH settings
+      ansible.builtin.command: sshd -T
+      register: platform_sshd
+      changed_when: false
+
+    - name: Check that only keys are accepted and root is refused
+      ansible.builtin.assert:
+        that:
+          - "'passwordauthentication no' in platform_sshd.stdout_lines"
+          - "'permitrootlogin no' in platform_sshd.stdout_lines"
+
+    - name: Read the fail2ban jail
+      ansible.builtin.command: fail2ban-client status sshd
+      changed_when: false
+
+- name: Check the platform from the network
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_connection: local
+  tasks:
+    - name: Open the website through the virtual IP
+      ansible.builtin.uri:
+        url: http://192.168.77.10/
+        return_content: true
+      register: platform_site
+      failed_when: "'ClinicUp' not in platform_site.content"
+
+    - name: Book an appointment
+      ansible.builtin.uri:
+        url: http://192.168.77.10/api/appointments
+        method: POST
+        body_format: json
+        body:
+          patientName: Platform test
+          scheduledAt: "2030-01-01T09:00:00+07:00"
+        status_code: 201
+
+    - name: Check that the firewall hides the internal ports
+      ansible.builtin.wait_for:
+        host: "{{ item.host }}"
+        port: "{{ item.port }}"
+        timeout: 3
+      register: platform_port
+      failed_when: platform_port is succeeded
+      loop:
+        - { host: 192.168.77.31, port: 5432 }
+        - { host: 192.168.77.21, port: 8080 }
+        - { host: 192.168.77.31, port: 9100 }
+
+    - name: Check that every dashboard is in Grafana
+      ansible.builtin.uri:
+        url: http://192.168.77.12:3000/api/search?tag=clinicup
+        url_username: admin
+        url_password: platform-test-only
+        force_basic_auth: true
+      register: platform_dashboards
+      until: platform_dashboards.json | default([]) | length == 3
+      retries: 20
+      delay: 3

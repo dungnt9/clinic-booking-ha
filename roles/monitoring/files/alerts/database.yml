@@ -20,13 +20,14 @@ groups:
           summary: More than one database accepts writes, stop the old primary now
           runbook: docs/runbooks/promote-replica.md
 
+      # Counted on the primary: a disconnected replica still reports a lag of zero itself
       - alert: NoReplica
-        expr: (count(pg_replication_is_replica == 1) or vector(0)) == 0
+        expr: (count(pg_stat_replication_pg_wal_lsn_diff{state="streaming"}) or vector(0)) == 0
         for: 1m
         labels:
           severity: warning
         annotations:
-          summary: There is no database replica, another failure would mean restoring from backup
+          summary: No replica is receiving changes, another failure would mean restoring from backup
 
       - alert: ReplicationLagging
         expr: pg_replication_lag_seconds > 30 and pg_replication_is_replica == 1

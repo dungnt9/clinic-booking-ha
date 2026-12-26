@@ -46,6 +46,8 @@ tests:
   - name: Healthy primary and replica
     interval: 15s
     input_series:
+      - series: pg_stat_replication_pg_wal_lsn_diff{instance="db1", state="streaming"}
+        values: 0x20
       - series: pg_replication_is_replica{instance="db1"}
         values: 0x20
       - series: pg_replication_is_replica{instance="db2"}
@@ -57,6 +59,20 @@ tests:
       - eval_time: 3m
         alertname: NoReplica
         exp_alerts: []
+
+  - name: Replica runs but lost its connection to the primary
+    interval: 15s
+    input_series:
+      - series: pg_replication_is_replica{instance="db1"}
+        values: 0x20
+      - series: pg_replication_is_replica{instance="db2"}
+        values: 1x20
+    promql_expr_test:
+      - expr: count(ALERTS{alertname="NoReplica", alertstate="firing"})
+        eval_time: 2m
+        exp_samples:
+          - labels: "{}"
+            value: 1
 
   - name: Two primaries
     interval: 15s

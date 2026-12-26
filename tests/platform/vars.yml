@@ -1,0 +1,15 @@
+---
+# Overrides that turn the lab inventory into a container test. Everything else, including
+# addresses, firewall rules and roles, is what the real servers get.
+ansible_connection: community.docker.docker
+ansible_docker_host: "clinicup-{{ inventory_hostname }}"
+ansible_user: root
+common_hosts_unsafe_writes: true
+clinicup_admin_sources:
+  - 192.168.77.1
+  - 192.168.77.100
+
+# Throwaway passwords, so the test does not need the vault key
+vault_clinicup_database_password: platform-test-only
+vault_postgresql_replication_password: platform-test-only
+vault_grafana_admin_password: platform-test-only

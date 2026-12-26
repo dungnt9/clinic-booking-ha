@@ -32,6 +32,15 @@ jobs:
       - run: bash scripts/build-app.sh
       - run: bash scripts/test-api-failover.sh
 
+  platform:
+    needs: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/build-app.sh
+      - run: bash scripts/ci-annotate.sh bash scripts/test-platform.sh
+
   molecule:
     needs: lint
     runs-on: ubuntu-24.04
@@ -52,5 +61,5 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: ansible-galaxy collection install -r requirements.yml
-      - run: molecule test
+      - run: bash ../../scripts/ci-annotate.sh molecule test
         working-directory: roles/${{ matrix.role }}

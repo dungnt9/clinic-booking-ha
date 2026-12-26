@@ -17,3 +17,11 @@ groups:
           severity: warning
         annotations:
           summary: The age of the last backup is unknown
+
+      - alert: WalArchivingFails
+        expr: increase(pg_stat_archiver_failed_count[15m]) > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.instance }} cannot store WAL files, recent changes are not in the backup"

@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+apiVersion: 1
+
+providers:
+  - name: clinicup
+    folder: ClinicUp
+    type: file
+    disableDeletion: true
+    options:
+      path: /etc/grafana/dashboards

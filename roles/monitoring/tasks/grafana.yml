@@ -45,6 +45,25 @@
     mode: "0640"
   notify: Restart grafana-server
 
+- name: Install the dashboards
+  ansible.builtin.copy:
+    src: dashboards/
+    dest: /etc/grafana/dashboards/
+    owner: root
+    group: grafana
+    mode: "0640"
+    directory_mode: "0750"
+  notify: Restart grafana-server
+
+- name: Tell Grafana where the dashboards are
+  ansible.builtin.template:
+    src: grafana-dashboards.yml.j2
+    dest: /etc/grafana/provisioning/dashboards/clinicup.yml
+    owner: root
+    group: grafana
+    mode: "0640"
+  notify: Restart grafana-server
+
 - name: Enable Grafana
   ansible.builtin.systemd_service:
     name: grafana-server
