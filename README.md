@@ -43,10 +43,29 @@ flowchart TB
 Database failover is deliberately manual: with only two database nodes there is
 no quorum, so automatic promotion would risk split-brain.
 
-## Stack
+## Stack, and why each part is here
 
-React, .NET 10, Ubuntu Server 24.04, Ansible, HAProxy, Keepalived, PostgreSQL 16, pgBackRest,
-Prometheus, Alertmanager, Grafana, Molecule, GitHub Actions.
+| Need | Choice |
+|---|---|
+| Six servers configured the same way every time | Ansible |
+| Keep serving when an application server dies | HAProxy |
+| Keep serving when a load balancer dies | Keepalived |
+| Keep the data when the database server dies | PostgreSQL streaming replication |
+| Undo an accidental delete, which replication copies too | pgBackRest |
+| Find out before patients call | Prometheus, Alertmanager, Grafana |
+| Catch mistakes before they reach a server | Molecule, GitHub Actions |
+
+The application is a small React and .NET booking page. It exists to give the
+infrastructure something real to protect.
+
+### Left out on purpose
+
+| Not used | Reason |
+|---|---|
+| Kubernetes | Six fixed VMs and one service do not need a scheduler |
+| Patroni, etcd | Automatic failover needs a third node for a quorum. The clinic accepts a ten-minute manual promotion |
+| Log aggregation | With six servers, `journalctl` is enough for now |
+| HashiCorp Vault | One operator and three passwords fit in Ansible Vault |
 
 ## Documentation
 
