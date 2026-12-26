@@ -62,3 +62,13 @@ Chỉ ghi sự cố thật đã gặp. Sự cố tạo có chủ đích ở giai
 - **Khắc phục:** tăng biến ở ngoài subshell, và ghi thử khi hệ thống còn nguyên trước khi tắt máy.
 - **Bài học:** test phải chứng minh nó đạt lúc mọi thứ bình thường. Nếu không, lỗi của test trông
   giống lỗi của hệ thống.
+
+## 2026-12-26: CI đỏ vì Ansible Galaxy trả về 503
+
+- **Triệu chứng:** job `lint` dừng ở `ansible-galaxy collection install`, các job sau bị bỏ qua.
+  Commit đó không sửa gì liên quan. Chạy tại máy cũng lỗi: `HTTP Code: 503, Service Unavailable`.
+- **Nguyên nhân:** `galaxy.ansible.com` ngừng phục vụ. CI và máy điều khiển đều phụ thuộc vào nó.
+  `requirements.yml` còn chỉ ghi phiên bản tối thiểu, nên mỗi lần cài có thể ra bản khác nhau.
+- **Khắc phục:** lấy collection từ GitHub theo tag cố định, đúng các phiên bản đã test. Cài và lint
+  đạt trong lúc Galaxy vẫn trả về 503.
+- **Đánh đổi:** không còn tự nhận bản mới, phải chủ động nâng tag.
