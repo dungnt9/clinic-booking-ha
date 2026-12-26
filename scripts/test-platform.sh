@@ -9,18 +9,25 @@ repository=$(pwd -W 2>/dev/null || pwd)
 export MSYS_NO_PATHCONV=1
 
 network=clinicup-lab
-declare -A servers=([lb1]=11 [lb2]=12 [app1]=21 [app2]=22 [db1]=31 [db2]=32)
+# name:last part of the address
+servers=(lb1:11 lb2:12 app1:21 app2:22 db1:31 db2:32)
 
 cleanup() {
-  docker rm --force --volumes "${!servers[@]/#/clinicup-}" clinicup-control >/dev/null 2>&1 || true
+  local server
+  for server in "${servers[@]}"; do
+    docker rm --force --volumes "clinicup-${server%:*}" >/dev/null 2>&1 || true
+  done
+  docker rm --force --volumes clinicup-control >/dev/null 2>&1 || true
   docker network rm "$network" >/dev/null 2>&1 || true
 }
 
 start_servers() {
   docker network create --subnet 192.168.77.0/24 "$network" >/dev/null
-  for name in "${!servers[@]}"; do
+  local server name
+  for server in "${servers[@]}"; do
+    name=${server%:*}
     docker run --detach --name "clinicup-$name" --hostname "$name" \
-      --network "$network" --ip "192.168.77.${servers[$name]}" \
+      --network "$network" --ip "192.168.77.${server#*:}" \
       --privileged --cgroupns host --volume /sys/fs/cgroup:/sys/fs/cgroup:rw \
       geerlingguy/docker-ubuntu2404-ansible:latest /lib/systemd/systemd >/dev/null
   done
