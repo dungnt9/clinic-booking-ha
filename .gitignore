@@ -29,3 +29,5 @@ obj/
 Thumbs.db
 
 dist/
+
+node_modules/

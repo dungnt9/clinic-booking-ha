@@ -2,7 +2,12 @@ using AppointmentsApi.Data;
 using AppointmentsApi.Endpoints;
 using AppointmentsApi.Health;
 
-var builder = WebApplication.CreateBuilder(args);
+// The website is in wwwroot next to the executable, whatever directory the process starts in.
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = AppContext.BaseDirectory
+});
 
 // systemd supplies DB_CONNECTION from a root-only file written by Ansible.
 var connectionString = builder.Configuration["DB_CONNECTION"]
@@ -16,6 +21,9 @@ builder.Services
     .AddCheck<DatabaseHealthCheck>("database", tags: [HealthTags.Readiness]);
 
 var app = builder.Build();
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.MapHealthEndpoints();
 app.MapAppointmentEndpoints();

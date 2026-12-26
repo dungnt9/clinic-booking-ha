@@ -1,0 +1,35 @@
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.day-picker__day {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  transition: background-color 120ms ease;
+}
+
+.day-picker__day strong {
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.day-picker__day:hover {
+  background: var(--surface-hover);
+}
+
+.day-picker__day[aria-pressed='true'],
+.day-picker__day[aria-pressed='true'] strong {
+  background: var(--brand);
+  color: var(--on-brand);
+}

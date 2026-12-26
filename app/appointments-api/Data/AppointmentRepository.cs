@@ -5,50 +5,55 @@ namespace AppointmentsApi.Data;
 
 public sealed class AppointmentRepository(NpgsqlDataSource dataSource) : IAppointmentRepository
 {
-    private const string SelectLatest = """
-        SELECT id, patient_name, scheduled_at, created_at
+    private const string SelectBooked = """
+        SELECT id, scheduled_at
         FROM appointments
-        ORDER BY id DESC
-        LIMIT $1
+        WHERE scheduled_at >= $1
+          AND scheduled_at < $2
+        ORDER BY scheduled_at
         """;
 
-    private const string Insert = """
+    // The unique constraint decides who gets the time, even when two servers handle two
+    // requests at the same moment. Checking first and inserting later would be a race.
+    private const string InsertIfFree = """
         INSERT INTO appointments (patient_name, scheduled_at)
         VALUES ($1, $2)
-        RETURNING id, patient_name, scheduled_at, created_at
+        ON CONFLICT (scheduled_at) DO NOTHING
+        RETURNING id, scheduled_at
         """;
 
-    public async Task<IReadOnlyList<Appointment>> GetLatestAsync(int limit, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<BookedSlot>> GetBookedAsync(
+        DateTimeOffset from,
+        DateTimeOffset to,
+        CancellationToken cancellationToken)
     {
-        await using var command = dataSource.CreateCommand(SelectLatest);
-        command.Parameters.AddWithValue(limit);
+        await using var command = dataSource.CreateCommand(SelectBooked);
+        command.Parameters.AddWithValue(from.ToUniversalTime());
+        command.Parameters.AddWithValue(to.ToUniversalTime());
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
 
-        var appointments = new List<Appointment>();
+        var slots = new List<BookedSlot>();
         while (await reader.ReadAsync(cancellationToken))
         {
-            appointments.Add(ReadAppointment(reader));
+            slots.Add(ReadSlot(reader));
         }
 
-        return appointments;
+        return slots;
     }
 
-    public async Task<Appointment> CreateAsync(
+    public async Task<BookedSlot?> TryCreateAsync(
         CreateAppointmentRequest request,
         CancellationToken cancellationToken)
     {
-        await using var command = dataSource.CreateCommand(Insert);
-        command.Parameters.AddWithValue(request.PatientName);
+        await using var command = dataSource.CreateCommand(InsertIfFree);
+        command.Parameters.AddWithValue(request.PatientName.Trim());
         command.Parameters.AddWithValue(request.ScheduledAt.ToUniversalTime());
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
 
-        await reader.ReadAsync(cancellationToken);
-        return ReadAppointment(reader);
+        return await reader.ReadAsync(cancellationToken) ? ReadSlot(reader) : null;
     }
 
-    private static Appointment ReadAppointment(NpgsqlDataReader reader) => new(
+    private static BookedSlot ReadSlot(NpgsqlDataReader reader) => new(
         Id: reader.GetInt64(0),
-        PatientName: reader.GetString(1),
-        ScheduledAt: reader.GetFieldValue<DateTimeOffset>(2),
-        CreatedAt: reader.GetFieldValue<DateTimeOffset>(3));
+        ScheduledAt: reader.GetFieldValue<DateTimeOffset>(1));
 }

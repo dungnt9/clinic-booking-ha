@@ -1,0 +1,76 @@
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  border-radius: var(--radius-large);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.booking-form--empty {
+  justify-content: center;
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.booking-form__time {
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.booking-form__day {
+  margin-top: var(--space-2);
+}
+
+.booking-form form {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.booking-form label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.booking-form input {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--on-field);
+}
+
+.booking-form button {
+  min-height: 48px;
+  margin-top: var(--space-2);
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--highlight);
+  color: var(--on-highlight);
+  font-weight: 700;
+}
+
+.booking-form button:hover:not(:disabled) {
+  background: var(--highlight-hover);
+}
+
+.booking-form button:disabled {
+  opacity: 0.7;
+}
+
+.booking-form__problem {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--on-field);
+  font-size: 0.875rem;
+}
