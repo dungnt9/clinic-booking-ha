@@ -18,8 +18,6 @@
   hosts: localhost
   connection: local
   gather_facts: false
-  vars:
-    ansible_connection: local
   tasks:
     - name: Open the website through the virtual IP
       ansible.builtin.uri:

@@ -45,3 +45,11 @@ Chỉ ghi sự cố thật đã gặp. Sự cố tạo có chủ đích ở giai
 - **Nguyên nhân:** dữ liệu giả cách nhau 1 giờ. Prometheus coi một mẫu là hết hạn sau 5 phút,
   nên điều kiện `for: 5m` không bao giờ đủ. Luật cảnh báo đúng, dữ liệu test sai.
 - **Khắc phục:** cho dữ liệu giả mỗi phút một mẫu.
+
+## 2026-12-26: tác vụ trên `localhost` báo `module interpreter ... was not found`
+
+- **Triệu chứng:** test toàn hệ thống dừng ở role `app`, bước đọc gói cài trên máy điều khiển.
+- **Nguyên nhân:** kiểu kết nối Docker được truyền bằng `--extra-vars`. Biến này có độ ưu tiên
+  cao nhất nên đè cả lên `localhost`, và Ansible tìm Python ở sai máy.
+- **Khắc phục:** đặt biến vào `group_vars/all`. `localhost` tự có `ansible_connection: local` ở
+  mức host nên không bị ảnh hưởng.

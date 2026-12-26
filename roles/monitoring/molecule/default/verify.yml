@@ -20,7 +20,7 @@
     # Only checks the syntax. This file is not used, so nothing is sent.
     - name: Render the configuration with a made-up token
       ansible.builtin.template:
-        src: "{{ playbook_dir }}/../../templates/alertmanager.yml.j2"
+        src: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}/templates/alertmanager.yml.j2"
         dest: /tmp/alertmanager-telegram.yml
         mode: "0600"
         validate: amtool check-config %s

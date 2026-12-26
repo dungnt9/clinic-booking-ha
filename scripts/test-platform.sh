@@ -40,9 +40,11 @@ start_control_node() {
     --volume /var/run/docker.sock:/var/run/docker.sock \
     --volume "$repository:/repository:ro" \
     clinicup-test sleep infinity >/dev/null
-  # The real vault file is removed from the copy: the test has its own passwords
+  # The copy gets the test settings in place of the real vault file. They are inventory
+  # variables, not --extra-vars, which would also redirect tasks meant for localhost.
   docker exec clinicup-control sh -c 'cp -r /repository /work && chmod -R go-w /work \
-    && rm /work/inventories/lab/group_vars/all/vault.yml'
+    && cd /work/inventories/lab/group_vars/all && rm vault.yml \
+    && cp /work/tests/platform/vars.yml zz_platform_test.yml'
 }
 
 # A throwaway certificate for the virtual IP, passed to the playbook like the real one
@@ -50,7 +52,7 @@ create_certificate() {
   control sh -c 'openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=clinicup-test" \
       -addext "subjectAltName=IP:192.168.77.10" -keyout /tmp/tls.key -out /tmp/tls.crt 2>/dev/null
     python -c "import json; pem = open(\"/tmp/tls.crt\").read() + open(\"/tmp/tls.key\").read()
-json.dump({\"vault_haproxy_tls_certificate\": pem}, open(\"/tmp/tls.json\", \"w\"))"'
+json.dump({\"vault_haproxy_tls_certificate\": pem}, open(\"inventories/lab/group_vars/all/zz_platform_tls.json\", \"w\"))"'
 }
 
 control() {
@@ -58,7 +60,7 @@ control() {
 }
 
 playbook() {
-  control ansible-playbook --extra-vars @tests/platform/vars.yml --extra-vars @/tmp/tls.json "$@"
+  control ansible-playbook "$@"
 }
 
 trap cleanup EXIT
