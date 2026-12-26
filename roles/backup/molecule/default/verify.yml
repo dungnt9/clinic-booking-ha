@@ -10,7 +10,7 @@
         login_db: clinicup
         query: >-
           INSERT INTO appointments (patient_name, scheduled_at)
-          SELECT 'Patient ' || n, now() FROM generate_series(1, 100) AS n
+          SELECT 'Patient ' || n, now() + n * interval '1 hour' FROM generate_series(1, 100) AS n
 
 - name: Take a backup with the scheduled service
   hosts: clinicup-bk-repo
@@ -20,6 +20,19 @@
       ansible.builtin.systemd_service:
         name: pgbackrest-backup@full.service
         state: started
+
+    - name: Publish the age of the backup
+      ansible.builtin.systemd_service:
+        name: clinicup-backup-metrics.service
+        state: started
+
+    - name: Read the published metric
+      ansible.builtin.slurp:
+        src: /var/lib/node_exporter/clinicup_backup.prom
+      register: backup_metric
+      failed_when: >-
+        backup_metric.content | b64decode
+        is not search("(?m)^clinicup_backup_last_success_timestamp_seconds [1-9][0-9]{9}$")
 
     - name: Look for timers that are not running
       ansible.builtin.systemd_service:

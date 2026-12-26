@@ -1,0 +1,19 @@
+# {{ ansible_managed }}
+[Unit]
+Description=PostgreSQL metrics for Prometheus
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=postgres_exporter
+Group=postgres_exporter
+Environment="DATA_SOURCE_NAME=host=/var/run/postgresql user=postgres_exporter dbname=postgres sslmode=disable"
+ExecStart=/usr/local/bin/postgres_exporter
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

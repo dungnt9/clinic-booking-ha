@@ -44,3 +44,28 @@ hardening_firewall_rules:
     port: "22"
     proto: tcp
     sources: "{{ clinicup_database_ips }}"
+  - comment: Host metrics
+    group: all
+    port: "9100"
+    proto: tcp
+    sources: "{{ clinicup_monitoring_ips }}"
+  - comment: PostgreSQL metrics
+    group: database
+    port: "9187"
+    proto: tcp
+    sources: "{{ clinicup_monitoring_ips }}"
+  - comment: Grafana
+    group: monitoring
+    port: "3000"
+    proto: tcp
+    sources: "{{ clinicup_admin_sources }}"
+  - comment: Prometheus
+    group: monitoring
+    port: "9090"
+    proto: tcp
+    sources: "{{ clinicup_admin_sources }}"
+  - comment: Alertmanager
+    group: monitoring
+    port: "9093"
+    proto: tcp
+    sources: "{{ clinicup_admin_sources }}"

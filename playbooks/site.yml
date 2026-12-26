@@ -13,3 +13,6 @@
 
 - name: Configure the load balancers
   ansible.builtin.import_playbook: loadbalancers.yml
+
+- name: Configure monitoring
+  ansible.builtin.import_playbook: monitoring.yml

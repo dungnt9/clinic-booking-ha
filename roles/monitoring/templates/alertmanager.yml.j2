@@ -1,0 +1,23 @@
+# {{ ansible_managed }}
+route:
+  receiver: ui
+  group_by:
+    - alertname
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+
+# Alerts are shown in the Alertmanager and Grafana UIs. Add a webhook or Telegram
+# receiver here to also send them out.
+receivers:
+  - name: ui
+
+inhibit_rules:
+  # A dead server explains the warnings about it. Critical alerts still get through,
+  # because PostgresDown carries the runbook the operator needs.
+  - source_matchers:
+      - alertname = HostDown
+    target_matchers:
+      - severity = warning
+    equal:
+      - instance

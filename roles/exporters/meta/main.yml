@@ -1,0 +1,13 @@
+---
+galaxy_info:
+  role_name: exporters
+  namespace: clinicup
+  author: dungnt9
+  description: "Host and PostgreSQL metrics"
+  license: MIT
+  min_ansible_version: "2.20"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+dependencies: []

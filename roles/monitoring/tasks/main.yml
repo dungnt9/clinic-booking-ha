@@ -1,0 +1,14 @@
+---
+- name: Check the required variables
+  ansible.builtin.assert:
+    that: monitoring_grafana_admin_password | length > 0
+    quiet: true
+
+- name: Install Alertmanager
+  ansible.builtin.import_tasks: alertmanager.yml
+
+- name: Install Prometheus
+  ansible.builtin.import_tasks: prometheus.yml
+
+- name: Install Grafana
+  ansible.builtin.import_tasks: grafana.yml

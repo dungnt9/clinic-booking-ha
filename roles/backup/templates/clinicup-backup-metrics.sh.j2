@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# {{ ansible_managed }}
+# Writes the time of the last successful backup for node_exporter.
+set -euo pipefail
+
+target="{{ backup_metrics_dir }}/clinicup_backup.prom"
+
+last_success=$(
+  runuser -u {{ backup_repository_user }} -- \
+    pgbackrest --stanza={{ backup_stanza }} --log-level-console=off --output=json info \
+    | jq '[.[0].backup[]? | select(.error != true) | .timestamp.stop] | max // 0'
+)
+
+# Rename at the end, so node_exporter never reads half a file
+temporary=$(mktemp "${target}.XXXXXX")
+cat > "$temporary" <<METRICS
+# HELP clinicup_backup_last_success_timestamp_seconds End time of the last successful backup.
+# TYPE clinicup_backup_last_success_timestamp_seconds gauge
+clinicup_backup_last_success_timestamp_seconds $last_success
+METRICS
+chmod 0644 "$temporary"
+mv "$temporary" "$target"

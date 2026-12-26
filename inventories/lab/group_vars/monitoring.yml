@@ -1,0 +1,5 @@
+---
+monitoring_node_targets: "{{ dict(groups['all'] | zip(groups['all'] | map('extract', hostvars, 'ansible_host'))) }}"
+monitoring_haproxy_targets: "{{ dict(groups['loadbalancers'] | zip(clinicup_loadbalancer_ips)) }}"
+monitoring_postgres_targets: "{{ dict(groups['database'] | zip(clinicup_database_ips)) }}"
+monitoring_grafana_admin_password: "{{ vault_grafana_admin_password }}"

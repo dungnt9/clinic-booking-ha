@@ -1,0 +1,7 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Publish the age of the last backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/clinicup-backup-metrics

@@ -19,3 +19,9 @@
 - name: Prepare the repository
   ansible.builtin.include_tasks: repository.yml
   when: backup_role == 'repository'
+
+- name: Publish the age of the last backup
+  ansible.builtin.include_tasks: metrics.yml
+  when:
+    - backup_role == 'repository'
+    - backup_metrics_dir | length > 0

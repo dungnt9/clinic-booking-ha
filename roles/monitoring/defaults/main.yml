@@ -1,0 +1,17 @@
+---
+monitoring_prometheus_version: 3.17.0
+monitoring_alertmanager_version: 0.35.1
+# 13.4.1 was killed repeatedly on this workstation in the ticketrush project
+monitoring_grafana_version: 12.4.18
+
+monitoring_retention_time: 15d
+monitoring_retention_size: 5GB
+monitoring_scrape_interval: 15s
+
+# Host name to IP address, one entry per scrape job
+monitoring_node_targets: {}
+monitoring_haproxy_targets: {}
+monitoring_postgres_targets: {}
+
+# No default: must come from Ansible Vault
+monitoring_grafana_admin_password: ""

@@ -1,0 +1,93 @@
+---
+# Unit tests for the alert rules: promtool test rules alerts_test.yml
+rule_files:
+  - /etc/prometheus/alerts/*.yml
+
+evaluation_interval: 15s
+
+tests:
+  - name: One application server down
+    interval: 15s
+    input_series:
+      - series: haproxy_server_status{instance="lb1", proxy="app", server="app1", state="UP"}
+        values: 1 0x20
+      - series: haproxy_server_status{instance="lb1", proxy="app", server="app2", state="UP"}
+        values: 1x20
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: AppServerDown
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              server: app1
+            exp_annotations:
+              summary: app1 fails its health check, the other server carries the traffic
+      - eval_time: 2m
+        alertname: AppDown
+        exp_alerts: []
+
+  - name: Primary database down
+    interval: 15s
+    input_series:
+      - series: pg_up{instance="db1", job="postgres"}
+        values: 1 0x20
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: PostgresDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              instance: db1
+              job: postgres
+            exp_annotations:
+              summary: PostgreSQL on db1 is down
+              runbook: docs/runbooks/promote-replica.md
+
+  - name: Healthy primary and replica
+    interval: 15s
+    input_series:
+      - series: pg_replication_is_replica{instance="db1"}
+        values: 0x20
+      - series: pg_replication_is_replica{instance="db2"}
+        values: 1x20
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: MultiplePrimaries
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: NoReplica
+        exp_alerts: []
+
+  - name: Two primaries
+    interval: 15s
+    input_series:
+      - series: pg_replication_is_replica{instance="db1"}
+        values: 0x20
+      - series: pg_replication_is_replica{instance="db2"}
+        values: 0x20
+    promql_expr_test:
+      - expr: count(ALERTS{alertname="MultiplePrimaries", alertstate="firing"})
+        eval_time: 2m
+        exp_samples:
+          - labels: "{}"
+            value: 1
+      - expr: count(ALERTS{alertname="NoReplica", alertstate="firing"})
+        eval_time: 2m
+        exp_samples:
+          - labels: "{}"
+            value: 1
+
+  - name: Backup older than 26 hours
+    interval: 1h
+    input_series:
+      - series: clinicup_backup_last_success_timestamp_seconds{instance="lb2"}
+        values: 0x40
+    promql_expr_test:
+      - expr: count(ALERTS{alertname="BackupTooOld", alertstate="firing"})
+        eval_time: 25h
+        exp_samples: []
+      - expr: count(ALERTS{alertname="BackupTooOld", alertstate="firing"})
+        eval_time: 28h
+        exp_samples:
+          - labels: "{}"
+            value: 1

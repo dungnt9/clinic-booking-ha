@@ -1,0 +1,19 @@
+---
+groups:
+  - name: backup
+    rules:
+      - alert: BackupTooOld
+        expr: time() - clinicup_backup_last_success_timestamp_seconds > 26 * 3600
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "The last successful backup is {{ $value | humanizeDuration }} old"
+
+      - alert: BackupMetricMissing
+        expr: absent(clinicup_backup_last_success_timestamp_seconds)
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: The age of the last backup is unknown

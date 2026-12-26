@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Schedule for the backup age metric
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

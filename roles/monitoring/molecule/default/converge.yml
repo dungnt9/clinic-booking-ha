@@ -1,0 +1,10 @@
+---
+- name: Converge
+  hosts: all
+  roles:
+    - role: exporters
+    - role: monitoring
+      vars:
+        monitoring_grafana_admin_password: molecule-only-grafana
+        monitoring_node_targets:
+          server1: 127.0.0.1

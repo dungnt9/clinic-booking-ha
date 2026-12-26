@@ -1,0 +1,7 @@
+---
+- name: Install the host metrics exporter
+  ansible.builtin.import_tasks: node.yml
+
+- name: Install the PostgreSQL metrics exporter
+  ansible.builtin.include_tasks: postgres.yml
+  when: exporters_postgres_enabled

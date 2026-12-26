@@ -1,0 +1,38 @@
+---
+- name: Create the download directory
+  ansible.builtin.file:
+    path: /opt/prometheus-releases
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Download the release and verify its checksum
+  ansible.builtin.get_url:
+    url: "{{ prometheus_binary_url }}/{{ prometheus_binary_release }}.tar.gz"
+    checksum: "sha256:{{ prometheus_binary_url }}/sha256sums.txt"
+    dest: "/opt/prometheus-releases/{{ prometheus_binary_release }}.tar.gz"
+    owner: root
+    group: root
+    mode: "0644"
+    timeout: 60
+  register: prometheus_binary_download
+  until: prometheus_binary_download is succeeded
+  retries: 3
+  delay: 5
+
+- name: Unpack the release
+  ansible.builtin.unarchive:
+    src: "/opt/prometheus-releases/{{ prometheus_binary_release }}.tar.gz"
+    dest: /opt/prometheus-releases
+    remote_src: true
+    owner: root
+    group: root
+    creates: "/opt/prometheus-releases/{{ prometheus_binary_release }}/{{ prometheus_binary_commands[0] }}"
+
+- name: Link the commands
+  ansible.builtin.file:
+    src: "/opt/prometheus-releases/{{ prometheus_binary_release }}/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+    state: link
+  loop: "{{ prometheus_binary_commands }}"

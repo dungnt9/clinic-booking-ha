@@ -1,0 +1,37 @@
+---
+groups:
+  - name: database
+    rules:
+      - alert: PostgresDown
+        expr: pg_up == 0 or up{job="postgres"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL on {{ $labels.instance }} is down"
+          runbook: docs/runbooks/promote-replica.md
+
+      - alert: MultiplePrimaries
+        expr: count(pg_replication_is_replica == 0) > 1
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: More than one database accepts writes, stop the old primary now
+          runbook: docs/runbooks/promote-replica.md
+
+      - alert: NoReplica
+        expr: (count(pg_replication_is_replica == 1) or vector(0)) == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: There is no database replica, another failure would mean restoring from backup
+
+      - alert: ReplicationLagging
+        expr: pg_replication_lag_seconds > 30 and pg_replication_is_replica == 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The replica {{ $labels.instance }} is {{ $value | humanizeDuration }} behind"

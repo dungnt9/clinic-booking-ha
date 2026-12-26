@@ -1,0 +1,53 @@
+---
+- name: Install the library Ansible needs to manage repositories
+  ansible.builtin.apt:
+    name: python3-debian
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Add the Grafana package repository
+  ansible.builtin.deb822_repository:
+    name: grafana
+    types: deb
+    uris: https://apt.grafana.com
+    suites: stable
+    components: main
+    signed_by: https://apt.grafana.com/gpg.key
+  register: monitoring_grafana_repository
+
+- name: Refresh the package list # noqa: no-handler
+  ansible.builtin.apt:
+    update_cache: true
+  when: monitoring_grafana_repository is changed
+
+- name: Install Grafana
+  ansible.builtin.apt:
+    name: "grafana={{ monitoring_grafana_version }}"
+    state: present
+
+- name: Configure Grafana
+  ansible.builtin.template:
+    src: grafana.ini.j2
+    dest: /etc/grafana/grafana.ini
+    owner: root
+    group: grafana
+    mode: "0640"
+  no_log: true
+  notify: Restart grafana-server
+
+- name: Connect Grafana to Prometheus and Alertmanager
+  ansible.builtin.template:
+    src: grafana-datasources.yml.j2
+    dest: /etc/grafana/provisioning/datasources/clinicup.yml
+    owner: root
+    group: grafana
+    mode: "0640"
+  notify: Restart grafana-server
+
+- name: Enable Grafana
+  ansible.builtin.systemd_service:
+    name: grafana-server
+    state: started
+    enabled: true
+    daemon_reload: true

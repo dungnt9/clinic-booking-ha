@@ -21,3 +21,6 @@ backup_diff_schedule: Mon..Sat *-*-* 01:00:00
 backup_user: "{{ backup_repository_user if backup_role == 'repository' else 'postgres' }}"
 backup_user_home: "{{ '/home/' ~ backup_repository_user if backup_role == 'repository' else '/var/lib/postgresql' }}"
 backup_peers: "{{ backup_database_hosts if backup_role == 'repository' else [backup_repository_host] }}"
+
+# Directory read by node_exporter. Empty turns the backup metric off.
+backup_metrics_dir: ""

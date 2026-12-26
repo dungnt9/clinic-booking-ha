@@ -1,0 +1,27 @@
+---
+groups:
+  - name: application
+    rules:
+      - alert: AppServerDown
+        expr: max by (server) (haproxy_server_status{proxy="app", state="UP"}) == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.server }} fails its health check, the other server carries the traffic"
+
+      - alert: AppDown
+        expr: sum(haproxy_server_status{proxy="app", state="UP"}) == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: No application server is available, patients cannot book
+
+      - alert: LoadBalancerDown
+        expr: up{job="haproxy"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "HAProxy on {{ $labels.instance }} is down, the site has no spare load balancer"

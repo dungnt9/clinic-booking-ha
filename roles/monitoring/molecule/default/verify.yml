@@ -1,0 +1,68 @@
+---
+- name: Test the alert rules
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Copy the unit tests
+      ansible.builtin.copy:
+        src: alerts_test.yml
+        dest: /tmp/alerts_test.yml
+        mode: "0644"
+
+    - name: Run the unit tests
+      ansible.builtin.command: promtool test rules /tmp/alerts_test.yml
+      changed_when: false
+
+- name: Test the running services
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Wait until Prometheus reads the host metrics
+      ansible.builtin.uri:
+        url: http://127.0.0.1:9090/api/v1/query?query=up%7Bjob%3D%22node%22%7D
+      register: monitoring_up
+      until: monitoring_up.json.data.result | map(attribute='value') | map('last') | list == ['1']
+      retries: 30
+      delay: 2
+
+    - name: Check that Grafana reaches Prometheus
+      ansible.builtin.uri:
+        url: http://127.0.0.1:3000/api/datasources/uid/prometheus/health
+        url_username: admin
+        url_password: molecule-only-grafana
+        force_basic_auth: true
+      register: monitoring_datasource
+      until: monitoring_datasource is succeeded
+      retries: 40
+      delay: 3
+
+- name: Test an alert from start to end
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Stop the exporter to imitate a dead server
+      ansible.builtin.service:
+        name: node_exporter
+        state: stopped
+
+    # Acceptance criteria E1 and E2 allow two minutes
+    - name: Wait for the alert in Alertmanager
+      ansible.builtin.uri:
+        url: http://127.0.0.1:9093/api/v2/alerts?filter=alertname%3DHostDown
+      register: monitoring_alerts
+      until: monitoring_alerts.json | length == 1
+      retries: 24
+      delay: 5
+
+    - name: Start the exporter again
+      ansible.builtin.service:
+        name: node_exporter
+        state: started
+
+    - name: Wait for the alert to resolve
+      ansible.builtin.uri:
+        url: http://127.0.0.1:9093/api/v2/alerts?filter=alertname%3DHostDown
+      register: monitoring_resolved
+      until: monitoring_resolved.json | length == 0
+      retries: 24
+      delay: 5

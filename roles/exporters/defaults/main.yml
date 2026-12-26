@@ -1,0 +1,9 @@
+---
+exporters_node_version: 1.13.1
+# Other roles drop *.prom files here to publish their own metrics
+exporters_textfile_dir: /var/lib/node_exporter
+
+exporters_postgres_enabled: false
+exporters_postgres_version: 0.21.1
+# The database user is created through the primary and replicated from there
+exporters_postgres_create_user: false

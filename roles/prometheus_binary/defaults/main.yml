@@ -1,0 +1,12 @@
+---
+# GitHub organisation, project and version of the release
+prometheus_binary_org: prometheus
+prometheus_binary_name: ""
+prometheus_binary_version: ""
+# Executables to link into /usr/local/bin
+prometheus_binary_commands: []
+
+prometheus_binary_release: "{{ prometheus_binary_name }}-{{ prometheus_binary_version }}.linux-amd64"
+prometheus_binary_url: >-
+  https://github.com/{{ prometheus_binary_org }}/{{ prometheus_binary_name }}/releases/download/v{{
+  prometheus_binary_version }}

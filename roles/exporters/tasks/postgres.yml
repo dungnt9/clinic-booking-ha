@@ -1,0 +1,50 @@
+---
+- name: Create the postgres_exporter user
+  ansible.builtin.user:
+    name: postgres_exporter
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+
+# Same name as the system user, so it logs in over the local socket without a password
+- name: Create the monitoring user in the database
+  community.postgresql.postgresql_user:
+    name: postgres_exporter
+    role_attr_flags: LOGIN
+  become: true
+  become_user: postgres
+  when: exporters_postgres_create_user
+
+- name: Allow it to read statistics
+  community.postgresql.postgresql_membership:
+    groups: pg_monitor
+    target_roles: postgres_exporter
+  become: true
+  become_user: postgres
+  when: exporters_postgres_create_user
+
+- name: Install postgres_exporter
+  ansible.builtin.include_role:
+    name: prometheus_binary
+  vars:
+    prometheus_binary_org: prometheus-community
+    prometheus_binary_name: postgres_exporter
+    prometheus_binary_version: "{{ exporters_postgres_version }}"
+    prometheus_binary_commands:
+      - postgres_exporter
+
+- name: Install the postgres_exporter service
+  ansible.builtin.template:
+    src: postgres_exporter.service.j2
+    dest: /etc/systemd/system/postgres_exporter.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart postgres_exporter
+
+- name: Enable postgres_exporter
+  ansible.builtin.systemd_service:
+    name: postgres_exporter
+    state: started
+    enabled: true
+    daemon_reload: true
