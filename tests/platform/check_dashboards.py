@@ -10,6 +10,9 @@ import urllib.request
 PROMETHEUS = "http://192.168.77.12:9090/api/v1/query"
 DASHBOARDS = pathlib.Path("roles/monitoring/files/dashboards")
 TIMEOUT_SECONDS = 180
+# node_exporter ignores the overlay file system of containers. Real servers use ext4, so
+# these panels still have to be checked on the VMs.
+NOT_IN_CONTAINERS = "node_filesystem_"
 
 
 def queries():
@@ -26,8 +29,10 @@ def has_data(expression):
 
 
 def main():
-    waiting = dict(queries())
+    every_query = dict(queries())
+    waiting = {name: expr for name, expr in every_query.items() if NOT_IN_CONTAINERS not in expr}
     total = len(waiting)
+    print(f"skipped, only testable on VMs: {len(every_query) - total}")
     deadline = time.monotonic() + TIMEOUT_SECONDS
     # Rates need a few scrapes before they have a value
     while waiting and time.monotonic() < deadline:

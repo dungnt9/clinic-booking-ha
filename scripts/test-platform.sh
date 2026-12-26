@@ -81,6 +81,8 @@ if grep -E 'changed=[1-9]' <<<"$second_run"; then
 fi
 
 playbook tests/platform/verify.yml
-docker exec clinicup-lb2 systemctl start pgbackrest-backup@full.service clinicup-backup-metrics.service
+# One after the other: the metric is only right once the backup has finished
+docker exec clinicup-lb2 systemctl start pgbackrest-backup@full.service
+docker exec clinicup-lb2 systemctl start clinicup-backup-metrics.service
 control python tests/platform/check_dashboards.py
 control bash tests/platform/failures.sh
