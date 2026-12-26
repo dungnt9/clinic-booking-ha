@@ -5,6 +5,9 @@
 - name: Configure the databases
   ansible.builtin.import_playbook: database.yml
 
+- name: Configure backups
+  ansible.builtin.import_playbook: backup.yml
+
 - name: Configure the application servers
   ansible.builtin.import_playbook: app.yml
 

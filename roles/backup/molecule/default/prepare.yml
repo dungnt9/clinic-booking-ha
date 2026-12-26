@@ -1,0 +1,30 @@
+---
+- name: Install what a real server already has
+  hosts: all
+  tasks:
+    - name: Install SSH and the package Ansible needs to change user
+      ansible.builtin.apt:
+        name:
+          - acl
+          - openssh-server
+        state: present
+        update_cache: true
+
+    - name: Start SSH
+      ansible.builtin.service:
+        name: ssh
+        state: started
+
+- name: Create the database
+  hosts: clinicup-bk-db
+  roles:
+    - role: postgresql
+      vars:
+        postgresql_role: primary
+        postgresql_app_password: molecule-only-app
+        postgresql_replication_password: molecule-only-replication
+        postgresql_node_addresses:
+          - "{{ ansible_facts['default_ipv4']['address'] }}"
+        postgresql_schema_file: "{{ playbook_dir }}/../../../../app/database/schema.sql"
+        postgresql_schema_marker_table: appointments
+        postgresql_archive_command: pgbackrest --stanza=clinicup archive-push %p

@@ -1,0 +1,8 @@
+---
+- name: Write the pgBackRest configuration
+  ansible.builtin.template:
+    src: "pgbackrest-{{ backup_role }}.conf.j2"
+    dest: /etc/pgbackrest.conf
+    owner: root
+    group: "{{ backup_user }}"
+    mode: "0640"

@@ -9,3 +9,10 @@ wal_level = replica
 max_wal_senders = 5
 wal_keep_size = {{ postgresql_wal_keep_size }}
 hot_standby = on
+{% if postgresql_archive_command | length > 0 %}
+
+# Point-in-time recovery. A quiet database still archives every five minutes.
+archive_mode = on
+archive_command = '{{ postgresql_archive_command }}'
+archive_timeout = 300
+{% endif %}

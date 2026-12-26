@@ -1,0 +1,6 @@
+---
+# Shared by the repository and the databases
+backup_address: "{{ ansible_host }}"
+backup_repository_host: "{{ groups['backup'][0] }}"
+# Sorted, so a failover does not renumber the nodes in the pgBackRest configuration
+backup_database_hosts: "{{ groups['database'] | sort }}"

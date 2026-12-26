@@ -1,0 +1,23 @@
+---
+# repository (stores the backups) or database (sends them)
+backup_role: ""
+
+backup_stanza: clinicup
+backup_repository_host: ""
+# Database host names, in a fixed order that is the same on every node
+backup_database_hosts: []
+
+backup_repository_user: pgbackrest
+backup_repository_dir: /var/lib/pgbackrest
+backup_data_dir: /var/lib/postgresql/16/main
+
+# Full backups kept; WAL older than the oldest one is deleted
+backup_retention_full: 2
+
+# systemd calendar expressions
+backup_full_schedule: Sun *-*-* 01:00:00
+backup_diff_schedule: Mon..Sat *-*-* 01:00:00
+
+backup_user: "{{ backup_repository_user if backup_role == 'repository' else 'postgres' }}"
+backup_user_home: "{{ '/home/' ~ backup_repository_user if backup_role == 'repository' else '/var/lib/postgresql' }}"
+backup_peers: "{{ backup_database_hosts if backup_role == 'repository' else [backup_repository_host] }}"

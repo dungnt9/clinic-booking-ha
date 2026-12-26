@@ -1,0 +1,6 @@
+---
+- name: Configure backups
+  hosts: backup:database
+  become: true
+  roles:
+    - role: backup

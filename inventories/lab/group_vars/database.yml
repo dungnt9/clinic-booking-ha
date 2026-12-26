@@ -8,3 +8,6 @@ postgresql_replication_password: "{{ vault_postgresql_replication_password }}"
 
 postgresql_schema_file: "{{ playbook_dir }}/../app/database/schema.sql"
 postgresql_schema_marker_table: appointments
+
+postgresql_archive_command: pgbackrest --stanza=clinicup archive-push %p
+backup_role: database

@@ -1,0 +1,104 @@
+---
+- name: Create data to protect
+  hosts: clinicup-bk-db
+  gather_facts: false
+  become: true
+  become_user: postgres
+  tasks:
+    - name: Insert appointments
+      community.postgresql.postgresql_query:
+        login_db: clinicup
+        query: >-
+          INSERT INTO appointments (patient_name, scheduled_at)
+          SELECT 'Patient ' || n, now() FROM generate_series(1, 100) AS n
+
+- name: Take a backup with the scheduled service
+  hosts: clinicup-bk-repo
+  gather_facts: false
+  tasks:
+    - name: Run the full backup service
+      ansible.builtin.systemd_service:
+        name: pgbackrest-backup@full.service
+        state: started
+
+    - name: Look for timers that are not running
+      ansible.builtin.systemd_service:
+        name: "pgbackrest-backup-{{ item }}.timer"
+        state: started
+        enabled: true
+      check_mode: true
+      register: backup_timers
+      failed_when: backup_timers is changed
+      loop:
+        - full
+        - diff
+
+- name: Lose the data, then restore it
+  hosts: clinicup-bk-db
+  gather_facts: false
+  become: true
+  become_user: postgres
+  tasks:
+    # Exists only in the archived WAL, not in the full backup
+    - name: Insert one more appointment after the backup
+      community.postgresql.postgresql_query:
+        login_db: clinicup
+        query: INSERT INTO appointments (patient_name, scheduled_at) VALUES ('After backup', now())
+
+    - name: Record the data and the time before the accident
+      community.postgresql.postgresql_query:
+        login_db: clinicup
+        query: >-
+          SELECT clock_timestamp()::text AS taken_at, count(*) AS total,
+          md5(string_agg(a::text, ',' ORDER BY id)) AS checksum FROM appointments AS a
+      register: backup_before
+
+    - name: Drop the table by accident
+      community.postgresql.postgresql_query:
+        login_db: clinicup
+        query: DROP TABLE appointments
+
+    - name: Archive the current WAL file
+      community.postgresql.postgresql_query:
+        query: SELECT pg_switch_wal()
+
+    - name: Stop PostgreSQL
+      ansible.builtin.service:
+        name: postgresql@16-main
+        state: stopped
+      become: false
+
+    - name: Restore to the moment before the accident
+      ansible.builtin.command:
+        argv:
+          - pgbackrest
+          - --stanza=clinicup
+          - --delta
+          - --type=time
+          - --target={{ backup_before.query_result[0].taken_at }}
+          - --target-action=promote
+          - restore
+      changed_when: true
+
+    - name: Start PostgreSQL
+      ansible.builtin.service:
+        name: postgresql@16-main
+        state: started
+      become: false
+
+    - name: Read the restored data
+      community.postgresql.postgresql_query:
+        login_db: clinicup
+        query: >-
+          SELECT count(*) AS total, md5(string_agg(a::text, ',' ORDER BY id)) AS checksum,
+          pg_is_in_recovery() AS recovering FROM appointments AS a
+      register: backup_after
+      until: backup_after is succeeded and not backup_after.query_result[0].recovering
+      retries: 30
+      delay: 1
+
+    - name: Compare with the data before the accident
+      ansible.builtin.assert:
+        that:
+          - backup_after.query_result[0].total == 101
+          - backup_after.query_result[0].checksum == backup_before.query_result[0].checksum

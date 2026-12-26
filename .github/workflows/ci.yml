@@ -37,6 +37,7 @@ jobs:
           - haproxy
           - keepalived
           - postgresql
+          - backup
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

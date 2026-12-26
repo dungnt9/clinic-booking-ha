@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+[Unit]
+Description=pgBackRest %i backup of {{ backup_stanza }}
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User={{ backup_repository_user }}
+ExecStart=/usr/bin/pgbackrest --stanza={{ backup_stanza }} --type=%i backup

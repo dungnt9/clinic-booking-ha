@@ -1,0 +1,42 @@
+---
+driver:
+  name: docker
+platforms:
+  - name: clinicup-bk-db
+    image: geerlingguy/docker-ubuntu2404-ansible:latest
+    pre_build_image: true
+    privileged: true
+    command: /lib/systemd/systemd
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    networks:
+      - name: clinicup-bk
+  - name: clinicup-bk-repo
+    image: geerlingguy/docker-ubuntu2404-ansible:latest
+    pre_build_image: true
+    privileged: true
+    command: /lib/systemd/systemd
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    networks:
+      - name: clinicup-bk
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..
+  inventory:
+    group_vars:
+      all:
+        backup_address: "{{ ansible_facts['default_ipv4']['address'] }}"
+        backup_repository_host: clinicup-bk-repo
+        backup_database_hosts:
+          - clinicup-bk-db
+    host_vars:
+      clinicup-bk-db:
+        backup_role: database
+      clinicup-bk-repo:
+        backup_role: repository
+verifier:
+  name: ansible

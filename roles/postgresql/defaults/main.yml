@@ -27,3 +27,6 @@ postgresql_max_connections: 60
 postgresql_shared_buffers: 128MB
 # WAL kept so that a replica can catch up after a short outage
 postgresql_wal_keep_size: 512MB
+
+# Command that stores each finished WAL file. Empty turns archiving off.
+postgresql_archive_command: ""

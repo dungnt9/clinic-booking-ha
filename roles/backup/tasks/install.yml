@@ -1,0 +1,26 @@
+---
+- name: Install pgBackRest
+  ansible.builtin.apt:
+    name:
+      - openssh-client
+      - pgbackrest
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create the repository user
+  ansible.builtin.user:
+    name: "{{ backup_repository_user }}"
+    system: true
+    shell: /bin/bash
+    home: "{{ backup_user_home }}"
+    create_home: true
+  when: backup_role == 'repository'
+
+- name: Create the log directory
+  ansible.builtin.file:
+    path: /var/log/pgbackrest
+    state: directory
+    owner: "{{ backup_user }}"
+    group: "{{ backup_user }}"
+    mode: "0750"

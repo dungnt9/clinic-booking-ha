@@ -1,0 +1,16 @@
+# {{ ansible_managed }}
+[global]
+repo1-path={{ backup_repository_dir }}
+repo1-retention-full={{ backup_retention_full }}
+start-fast=y
+compress-type=zst
+log-level-console=info
+log-level-file=detail
+
+# Both nodes are listed: pgBackRest finds out which one is the primary
+[{{ backup_stanza }}]
+{% for host in backup_database_hosts %}
+pg{{ loop.index }}-host={{ hostvars[host]['backup_address'] }}
+pg{{ loop.index }}-host-user=postgres
+pg{{ loop.index }}-path={{ backup_data_dir }}
+{% endfor %}

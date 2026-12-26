@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Schedule for the pgBackRest {{ item.type }} backup
+
+[Timer]
+OnCalendar={{ item.schedule }}
+# Catch up at boot when the machine was off at the scheduled time
+Persistent=true
+Unit=pgbackrest-backup@{{ item.type }}.service
+
+[Install]
+WantedBy=timers.target

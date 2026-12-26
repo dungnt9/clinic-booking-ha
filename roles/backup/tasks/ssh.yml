@@ -1,0 +1,34 @@
+---
+# Must run on the repository and the databases in the same play: each node needs the
+# public keys of its peers.
+- name: Create an SSH key for the backup user
+  ansible.builtin.user:
+    name: "{{ backup_user }}"
+    generate_ssh_key: true
+    ssh_key_type: ed25519
+    ssh_key_file: .ssh/id_ed25519
+  register: backup_account
+
+- name: Read the SSH host key
+  ansible.builtin.slurp:
+    src: /etc/ssh/ssh_host_ed25519_key.pub
+  register: backup_host_key
+
+- name: Accept the keys of the peers, from their addresses only
+  ansible.posix.authorized_key:
+    user: "{{ backup_user }}"
+    key: "{{ hostvars[item]['backup_account']['ssh_public_key'] }}"
+    key_options: from="{{ hostvars[item]['backup_address'] }}",restrict
+  loop: "{{ backup_peers }}"
+
+# The host key was read through Ansible, so there is no blind trust on first use
+- name: Trust the host keys of the peers
+  ansible.builtin.known_hosts:
+    path: "{{ backup_user_home }}/.ssh/known_hosts"
+    name: "{{ hostvars[item]['backup_address'] }}"
+    key: >-
+      {{ hostvars[item]['backup_address'] }}
+      {{ (hostvars[item]['backup_host_key']['content'] | b64decode).split()[:2] | join(' ') }}
+  become: true
+  become_user: "{{ backup_user }}"
+  loop: "{{ backup_peers }}"

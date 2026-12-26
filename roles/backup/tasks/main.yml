@@ -1,0 +1,21 @@
+---
+- name: Check the required variables
+  ansible.builtin.assert:
+    that:
+      - backup_role in ['repository', 'database']
+      - backup_repository_host | length > 0
+      - backup_database_hosts | length > 0
+    quiet: true
+
+- name: Install pgBackRest
+  ansible.builtin.import_tasks: install.yml
+
+- name: Let the nodes reach each other over SSH
+  ansible.builtin.import_tasks: ssh.yml
+
+- name: Configure pgBackRest
+  ansible.builtin.import_tasks: configure.yml
+
+- name: Prepare the repository
+  ansible.builtin.include_tasks: repository.yml
+  when: backup_role == 'repository'

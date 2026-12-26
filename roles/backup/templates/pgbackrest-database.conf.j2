@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+[global]
+repo1-host={{ hostvars[backup_repository_host]['backup_address'] }}
+repo1-host-user={{ backup_repository_user }}
+compress-type=zst
+log-level-console=info
+log-level-file=detail
+
+[{{ backup_stanza }}]
+pg1-path={{ backup_data_dir }}
