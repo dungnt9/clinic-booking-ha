@@ -1,0 +1,9 @@
+---
+- name: Configure the load balancers
+  hosts: loadbalancers
+  become: true
+  # One node at a time, so the virtual IP always has a healthy owner
+  serial: 1
+  roles:
+    - role: haproxy
+    - role: keepalived

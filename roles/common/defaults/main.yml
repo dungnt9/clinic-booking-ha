@@ -1,0 +1,11 @@
+---
+common_timezone: Asia/Ho_Chi_Minh
+common_packages:
+  - acl
+  - ca-certificates
+  - curl
+  - jq
+  - tzdata
+
+# Host name to IP address, written to /etc/hosts
+common_hosts_entries: {}

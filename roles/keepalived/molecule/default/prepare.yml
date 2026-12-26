@@ -1,0 +1,9 @@
+---
+- name: Prepare
+  hosts: all
+  tasks:
+    - name: Mark the node as healthy
+      ansible.builtin.copy:
+        dest: /srv/healthy
+        content: ok
+        mode: "0644"

@@ -1,0 +1,46 @@
+---
+clinicup_loadbalancer_ips: "{{ groups['loadbalancers'] | map('extract', hostvars, 'ansible_host') | list }}"
+clinicup_app_ips: "{{ groups['app'] | map('extract', hostvars, 'ansible_host') | list }}"
+clinicup_database_ips: "{{ groups['database'] | map('extract', hostvars, 'ansible_host') | list }}"
+clinicup_monitoring_ips: "{{ groups['monitoring'] | map('extract', hostvars, 'ansible_host') | list }}"
+clinicup_backup_ips: "{{ groups['backup'] | map('extract', hostvars, 'ansible_host') | list }}"
+
+hardening_admin_sources: "{{ clinicup_admin_sources }}"
+
+# Every inbound port in the platform. A host gets the rules of its own groups.
+hardening_firewall_rules:
+  - comment: Public web traffic
+    group: loadbalancers
+    port: "80"
+    proto: tcp
+    sources:
+      - "{{ clinicup_lab_cidr }}"
+  - comment: VRRP between load balancers
+    group: loadbalancers
+    proto: vrrp
+    sources: "{{ clinicup_loadbalancer_ips }}"
+  - comment: HAProxy metrics
+    group: loadbalancers
+    port: "8405"
+    proto: tcp
+    sources: "{{ clinicup_monitoring_ips }}"
+  - comment: Application
+    group: app
+    port: "8080"
+    proto: tcp
+    sources: "{{ clinicup_loadbalancer_ips }}"
+  - comment: PostgreSQL clients and replication
+    group: database
+    port: "5432"
+    proto: tcp
+    sources: "{{ clinicup_app_ips + clinicup_database_ips }}"
+  - comment: pgBackRest to database
+    group: database
+    port: "22"
+    proto: tcp
+    sources: "{{ clinicup_backup_ips }}"
+  - comment: pgBackRest to repository
+    group: backup
+    port: "22"
+    proto: tcp
+    sources: "{{ clinicup_database_ips }}"

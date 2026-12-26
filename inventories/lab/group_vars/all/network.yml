@@ -1,0 +1,9 @@
+---
+clinicup_vip: 192.168.77.10
+clinicup_lab_cidr: 192.168.77.0/24
+# Address the VMs see for the workstation (VMnet8 host adapter)
+clinicup_admin_sources:
+  - 192.168.77.1
+
+common_hosts_entries: >-
+  {{ dict(groups['all'] | zip(groups['all'] | map('extract', hostvars, 'ansible_host'))) }}

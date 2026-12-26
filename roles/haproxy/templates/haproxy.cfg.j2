@@ -1,0 +1,42 @@
+# {{ ansible_managed }}
+global
+    log /dev/log local0
+    user haproxy
+    group haproxy
+    maxconn 2000
+
+defaults
+    log global
+    mode http
+    option httplog
+    option dontlognull
+    option forwardfor
+    option redispatch
+    # Only retry when the request never reached a server, so writes are not repeated
+    retry-on conn-failure
+    retries 3
+    timeout connect 2s
+    timeout client 30s
+    timeout server 30s
+
+frontend web
+    bind *:{{ haproxy_frontend_port }}
+    default_backend app
+
+backend app
+    balance roundrobin
+    option httpchk GET {{ haproxy_backend_health_path }}
+    http-check expect status 200
+    http-response set-header X-Served-By %s
+    default-server check inter {{ haproxy_check_interval }} fall {{ haproxy_check_fall }} rise {{ haproxy_check_rise }}
+{% for name, address in haproxy_backend_servers.items() %}
+    server {{ name }} {{ address }}:{{ haproxy_backend_port }}
+{% endfor %}
+
+frontend metrics
+    bind *:{{ haproxy_metrics_port }}
+    option dontlog-normal
+    # Used by Keepalived: answers as long as HAProxy itself is working
+    monitor-uri /health
+    http-request use-service prometheus-exporter if { path /metrics }
+    http-request deny

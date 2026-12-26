@@ -1,0 +1,36 @@
+---
+- name: Refuse to continue without an SSH source
+  ansible.builtin.assert:
+    that: hardening_admin_sources | length > 0
+    fail_msg: hardening_admin_sources is empty, enabling the firewall would lock Ansible out
+
+- name: Install ufw
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+
+- name: Allow SSH from the admin workstation
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+    from_ip: "{{ item }}"
+    comment: Admin SSH
+  loop: "{{ hardening_admin_sources }}"
+
+- name: Allow the ports this host serves
+  community.general.ufw:
+    rule: allow
+    port: "{{ item.0.port | default(omit) }}"
+    proto: "{{ item.0.proto }}"
+    from_ip: "{{ item.1 }}"
+    comment: "{{ item.0.comment }}"
+  loop: "{{ hardening_firewall_rules | selectattr('group', 'in', group_names) | subelements('sources') }}"
+  loop_control:
+    label: "{{ item.0.comment }} from {{ item.1 }}"
+
+- name: Deny other inbound traffic and enable the firewall
+  community.general.ufw:
+    state: enabled
+    direction: incoming
+    default: deny

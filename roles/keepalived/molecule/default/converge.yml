@@ -1,0 +1,11 @@
+---
+- name: Converge
+  hosts: all
+  roles:
+    - role: keepalived
+      vars:
+        keepalived_virtual_ip: "{{ ansible_facts['default_ipv4']['address'] | regex_replace('[0-9]+$', '200') }}/16"
+        keepalived_check_command: /usr/bin/test -f /srv/healthy
+        keepalived_unicast_peers: >-
+          {{ ansible_play_hosts | difference([inventory_hostname])
+          | map('extract', hostvars, ['ansible_facts', 'default_ipv4', 'address']) | list }}

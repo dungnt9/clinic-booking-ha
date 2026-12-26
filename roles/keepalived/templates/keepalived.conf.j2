@@ -1,0 +1,38 @@
+# {{ ansible_managed }}
+global_defs {
+    router_id {{ inventory_hostname }}
+    enable_script_security
+    script_user keepalived_script
+}
+
+vrrp_script service_healthy {
+    script "{{ keepalived_check_command }}"
+    interval {{ keepalived_check_interval }}
+    fall {{ keepalived_check_fall }}
+    rise {{ keepalived_check_rise }}
+    weight {{ keepalived_check_weight }}
+}
+
+vrrp_instance web {
+    # Both nodes start as BACKUP; priority decides who takes the address
+    state BACKUP
+    interface {{ keepalived_interface }}
+    virtual_router_id {{ keepalived_router_id }}
+    priority {{ keepalived_priority }}
+    advert_int {{ keepalived_advert_interval }}
+
+    unicast_src_ip {{ keepalived_source_ip }}
+    unicast_peer {
+{% for peer in keepalived_unicast_peers %}
+        {{ peer }}
+{% endfor %}
+    }
+
+    virtual_ipaddress {
+        {{ keepalived_virtual_ip }}
+    }
+
+    track_script {
+        service_healthy
+    }
+}

@@ -1,0 +1,15 @@
+---
+app_name: appointments-api
+app_user: appointments
+app_port: 8080
+app_install_dir: /opt/appointments-api
+app_config_dir: /etc/appointments-api
+
+# Release archive on the control node, built by scripts/build-app.sh
+app_archive: "{{ playbook_dir }}/../dist/appointments-api.tar.gz"
+
+app_database_hosts: []
+app_database_name: clinicup
+app_database_user: clinicup
+# No default: must come from Ansible Vault
+app_database_password: ""

@@ -1,0 +1,36 @@
+---
+driver:
+  name: docker
+platforms:
+  - name: clinicup-vrrp1
+    image: geerlingguy/docker-ubuntu2404-ansible:latest
+    pre_build_image: true
+    privileged: true
+    command: /lib/systemd/systemd
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    networks:
+      - name: clinicup-vrrp
+  - name: clinicup-vrrp2
+    image: geerlingguy/docker-ubuntu2404-ansible:latest
+    pre_build_image: true
+    privileged: true
+    command: /lib/systemd/systemd
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    networks:
+      - name: clinicup-vrrp
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..
+  inventory:
+    host_vars:
+      clinicup-vrrp1:
+        keepalived_priority: 110
+      clinicup-vrrp2:
+        keepalived_priority: 100
+verifier:
+  name: ansible

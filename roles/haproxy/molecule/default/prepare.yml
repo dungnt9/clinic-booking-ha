@@ -1,0 +1,26 @@
+---
+- name: Prepare a fake application server
+  hosts: all
+  tasks:
+    - name: Create the health endpoint
+      ansible.builtin.copy:
+        dest: "/srv/{{ item }}"
+        content: ok
+        mode: "0644"
+      loop:
+        - readyz
+        - index.html
+
+    - name: Define the fake application service
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/fake-app.service
+        content: |
+          [Service]
+          ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv
+        mode: "0644"
+
+    - name: Start the fake application service
+      ansible.builtin.systemd_service:
+        name: fake-app
+        state: started
+        daemon_reload: true

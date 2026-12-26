@@ -1,0 +1,46 @@
+---
+- name: Verify the starting owner
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Wait for the first node to own the virtual IP
+      ansible.builtin.include_tasks: tasks/assert_owner.yml
+      vars:
+        expected_owner: clinicup-vrrp1
+
+- name: Break the health check on the first node
+  hosts: clinicup-vrrp1
+  gather_facts: false
+  tasks:
+    - name: Remove the health marker
+      ansible.builtin.file:
+        path: /srv/healthy
+        state: absent
+
+- name: Verify failover
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Wait for the second node to own the virtual IP
+      ansible.builtin.include_tasks: tasks/assert_owner.yml
+      vars:
+        expected_owner: clinicup-vrrp2
+
+- name: Repair the first node
+  hosts: clinicup-vrrp1
+  gather_facts: false
+  tasks:
+    - name: Restore the health marker
+      ansible.builtin.copy:
+        dest: /srv/healthy
+        content: ok
+        mode: "0644"
+
+- name: Verify failback
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Wait for the first node to own the virtual IP again
+      ansible.builtin.include_tasks: tasks/assert_owner.yml
+      vars:
+        expected_owner: clinicup-vrrp1

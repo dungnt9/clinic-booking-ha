@@ -1,0 +1,13 @@
+---
+haproxy_frontend_port: 80
+haproxy_metrics_port: 8405
+
+# Server name to IP address
+haproxy_backend_servers: {}
+haproxy_backend_port: 8080
+haproxy_backend_health_path: /readyz
+
+# A dead server leaves rotation after about interval x fall
+haproxy_check_interval: 2s
+haproxy_check_fall: 2
+haproxy_check_rise: 2

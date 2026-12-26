@@ -1,0 +1,22 @@
+# {{ ansible_managed }}
+[Unit]
+Description=ClinicUp appointments API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User={{ app_user }}
+Group={{ app_user }}
+WorkingDirectory={{ app_install_dir }}/current
+EnvironmentFile={{ app_config_dir }}/app.env
+ExecStart={{ app_install_dir }}/current/AppointmentsApi
+Restart=always
+RestartSec=2
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

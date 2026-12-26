@@ -1,0 +1,3 @@
+---
+app_database_hosts: "{{ clinicup_database_ips }}"
+app_database_password: "{{ vault_clinicup_database_password }}"

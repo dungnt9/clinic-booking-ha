@@ -1,0 +1,10 @@
+---
+# Addresses allowed to open SSH sessions. Must include the Ansible control node.
+hardening_admin_sources: []
+
+# Items: comment, group, proto, sources, and port (omit port for vrrp)
+hardening_firewall_rules: []
+
+hardening_fail2ban_maxretry: 5
+hardening_fail2ban_findtime: 10m
+hardening_fail2ban_bantime: 1h

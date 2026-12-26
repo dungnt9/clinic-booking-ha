@@ -1,0 +1,16 @@
+---
+- name: Check the required variables
+  ansible.builtin.assert:
+    that:
+      - app_database_hosts | length > 0
+      - app_database_password | length > 0
+    quiet: true
+
+- name: Create the service account
+  ansible.builtin.import_tasks: user.yml
+
+- name: Install the release
+  ansible.builtin.import_tasks: release.yml
+
+- name: Configure the service
+  ansible.builtin.import_tasks: service.yml

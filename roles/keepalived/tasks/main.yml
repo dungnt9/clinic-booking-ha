@@ -1,0 +1,38 @@
+---
+- name: Check the required variables
+  ansible.builtin.assert:
+    that:
+      - keepalived_virtual_ip | length > 0
+      - keepalived_unicast_peers | length > 0
+
+- name: Install Keepalived
+  ansible.builtin.apt:
+    name:
+      - curl
+      - keepalived
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create the health check user
+  ansible.builtin.user:
+    name: keepalived_script
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+
+- name: Configure Keepalived
+  ansible.builtin.template:
+    src: keepalived.conf.j2
+    dest: /etc/keepalived/keepalived.conf
+    owner: root
+    group: root
+    mode: "0640"
+    validate: /usr/sbin/keepalived --config-test --use-file=%s
+  notify: Reload keepalived
+
+- name: Enable Keepalived
+  ansible.builtin.service:
+    name: keepalived
+    state: started
+    enabled: true

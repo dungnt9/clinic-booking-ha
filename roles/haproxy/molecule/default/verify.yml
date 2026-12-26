@@ -1,0 +1,29 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Wait until HAProxy marks the dead server down
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8405/metrics
+        return_content: true
+      register: haproxy_metrics
+      until: >-
+        haproxy_metrics.content is
+        search('haproxy_server_status{proxy="app",server="dead",state="DOWN"} 1')
+      retries: 15
+      delay: 1
+
+    - name: Request the site ten times
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+      register: haproxy_responses
+      loop: "{{ range(10) | list }}"
+
+    - name: Check that only the healthy server answered
+      ansible.builtin.assert:
+        that: haproxy_responses.results | map(attribute='x_served_by') | unique == ['alive']
+
+    - name: Check the endpoint used by Keepalived
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8405/health

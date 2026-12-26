@@ -1,0 +1,6 @@
+---
+- name: Configure every server
+  ansible.builtin.import_playbook: base.yml
+
+- name: Configure the load balancers
+  ansible.builtin.import_playbook: loadbalancers.yml

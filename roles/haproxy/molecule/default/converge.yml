@@ -1,0 +1,9 @@
+---
+- name: Converge
+  hosts: all
+  roles:
+    - role: haproxy
+      vars:
+        haproxy_backend_servers:
+          alive: 127.0.0.1
+          dead: 127.0.0.2

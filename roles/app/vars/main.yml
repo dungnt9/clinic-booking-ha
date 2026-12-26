@@ -1,0 +1,2 @@
+---
+app_release_dir: "{{ app_install_dir }}/releases/{{ app_archive_file.stat.checksum[:12] }}"
