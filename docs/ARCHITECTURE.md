@@ -1,6 +1,6 @@
 # Kiến trúc ClinicUp
 
-Trạng thái: **bản thiết kế, chưa triển khai**.
+Trạng thái: **đang phát triển, chưa triển khai lên VM**.
 
 ## 1. Máy ảo
 
@@ -54,7 +54,8 @@ chuyển dữ liệu.
 ### Keepalived dùng unicast
 Hai LB khai báo thẳng IP của nhau, không phụ thuộc multicast của mạng ảo.
 Keepalived cũng theo dõi HAProxy: tiến trình HAProxy chết thì VIP phải chuyển,
-dù VM vẫn sống.
+dù VM vẫn sống. Không đặt mật khẩu VRRP vì nó đi qua mạng dạng rõ; thay vào đó ufw chỉ
+nhận VRRP từ LB còn lại.
 
 ### Replication bất đồng bộ
 Primary không chờ replica xác nhận, nên replica chết không làm treo lệnh ghi.
@@ -123,7 +124,7 @@ trách nhiệm.
 
 ## 6. Bí mật
 
-- Mật khẩu DB, Grafana và VRRP nằm trong file mã hoá bằng Ansible Vault.
+- Mật khẩu DB và Grafana nằm trong file mã hoá bằng Ansible Vault.
 - Mật khẩu mở Vault nằm ở `~/.config/clinicup/vault_pass` trong WSL, ngoài repo.
 - SSH private key chỉ nằm trong WSL.
 

@@ -3,7 +3,8 @@
 A clinic appointment service that stays up when a server dies: highly available
 on-premises VMs, configured with Ansible.
 
-**Status: design phase.** Nothing is deployed yet. Results will be added here
+**Status: in development.** The HAProxy and Keepalived roles pass their Molecule
+tests in containers. Nothing runs on VMs yet. Results will be added here
 only after they have been measured.
 
 ## The problem
@@ -50,4 +51,5 @@ Detailed documents are in Vietnamese.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md)
 - [Workstation setup](docs/SETUP.md)
+- [Incident log](docs/INCIDENT_LOG.md)
 - [Learning progress](docs/LEARNING_PROGRESS.md)

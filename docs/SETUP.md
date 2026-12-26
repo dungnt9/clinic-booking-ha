@@ -1,6 +1,6 @@
 # Cài đặt máy làm việc (Windows 11)
 
-Các bước dưới đây **chưa được chạy trên máy này**, trừ kết quả khảo sát ở mục 1.
+Đã chạy trên máy này: mục 2.3 và 2.4. Chưa chạy: 2.1, 2.5, 2.6.
 
 ## 1. Hiện trạng (khảo sát 26/12/2026)
 
@@ -94,6 +94,7 @@ Trong Ubuntu:
 python3 -m venv ~/.venvs/clinicup
 source ~/.venvs/clinicup/bin/activate
 pip install -r /mnt/c/Users/Dung/Downloads/Project/clinicup/requirements.txt
+ansible-galaxy collection install --timeout 300 -r /mnt/c/Users/Dung/Downloads/Project/clinicup/requirements.yml
 ```
 
 Kiểm tra:
