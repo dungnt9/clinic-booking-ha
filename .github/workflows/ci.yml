@@ -28,7 +28,7 @@ jobs:
   app:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout
+      - uses: actions/checkout@v4
       - run: bash scripts/build-app.sh
       - run: bash scripts/test-api-failover.sh
 
