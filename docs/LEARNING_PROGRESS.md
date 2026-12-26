@@ -17,6 +17,6 @@
 | Role `app` (systemd) | IMPLEMENTED | Chưa chạy |
 | PostgreSQL replication | TESTED trong container (2026-12-26) | `molecule test`: streaming, promote, idempotent, chặn inventory cũ; chưa đo RPO/RTO trên VM |
 | Backup và restore | TESTED trong container (2026-12-26) | `molecule test`: xoá bảng rồi khôi phục 101/101 dòng, checksum khớp; chưa đo thời gian trên VM |
-| Prometheus, Alertmanager, Grafana | NOT STARTED | |
-| Molecule, GitHub Actions | IMPLEMENTED | Molecule 4 role đạt trên máy; CI chạy trên mỗi lần push |
+| Prometheus, Alertmanager, Grafana | TESTED trong container (2026-12-26) | CI `molecule (monitoring)`: tắt exporter → `HostDown` tới Alertmanager trong ≤ 2 phút, bật lại → tự hết. Dashboard chưa làm |
+| Molecule, GitHub Actions | TESTED (2026-12-26) | [CI xanh 7/7 job](https://github.com/dungnt9/clinicup/actions/runs/51963298843) |
 | Điều tra sự cố, post-mortem | NOT STARTED | |

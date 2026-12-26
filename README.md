@@ -1,11 +1,13 @@
 # ClinicUp
 
+[![CI](https://github.com/dungnt9/clinicup/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dungnt9/clinicup/actions/workflows/ci.yml)
+
 A clinic appointment service that stays up when a server dies: highly available
 on-premises VMs, configured with Ansible.
 
-**Status: in development.** The load balancer, database and backup roles pass their Molecule
-tests in containers. Nothing runs on VMs yet. Results will be added here
-only after they have been measured.
+**Status: in development.** The load balancer, database, backup and monitoring roles pass
+their tests in containers on every push. Nothing runs on VMs yet, so the targets below
+have not been measured.
 
 ![Booking page, with the status strip showing which server answered](docs/images/website.png)
 
