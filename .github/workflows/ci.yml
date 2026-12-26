@@ -3,8 +3,6 @@ name: CI
 
 on:
   push:
-    branches:
-      - main
   pull_request:
 
 permissions:
@@ -27,6 +25,13 @@ jobs:
       - run: yamllint --strict .
       - run: ansible-lint
 
+  app:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout
+      - run: bash scripts/build-app.sh
+      - run: bash scripts/test-api-failover.sh
+
   molecule:
     needs: lint
     runs-on: ubuntu-24.04
@@ -38,6 +43,7 @@ jobs:
           - keepalived
           - postgresql
           - backup
+          - monitoring
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

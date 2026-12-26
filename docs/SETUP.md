@@ -25,6 +25,7 @@ VM đặt ở `D:\VMs\clinicup`.
 | ansible-core | 2.21.7 | Cấu hình các VM |
 | ansible-lint, yamllint | 26.11.1, 1.38.0 | Kiểm tra lỗi và quy ước |
 | Molecule | 26.12.0 | Test role trong container |
+| Docker Desktop | đã có | Build app và chạy test. Node.js 24 và .NET SDK 10 nằm trong container, không cần cài |
 | GitHub CLI | mới nhất | Tạo repo, xem CI |
 
 Không dùng ansible-core 2.22: bản này đòi Python 3.13, còn Ubuntu 24.04 có 3.12.

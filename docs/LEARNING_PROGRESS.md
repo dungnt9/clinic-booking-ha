@@ -13,7 +13,8 @@
 | common, hardening | IMPLEMENTED | Đã lint, chưa chạy trên máy nào |
 | HAProxy | TESTED trong container (2026-12-26) | `molecule test`: idempotent, bỏ server chết; chưa chạy trên VM |
 | Keepalived, VRRP | TESTED trong container (2026-12-26) | `molecule test`: IP ảo chuyển 1 → 2 → 1; chưa đo thời gian trên VM |
-| App .NET với systemd | IMPLEMENTED | API trong container: tắt primary → `/readyz` 503; promote replica → ghi lại được, không sửa cấu hình. Role chưa chạy |
+| App .NET, trang web React | TESTED trong container (2026-12-26) | 20 yêu cầu cùng một giờ: 1 × 201, 19 × 409; `scripts/test-api-failover.sh`: PASS, ghi lại sau 9 giây |
+| Role `app` (systemd) | IMPLEMENTED | Chưa chạy |
 | PostgreSQL replication | TESTED trong container (2026-12-26) | `molecule test`: streaming, promote, idempotent, chặn inventory cũ; chưa đo RPO/RTO trên VM |
 | Backup và restore | TESTED trong container (2026-12-26) | `molecule test`: xoá bảng rồi khôi phục 101/101 dòng, checksum khớp; chưa đo thời gian trên VM |
 | Prometheus, Alertmanager, Grafana | NOT STARTED | |

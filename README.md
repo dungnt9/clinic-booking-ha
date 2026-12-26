@@ -7,6 +7,8 @@ on-premises VMs, configured with Ansible.
 tests in containers. Nothing runs on VMs yet. Results will be added here
 only after they have been measured.
 
+![Booking page, with the status strip showing which server answered](docs/images/website.png)
+
 ## The problem
 
 A clinic keeps its booking system on its own servers. One server failure should
@@ -41,7 +43,7 @@ no quorum, so automatic promotion would risk split-brain.
 
 ## Stack
 
-Ubuntu Server 24.04, Ansible, HAProxy, Keepalived, PostgreSQL 16, pgBackRest,
+React, .NET 10, Ubuntu Server 24.04, Ansible, HAProxy, Keepalived, PostgreSQL 16, pgBackRest,
 Prometheus, Alertmanager, Grafana, Molecule, GitHub Actions.
 
 ## Documentation

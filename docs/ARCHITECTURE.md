@@ -73,9 +73,15 @@ ghi (Npgsql: `Target Session Attributes=read-write`). Sau khi promote không c�
 sửa cấu hình app.
 
 ### App mẫu nhỏ
-API .NET đặt lịch khám, với `/healthz` (tiến trình sống), `/readyz` (nối được DB), và một endpoint
-tạo lịch hẹn có số thứ tự trong DB. Số thứ tự giúp đếm chính xác bản ghi bị mất khi đo RPO.
-Trọng tâm dự án là hạ tầng nên app được giữ tối thiểu.
+API .NET đặt lịch khám và trang web React (`app/web`). API phục vụ luôn trang web nên không
+cần thêm VM. `/healthz` cho biết tiến trình sống, `/readyz` cho biết nối được DB.
+
+- Ràng buộc `UNIQUE (scheduled_at)` trong DB quyết định ai đặt được giờ, kể cả khi hai app
+  nhận hai yêu cầu cùng lúc.
+- Danh sách lịch là công khai nên không trả tên bệnh nhân.
+- Mỗi lịch đã xác nhận có số thứ tự, dùng để đếm chính xác bản ghi bị mất khi đo RPO.
+- Trang web hiện server nào đang trả lời (header `X-Served-By` do HAProxy thêm), để thấy
+  failover ngay trên màn hình.
 
 ## 4. Phiên bản
 
@@ -112,9 +118,11 @@ clinicup/
 │   └── host_vars/
 ├── playbooks/
 ├── roles/                    # common, hardening, haproxy, keepalived,
-│                             # app, postgresql, backup, monitoring
-├── app/                      # mã nguồn .NET API
-├── scripts/                  # tạo VM, đo thời gian gián đoạn
+│                             # app, postgresql, backup, exporters,
+│                             # monitoring, prometheus_binary
+├── app/                      # API .NET, trang web React, schema
+├── scripts/                  # build, test, tạo VM, đo thời gian gián đoạn
+├── tests/                    # môi trường chạy test
 ├── docs/                     # learn/, runbooks/, postmortems/
 └── .github/workflows/
 ```
