@@ -9,9 +9,10 @@ keepalived_virtual_ip: ""
 keepalived_source_ip: "{{ ansible_facts['default_ipv4']['address'] }}"
 keepalived_unicast_peers: []
 
-# A failing check lowers the priority below that of a healthy peer
+# Weight 0: a failing check puts the node in FAULT, which hands the address over at once. A negative
+# weight only lowers the priority, and the peer then waits three more seconds for its VRRP timer.
 keepalived_check_command: /usr/bin/curl -fsS -o /dev/null -m 1 http://127.0.0.1:8405/health
 keepalived_check_interval: 1
 keepalived_check_fall: 2
 keepalived_check_rise: 2
-keepalived_check_weight: -20
+keepalived_check_weight: 0
