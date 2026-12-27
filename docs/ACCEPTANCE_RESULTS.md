@@ -24,7 +24,7 @@ lỗi đầu tiên đến lúc nhận câu trả lời thành công đầu tiên
 | E2 | TESTED: 52 giây | Như C2 |
 | E3 | TESTED: tự hết sau 14 giây | Bật lại app1 |
 | E4 | TESTED: 3 dashboard hiển thị đủ 6 máy, không bảng nào thiếu dữ liệu | Chụp màn hình bằng trình duyệt |
-| E5 | NOT STARTED: cần bot Telegram | |
+| E5 | TESTED trên VM: dừng PostgreSQL trên db2, Alertmanager gửi sau 52 giây; đã xem cả tin báo lỗi và tin hết lỗi trong Telegram | dừng `postgresql@16-main` |
 | F1 | TESTED trên 6 máy, đăng nhập không có key bị từ chối | `sshd -T` |
 | F2 | TESTED: mỗi cổng đang lắng nghe được thử từ một máy app và từ lb2, khớp thiết kế | `ss -ltn` + kết nối thử |
 | F3 | TESTED: HTTP trả 301, TLS 1.0 và 1.1 bị từ chối | `curl` |
