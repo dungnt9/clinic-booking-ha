@@ -4,7 +4,7 @@ Dùng khi dữ liệu bị xoá hoặc sửa nhầm. Replica **không** cứu đ
 xoá cũng được sao chép sang nó ngay lập tức.
 
 Ví dụ giả định db1 là primary, db2 là replica. Mục tiêu: ≤ 15 phút (D2).
-Trạng thái: đã test trong container bằng Molecule, **chưa diễn tập trên VM**.
+Trạng thái: đã diễn tập trên VM ngày 27/12/2026, mở lại dịch vụ sau 24 giây với 30 MB dữ liệu.
 
 > Khôi phục đưa **cả cụm database** về thời điểm đã chọn. Mọi thay đổi sau thời điểm đó sẽ
 > mất khỏi hệ thống đang chạy.
@@ -49,12 +49,21 @@ Trên db1, thay thời điểm cho đúng:
 ```bash
 sudo -u postgres pgbackrest --stanza=clinicup --delta \
   --type=time --target="2027-01-05 09:14:30+07" \
-  --target-action=promote restore
+  --target-timeline=current --target-action=promote restore
 sudo systemctl start postgresql@16-main
 sudo -u postgres psql -Atc "SELECT pg_is_in_recovery()"
 ```
 
-Chờ đến khi lệnh cuối trả về `f`.
+`--target-timeline=current` đi theo nhánh lịch sử của chính bản backup. Thiếu nó, PostgreSQL theo nhánh mới
+nhất trong kho và báo `requested timeline ... is not a child` nếu nhánh đó do một máy promote nhầm tạo ra.
+Nếu thời điểm cần khôi phục nằm **sau** một lần promote mà bản backup lại có **trước** lần đó thì bỏ tuỳ chọn này.
+
+Chờ đến khi lệnh cuối trả về `f`, rồi xoá mục tiêu khôi phục mà pgBackRest để lại. Nếu còn, replica clone
+ở bước 7 sẽ chép theo, dừng ở đúng mốc đó và **tự promote thành primary thứ hai**:
+
+```bash
+sudo -u postgres psql -c "ALTER SYSTEM RESET recovery_target_time" -c "ALTER SYSTEM RESET recovery_target_action" -c "ALTER SYSTEM RESET recovery_target_timeline"
+```
 
 ## 5. Kiểm tra dữ liệu trước khi mở lại
 
@@ -62,8 +71,7 @@ Chờ đến khi lệnh cuối trả về `f`.
 sudo -u postgres psql clinicup -c "SELECT count(*), max(created_at) FROM appointments"
 ```
 
-Sai thời điểm: dừng PostgreSQL rồi lặp lại bước 4 với thời điểm khác, thêm
-`--target-timeline=current`.
+Sai thời điểm: dừng PostgreSQL rồi lặp lại bước 4 với thời điểm khác.
 
 ## 6. Mở lại dịch vụ
 
@@ -85,7 +93,10 @@ Trong WSL:
 
 ```bash
 ansible-playbook playbooks/database.yml
+ansible db2 -b --become-user postgres -m command -a "psql -Atc 'SELECT pg_is_in_recovery()'"
 ```
+
+Phải trả về `t`. Kiểm tra lại sau 2 phút, và Alertmanager không được có `MultiplePrimaries`.
 
 ## 8. Tạo bản backup mới
 

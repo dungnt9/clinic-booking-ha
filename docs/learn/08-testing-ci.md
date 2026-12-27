@@ -32,7 +32,7 @@ chạy hoặc biến trùng nhau.
 ## Câu hỏi phỏng vấn
 1. Idempotence test chứng minh điều gì, và không chứng minh điều gì?
 2. Vì sao cần test toàn hệ thống khi từng role đã đạt?
-3. Kể một lỗi mà CI bắt được. (Có sẵn ví dụ trong [nhật ký sự cố](../INCIDENT_LOG.md).)
+3. Kể một lỗi mà CI bắt được. (Có sẵn ví dụ trong [nhật ký sự cố](../incidents/README.md).)
 
 ## Tự luyện
 1. Cố ý làm một task không idempotent, đẩy lên nhánh riêng và đọc kết quả CI.

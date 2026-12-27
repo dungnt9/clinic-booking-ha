@@ -1,7 +1,7 @@
 # Tiêu chí nghiệm thu
 
-Một mục chỉ được ghi **TESTED** khi có lệnh và output thật kèm theo. Hiện tại
-**mọi mục đều NOT STARTED**. Ngưỡng là mục tiêu thiết kế, chưa phải kết quả đo.
+Một mục chỉ được ghi **TESTED** khi có lệnh và output thật kèm theo. Kết quả nằm
+ở [ACCEPTANCE_RESULTS.md](ACCEPTANCE_RESULTS.md). Ngưỡng là mục tiêu thiết kế.
 
 ## A. Tự động hoá
 

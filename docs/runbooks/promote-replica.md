@@ -3,7 +3,8 @@
 Ví dụ này giả định **db1 là primary đã chết, db2 là replica**. Nếu ngược lại, đổi vai
 trò hai máy trong mọi lệnh.
 
-Mục tiêu: ghi lại được trong ≤ 10 phút (C2). Trạng thái: **chưa diễn tập trên VM**.
+Mục tiêu: ghi lại được trong ≤ 10 phút (C2). Trạng thái: đã diễn tập trên VM
+ngày 27/12/2026, cả hai chiều.
 
 Chạy các lệnh trong WSL, ở thư mục gốc repo. `curl -k` vì chứng chỉ của lab là tự ký. Chuẩn bị:
 
@@ -52,7 +53,8 @@ curl -ki -X POST https://192.168.77.10/api/appointments \
 date
 ```
 
-Phải nhận `201`. Đây là thời điểm kết thúc RTO.
+Phải nhận `201`. Theo dõi thêm **ít nhất một phút** rồi mới coi là xong: ngày 27/12/2026 website đã hỏng lại
+sau lần thành công đầu tiên ([post-mortem](../postmortems/2026-12-27-dead-database-took-the-site-down.md)).
 
 ## 5. Cập nhật inventory
 
@@ -64,16 +66,21 @@ vì ghi đè dữ liệu.
 
 Hiện **không còn replica**, nên làm bước này sớm.
 
-1. Trong VMware, ngắt card mạng của db1 (bỏ chọn *Connected* và *Connect at power on*)
-   rồi mới bật máy. PostgreSQL tự khởi động cùng máy nên phải chặn mạng trước.
-2. Đăng nhập trên màn hình db1, dừng PostgreSQL và giữ lại dữ liệu cũ:
+1. Bật db1. PostgreSQL trên db1 hỏi db2 trước khi chạy, thấy db2 đang là primary nên không khởi động. Xác nhận:
 
    ```bash
-   sudo systemctl disable --now postgresql@16-main
+   ansible db1 -b -m command -a "systemctl show -p ActiveState,Result postgresql@16-main"
+   ```
+
+   Phải thấy `ActiveState=inactive` và `Result=exec-condition`. Nếu là `active` thì dừng ngay:
+   `sudo systemctl stop postgresql@16-main`.
+2. Trên db1 (`ssh -i ~/.ssh/clinicup ops@192.168.77.31`), giữ lại dữ liệu cũ:
+
+   ```bash
    sudo mv /var/lib/postgresql/16/main "/var/lib/postgresql/16/main.old-$(date +%F-%H%M)"
    ```
 
-3. Nối lại card mạng, rồi chạy trong WSL:
+3. Chạy trong WSL:
 
    ```bash
    ansible-playbook playbooks/database.yml

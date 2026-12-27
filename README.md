@@ -5,10 +5,9 @@
 A clinic appointment service that stays up when a server dies: highly available
 on-premises VMs, configured with Ansible.
 
-**Status: in development.** On every push, CI builds the whole platform on six containers,
-then kills a load balancer, an application server and the primary database in turn, and
-checks that booking works again. Nothing runs on VMs yet, so the targets below have not
-been measured there.
+**Status:** runs on six VMware VMs, with the failures below measured there. On every push, CI also
+builds the platform on six containers, kills a load balancer, an application server and the primary
+database in turn, and checks that booking works again.
 
 ![Booking page, with the status strip showing which server answered](docs/images/website.png)
 
@@ -34,12 +33,17 @@ flowchart TB
     db1 -- backups + WAL --> repo[(pgBackRest repository on lb2)]
 ```
 
-| Failure | Planned response | Target |
-|---|---|---|
-| Load balancer down | Keepalived moves the virtual IP | 5 s or less |
-| App server down | HAProxy removes it from rotation | 10 s or less |
-| Primary database down | Operator promotes the replica from a runbook | RTO 10 min or less |
-| Data deleted | Point-in-time restore from backup | 15 min or less |
+| Failure | Response | Target | Measured on the VMs |
+|---|---|---|---|
+| Load balancer down | Keepalived moves the virtual IP | 5 s or less | 4.2 s, worst of 3 |
+| App server down | HAProxy removes it from rotation | 10 s or less | 6.1 s, worst of 3 |
+| Primary database down | Operator promotes the replica from a runbook | RTO 10 min or less | 14 s with the steps scripted, 0 of 68 confirmed bookings lost |
+| Data deleted | Point-in-time restore from backup | 15 min or less | 24 s with 30 MB of data |
+
+Light load, one laptop. Full results: [acceptance results](docs/ACCEPTANCE_RESULTS.md). Measuring on real VMs
+also exposed two outages that the container tests had missed:
+[a dead database that took the site down](docs/postmortems/2026-12-27-dead-database-took-the-site-down.md) and
+[a restore that created two primaries](docs/postmortems/2026-12-27-restore-created-two-primaries.md).
 
 Database failover is deliberately manual: with only two database nodes there is
 no quorum, so automatic promotion would risk split-brain.
@@ -71,12 +75,12 @@ infrastructure something real to protect.
 
 ## Documentation
 
-Detailed documents are in Vietnamese.
+Detailed documents are in Vietnamese, one topic per file.
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md)
-- [Workstation setup](docs/SETUP.md)
-- [Runbook: promote the replica](docs/runbooks/promote-replica.md)
-- [Runbook: restore the database](docs/runbooks/restore-database.md)
-- [Incident log](docs/INCIDENT_LOG.md)
+- **[Learn it from the start](docs/learn/README.md)**
+- [Architecture](docs/ARCHITECTURE.md) and [design decisions](docs/DECISIONS.md)
+- [Workstation and lab setup](docs/setup/README.md)
+- [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md) and [results](docs/ACCEPTANCE_RESULTS.md)
+- Runbooks: [promote the replica](docs/runbooks/promote-replica.md), [restore the database](docs/runbooks/restore-database.md)
+- [Incidents](docs/incidents/README.md) and [post-mortems](docs/postmortems/)
 - [Learning progress](docs/LEARNING_PROGRESS.md)

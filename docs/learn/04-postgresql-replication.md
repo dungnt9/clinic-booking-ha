@@ -16,6 +16,7 @@ thay. Replication **không phải backup**: lệnh `DROP TABLE` cũng được s
 
 ## Trong dự án
 - App khai báo cả hai máy và chọn máy cho phép ghi (`TargetSessionAttributes.ReadWrite`).
+- `postgresql-single-primary` chạy trước mỗi lần PostgreSQL khởi động: máy kia đang là primary thì từ chối chạy.
 - File `guard.yml` dừng playbook khi inventory và dữ liệu trên máy mâu thuẫn.
 - Quy trình: [runbook promote](../runbooks/promote-replica.md).
 
