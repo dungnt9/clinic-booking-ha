@@ -17,7 +17,7 @@ lỗi đầu tiên đến lúc nhận câu trả lời thành công đầu tiên
 | C2 | TESTED: 14,1 giây khi script gõ lệnh. Người làm theo runbook sẽ lâu hơn | `scripts/vm/measure-database-failover.sh db2 db1` |
 | C3 | TESTED: RPO 0, mất 0/68 lịch đã xác nhận. Replication bất đồng bộ nên tải nặng vẫn có thể mất | Như C2 |
 | C4 | TESTED: primary cũ từ chối khởi động, Prometheus thấy tối đa 1 primary | Bật lại db2 sau C2 |
-| D1 | Một phần: full chạy được, timer đã đặt. Chưa chờ tới lịch đêm | `systemctl list-timers`, `pgbackrest info` |
+| D1 | TESTED trên VM: full chạy được; timer diff tự chạy theo lịch tạm lúc 21:24 ngày 27/12/2026, backup xong trong 13 giây. Lịch thật là 01:00, chưa quan sát đúng giờ đó | `systemctl list-timers`, `journalctl -u pgbackrest-backup@diff`, `pgbackrest info` |
 | D2 | TESTED: 678/678 dòng, checksum khớp, 24 giây | [Runbook khôi phục](runbooks/restore-database.md) |
 | D3 | TESTED: backup bị chặn thì service báo lỗi và mốc "lần cuối thành công" không đổi. Giả mốc đó thành 27 giờ trước thì `BackupTooOld` tới Alertmanager sau 307 giây, hết sau 15 giây. Backup lỗi không báo ngay mà chờ đủ 26 giờ | `pgbackrest stop`, sửa `clinicup_backup.prom` trên lb2 |
 | E1 | TESTED: 54 giây | Dừng `appointments-api` trên app1 |

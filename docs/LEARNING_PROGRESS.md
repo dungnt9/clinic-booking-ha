@@ -16,7 +16,7 @@
 | App .NET, trang web React | TESTED trong container (2026-12-26) | 20 yêu cầu cùng một giờ: 1 × 201, 19 × 409; `scripts/test-api-failover.sh`: PASS, ghi lại sau 9 giây |
 | Role `app` (systemd) | TESTED trên VM (2026-12-27) | B4, C2: [kết quả đo](ACCEPTANCE_RESULTS.md) |
 | PostgreSQL replication | TESTED trên VM (2026-12-27) | C1–C4: [kết quả đo](ACCEPTANCE_RESULTS.md) |
-| Backup và restore | TESTED trên VM (2026-12-27) | D2, D3: [kết quả đo](ACCEPTANCE_RESULTS.md); lịch đêm chưa kiểm chứng |
+| Backup và restore | TESTED trên VM (2026-12-27) | D1, D2, D3: [kết quả đo](ACCEPTANCE_RESULTS.md) |
 | Prometheus, Alertmanager, Grafana | TESTED trên VM (2026-12-27) | E1–E4: [kết quả đo](ACCEPTANCE_RESULTS.md) |
 | Molecule, GitHub Actions | TESTED (2026-12-27) | [GitHub Actions](https://github.com/dungnt9/clinic-booking-ha/actions) |
 | Điều tra sự cố, post-mortem | IMPLEMENTED (2026-12-27) | 2 bài trong `docs/postmortems/` |
