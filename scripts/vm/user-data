@@ -1,0 +1,35 @@
+#cloud-config
+# Unattended Ubuntu Server install for the VM template. build-installer-iso.sh fills in the SSH key.
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  identity:
+    hostname: clinicup-template
+    username: ops
+    # Locked: logins use the SSH key only
+    password: "!"
+  ssh:
+    install-server: true
+    allow-pw: false
+    authorized-keys:
+      - "@SSH_PUBLIC_KEY@"
+  storage:
+    layout:
+      name: direct
+  packages:
+    - open-vm-tools
+  late-commands:
+    - echo 'ops ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/90-ops
+    - chmod 0440 /target/etc/sudoers.d/90-ops
+    # Undo what the installer pins, so that each clone reads its name, address and user from VMware.
+    # 99-installer.cfg also holds the identity above: create-vms.ps1 creates the user again.
+    - rm -f /target/etc/cloud/cloud.cfg.d/99-installer.cfg
+    - rm -f /target/etc/cloud/cloud.cfg.d/90-installer-network.cfg
+    - rm -f /target/etc/cloud/cloud-init.disabled
+    - rm -f /target/etc/netplan/*.yaml
+    - 'echo "datasource_list: [VMware, None]" > /target/etc/cloud/cloud.cfg.d/99-clinicup.cfg'
+    - curtin in-target -- cloud-init clean --logs --machine-id
+    - rm -f /target/etc/ssh/ssh_host_*
+  shutdown: poweroff
