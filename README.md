@@ -19,6 +19,11 @@ configured with Ansible.
 | Primary database down | Operator promotes the replica from a runbook | RTO 10 min or less | 14 s with the steps scripted, 0 of 68 confirmed bookings lost |
 | Data deleted | Point-in-time restore from backup | 15 min or less | 24 s with 30 MB of data |
 
+Light load, one laptop. Full results: [acceptance results](docs/ACCEPTANCE_RESULTS.md). Measuring on real VMs
+also exposed two outages that the container tests had missed:
+[a dead database that took the site down](docs/postmortems/2026-12-27-dead-database-took-the-site-down.md) and
+[a restore that created two primaries](docs/postmortems/2026-12-27-restore-created-two-primaries.md).
+
 The page explains this to visitors too, and shows which server is answering right now:
 
 <img src="docs/images/failures.png" width="88%" alt="The page breaks a part on paper and shows what takes over, with the measured time">
@@ -49,11 +54,6 @@ flowchart TB
     db1 -- streaming replication --> db2[(db2: PostgreSQL replica)]
     db1 -- backups + WAL --> repo[(pgBackRest repository on lb2)]
 ```
-
-Light load, one laptop. Full results: [acceptance results](docs/ACCEPTANCE_RESULTS.md). Measuring on real VMs
-also exposed two outages that the container tests had missed:
-[a dead database that took the site down](docs/postmortems/2026-12-27-dead-database-took-the-site-down.md) and
-[a restore that created two primaries](docs/postmortems/2026-12-27-restore-created-two-primaries.md).
 
 Database failover is deliberately manual: with only two database nodes there is
 no quorum, so automatic promotion would risk split-brain.
