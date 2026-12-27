@@ -9,7 +9,9 @@ on-premises VMs, configured with Ansible.
 builds the platform on six containers, kills a load balancer, an application server and the primary
 database in turn, and checks that booking works again.
 
-![Booking page, with the status strip showing which server answered](docs/images/website.png)
+![Front page: a neighbourhood clinic and the next free time](docs/images/website.png)
+
+![The page can break a part on paper and shows what takes over, with the measured time](docs/images/website-failures.png)
 
 ## The problem
 
@@ -60,7 +62,7 @@ no quorum, so automatic promotion would risk split-brain.
 | Find out before patients call | Prometheus, Alertmanager (optional Telegram messages), Grafana |
 | Catch mistakes before they reach a server | Molecule, GitHub Actions |
 
-The application is a small React and .NET booking page. It exists to give the
+The application is a small React and .NET booking page in Vietnamese and English. It exists to give the
 infrastructure something real to protect.
 
 ### Left out on purpose
@@ -79,6 +81,7 @@ Detailed documents are in Vietnamese, one topic per file.
 
 - **[Learn it from the start](docs/learn/README.md)**
 - [Architecture](docs/ARCHITECTURE.md) and [design decisions](docs/DECISIONS.md)
+- [The website and the story behind it](docs/WEBSITE.md)
 - [Setup from an empty Windows computer](docs/setup/README.md)
 - [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md) and [results](docs/ACCEPTANCE_RESULTS.md)
 - Runbooks: [promote the replica](docs/runbooks/promote-replica.md), [restore the database](docs/runbooks/restore-database.md)
