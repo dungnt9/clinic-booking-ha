@@ -73,7 +73,7 @@ start_replica() {
 start_api() {
   docker run --detach --name "$api" --network "$network" \
     --env ASPNETCORE_URLS=http://0.0.0.0:8080 \
-    --env "DB_CONNECTION=Host=$primary,$replica;Database=clinicup;Username=postgres;Password=$password;Timeout=3;Command Timeout=5;Host Recheck Seconds=2" \
+    --env "DB_CONNECTION=Host=$primary,$replica;Database=clinicup;Username=postgres;Password=$password;Timeout=1;Command Timeout=5;Host Recheck Seconds=10" \
     --volume "$repository/dist/appointments-api.tar.gz:/release.tar.gz:ro" \
     debian:stable-slim sh -c \
     'mkdir /app && tar -xzf /release.tar.gz -C /app && exec /app/AppointmentsApi' >/dev/null
