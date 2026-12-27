@@ -36,6 +36,8 @@ Không dùng ansible-core 2.22: bản này đòi Python 3.13, còn Ubuntu 24.04 
    cho Windows. winget không có gói này.
 2. Cài đặt. Nếu trình cài đặt hỏi về Windows Hypervisor Platform thì đồng ý, vì
    máy đang dùng WSL. Khởi động lại nếu được yêu cầu.
+   Cách khác: `scripts/workstation/install-vmware.ps1` (quyền admin) làm bước 2 và 3 tự động. Mã
+   thoát 3010 mà VMware chưa có trên máy nghĩa là phải khởi động lại Windows rồi chạy lại.
 3. Mở **Virtual Network Editor** bằng quyền admin, chọn VMnet8:
    - Subnet IP `192.168.77.0`, mask `255.255.255.0`
    - NAT Settings: gateway `192.168.77.2`
