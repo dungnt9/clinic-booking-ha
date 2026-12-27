@@ -38,7 +38,7 @@
         ca_path: /tmp/tls.crt
         return_content: true
       register: platform_site
-      failed_when: "'ClinicUp' not in platform_site.content"
+      failed_when: "'Đặt lịch khám' not in platform_site.content"
 
     - name: Check that plain HTTP redirects to HTTPS
       ansible.builtin.uri:

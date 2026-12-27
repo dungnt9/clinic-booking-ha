@@ -1,58 +1,58 @@
-/* A paper appointment slip: a yellow stub torn along a dotted line */
 .ticket {
-  align-self: start;
-  overflow: hidden;
-  border-radius: var(--radius-large);
-  background: var(--surface-muted);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-6);
+  padding: var(--space-6);
 }
 
 .ticket__stub {
   padding: var(--space-5);
-  border-bottom: 4px dotted var(--page);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-radius: var(--radius-large);
+  background: var(--tint);
+  overflow-wrap: anywhere;
 }
 
-.ticket h3:focus {
-  outline: none;
+.ticket__label {
+  margin-top: var(--space-5);
 }
 
 .ticket__number {
-  display: grid;
-  margin-top: var(--space-4);
-}
-
-.ticket__number strong {
-  font-family: var(--font-sign);
-  font-size: 5.5rem;
+  margin-bottom: var(--space-4);
+  font-size: 5rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
-  line-height: 0.95;
-}
-
-.ticket__when {
-  margin-top: var(--space-3);
-  font-size: 1.125rem;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
 .ticket__next {
   display: grid;
-  gap: var(--space-3);
-  padding: var(--space-5);
+  align-content: center;
+  gap: var(--space-4);
 }
 
 .ticket__next ol {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin: 0;
   padding-left: 1.25em;
 }
 
-.ticket__again {
-  min-height: 44px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.ticket__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 760px) {
+  .ticket {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+
+  .ticket__actions .button {
+    width: 100%;
+  }
 }

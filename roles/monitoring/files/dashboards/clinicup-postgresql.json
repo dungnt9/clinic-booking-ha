@@ -1,6 +1,6 @@
 {
   "uid": "clinicup-postgresql",
-  "title": "ClinicUp: database",
+  "title": "Clinic Booking: database",
   "description": "Replication, load and backups of PostgreSQL",
   "tags": [
     "clinicup"
@@ -16,7 +16,7 @@
   "links": [
     {
       "type": "dashboards",
-      "title": "ClinicUp",
+      "title": "Clinic Booking",
       "tags": [
         "clinicup"
       ],

@@ -19,12 +19,12 @@ docker run --rm hello-world
 
 ## 2. Tải repo
 
-Các bài sau giả định repo nằm ở `C:\Projects\clinicup`. Đặt chỗ khác thì thay đường dẫn cho đúng.
+Các bài sau giả định repo nằm ở `C:\Projects\clinic-booking-ha`. Đặt chỗ khác thì thay đường dẫn cho đúng.
 
 ```powershell
 New-Item -ItemType Directory -Force C:\Projects
 cd C:\Projects
-git clone https://github.com/dungnt9/clinicup.git
+git clone https://github.com/dungnt9/clinic-booking-ha.git
 ```
 
 ## 3. Chạy thử
@@ -32,7 +32,7 @@ git clone https://github.com/dungnt9/clinicup.git
 Mở **Git Bash** (không phải PowerShell):
 
 ```bash
-cd /c/Projects/clinicup
+cd /c/Projects/clinic-booking-ha
 bash scripts/test.sh haproxy        # test một role
 bash scripts/build-app.sh           # tạo dist/appointments-api.tar.gz
 bash scripts/test-platform.sh       # dựng cả 6 máy trong container, rồi tắt từng máy

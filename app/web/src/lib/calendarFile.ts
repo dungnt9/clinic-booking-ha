@@ -9,7 +9,7 @@ export function calendarFile(id: number, title: string, startsAt: Date): string 
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//ClinicUp//Appointments//EN',
+    'PRODID:-//Clinic Booking//Appointments//EN',
     'BEGIN:VEVENT',
     `UID:${id}@clinicup.lab`,
     `DTSTAMP:${stamp(new Date())}`,

@@ -16,7 +16,7 @@ touch "$work/meta-data"
 
 cat >"$work/grub.cfg" <<'GRUB'
 set timeout=1
-menuentry "Install the ClinicUp template" {
+menuentry "Install the Clinic Booking template" {
     linux /casper/vmlinuz autoinstall ds=nocloud\;s=/cdrom/nocloud/ ---
     initrd /casper/initrd
 }

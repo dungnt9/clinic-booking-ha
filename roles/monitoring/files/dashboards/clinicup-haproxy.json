@@ -1,6 +1,6 @@
 {
   "uid": "clinicup-haproxy",
-  "title": "ClinicUp: web traffic",
+  "title": "Clinic Booking: web traffic",
   "description": "What visitors experience through HAProxy",
   "tags": [
     "clinicup"
@@ -16,7 +16,7 @@
   "links": [
     {
       "type": "dashboards",
-      "title": "ClinicUp",
+      "title": "Clinic Booking",
       "tags": [
         "clinicup"
       ],

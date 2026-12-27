@@ -1,0 +1,57 @@
+.booking-details {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  min-height: 360px;
+}
+
+.booking-details__field {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 480px;
+}
+
+.booking-details label {
+  font-weight: 600;
+}
+
+.booking-details input {
+  width: 100%;
+  min-height: 52px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.booking-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.booking-details__summary {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-details__summary li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.booking-details__summary .icon {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 560px) {
+  .booking-details__actions .button {
+    width: 100%;
+  }
+}

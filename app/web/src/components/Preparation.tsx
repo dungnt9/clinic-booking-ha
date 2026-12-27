@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../hooks/useLanguage';
+import { Icon } from './Icon';
 import './Preparation.css';
 
 export function Preparation() {
@@ -13,7 +14,13 @@ export function Preparation() {
       <div className="band__content preparation__columns">
         <div>
           <h2 id="prepare-title">{text.title}</h2>
-          <p>{text.lead}</p>
+          <p className="soft">{text.lead}</p>
+          <p className="preparation__emergency">
+            <Icon name="phone" />
+            {text.emergency}
+          </p>
+        </div>
+        <div>
           <div className="preparation__visits" role="group" aria-label={text.group}>
             {text.visits.map(({ name }, index) => (
               <button key={name} type="button" aria-pressed={index === chosen} onClick={() => setChosen(index)}>
@@ -21,13 +28,17 @@ export function Preparation() {
               </button>
             ))}
           </div>
+          <ul key={visit.name} className="preparation__list" aria-label={visit.name}>
+            {visit.items.map((item) => (
+              <li key={item}>
+                <label>
+                  <input type="checkbox" />
+                  <span>{item}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="preparation__list" aria-live="polite" aria-label={visit.name}>
-          {visit.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <p className="preparation__emergency">{text.emergency}</p>
       </div>
     </section>
   );

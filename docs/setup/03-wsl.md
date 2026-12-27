@@ -32,7 +32,7 @@ Thiếu phần này, thư mục dưới `/mnt/c` cho mọi user ghi và Ansible 
 Kiểm tra, dòng đầu phải là `drwxr-xr-x`:
 
 ```bash
-ls -ld /mnt/c/Projects/clinicup
+ls -ld /mnt/c/Projects/clinic-booking-ha
 ```
 
 ## 3. SSH key cho VM

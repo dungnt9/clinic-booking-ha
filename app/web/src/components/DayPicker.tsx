@@ -28,7 +28,6 @@ export function DayPicker({ days, bookedTimes, selected, onSelect }: DayPickerPr
           >
             <span>{label.weekday}</span>
             <strong>{label.day}</strong>
-            <span>{label.month}</span>
             <span className="day-picker__free">{free ?? '…'}</span>
           </button>
         );

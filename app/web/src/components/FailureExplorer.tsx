@@ -50,8 +50,11 @@ export function FailureExplorer() {
         </ol>
         <div className="failures__time" aria-live="polite">
           <p className="failures__seconds">{text.seconds(failure.seconds.toLocaleString(language))}</p>
-          <p>{text.limit(text.failures[chosen].limit)}</p>
-          <p>{text.failures[chosen].effect}</p>
+          <div className="failures__bar" aria-hidden="true">
+            <span style={{ width: `${(failure.seconds / failure.limitSeconds) * 100}%` }} />
+          </div>
+          <p className="failures__limit">{text.limit(text.failures[chosen].limit)}</p>
+          <p className="failures__effect">{text.failures[chosen].effect}</p>
         </div>
       </div>
       <p className="failures__note">{text.measured}</p>

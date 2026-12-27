@@ -7,7 +7,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <p>{content.footer.demo}</p>
-      <a href="https://github.com/dungnt9/clinicup">{content.footer.code}</a>
+      <a href="https://github.com/dungnt9/clinic-booking-ha">{content.footer.code}</a>
     </footer>
   );
 }

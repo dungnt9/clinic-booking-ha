@@ -1,6 +1,6 @@
 {
   "uid": "clinicup-hosts",
-  "title": "ClinicUp: hosts",
+  "title": "Clinic Booking: hosts",
   "description": "CPU, memory, disk and network of every server",
   "tags": [
     "clinicup"
@@ -16,7 +16,7 @@
   "links": [
     {
       "type": "dashboards",
-      "title": "ClinicUp",
+      "title": "Clinic Booking",
       "tags": [
         "clinicup"
       ],

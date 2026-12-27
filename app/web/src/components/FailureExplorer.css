@@ -1,59 +1,85 @@
 .failures {
   margin-top: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-large);
+  background: var(--field-raised);
 }
 
 .failures__choices {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-block: var(--space-4) var(--space-5);
+  margin-block: var(--space-4) var(--space-6);
 }
 
 .failures__choices button {
-  min-height: 48px;
+  min-height: 44px;
   padding-inline: var(--space-4);
-  border: 2px solid var(--on-deep-soft);
-  border-radius: var(--radius);
+  border: 1px solid var(--field-line);
+  border-radius: 999px;
   background: transparent;
   color: inherit;
-  font-weight: 600;
+  font-weight: 500;
+}
+
+.failures__choices button:hover {
+  background: var(--brand-field);
 }
 
 .failures__choices button[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #06323e;
 }
 
 .failures__result {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-7);
 }
 
+/* Requests travel left to right; the lines between tiers show the way */
 .failures__tiers {
+  --gap: 28px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .failures__tiers li {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
+}
+
+.failures__tiers li + li::before {
+  position: absolute;
+  top: 58%;
+  right: 100%;
+  width: var(--gap);
+  border-top: 2px dashed var(--field-line);
+  content: '';
+}
+
+.failures__tiers h4 {
+  color: var(--on-field-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .failures__machine {
   display: grid;
   flex: 1;
   align-content: center;
-  min-height: 88px;
-  padding: var(--space-3);
+  min-height: 92px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius);
-  background: var(--deep-raised);
+  background: var(--brand-field);
   font-size: 0.875rem;
   transition: background-color 200ms ease;
 }
@@ -63,42 +89,79 @@
 }
 
 .failures__machine:is([data-state='down'], [data-state='emptied']) {
-  background: var(--action);
-  color: var(--on-action);
+  border: 1px dashed var(--accent);
+  background: transparent;
+  color: var(--accent);
 }
 
 .failures__machine[data-state='takesOver'] {
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #06323e;
   font-weight: 600;
 }
 
 .failures__seconds {
-  color: var(--accent);
-  font-family: var(--font-sign);
   font-size: 4rem;
   font-weight: 700;
-  line-height: 1;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
-.failures__time p + p {
-  margin-top: var(--space-3);
+/* How much of the allowed time was used */
+.failures__bar {
+  height: 10px;
+  margin-block: var(--space-3) var(--space-2);
+  border-radius: 5px;
+  background: var(--brand-field);
+}
+
+.failures__bar span {
+  display: block;
+  min-width: 10px;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--accent);
+  transition: width 300ms ease;
+}
+
+.failures__effect {
+  margin-top: var(--space-4);
 }
 
 .failures__note {
-  margin-top: var(--space-4);
-  color: var(--on-deep-soft);
+  margin-top: var(--space-5);
+}
+
+.failures__note,
+.failures__limit {
+  color: var(--on-field-soft);
   font-size: 0.875rem;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .failures__result {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
   }
 }
 
 @media (max-width: 560px) {
+  .failures__seconds {
+    font-size: 3rem;
+  }
+
+  .failures {
+    margin-inline: calc(-1 * var(--space-2));
+    padding: var(--space-4);
+  }
+
   .failures__tiers {
+    --gap: 16px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .failures__tiers li:nth-child(3)::before {
+    display: none;
   }
 }

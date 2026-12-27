@@ -1,5 +1,5 @@
 .band {
-  padding: clamp(40px, 6vw, 80px) var(--page-gutter);
+  padding: clamp(48px, 7vw, 96px) var(--page-gutter);
 }
 
 .band__content {
@@ -8,7 +8,7 @@
 }
 
 .band h2 {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .button {
@@ -16,11 +16,11 @@
   place-items: center;
   min-height: 52px;
   padding-inline: var(--space-5);
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--radius);
   background: var(--action);
   color: var(--on-action);
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
 }
@@ -30,5 +30,47 @@
 }
 
 .button:disabled {
-  opacity: 0.7;
+  background: var(--surface-muted);
+  color: var(--ink-faint);
+  cursor: not-allowed;
+}
+
+.button--quiet {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--quiet:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.notice {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--warning);
+  color: var(--on-warning);
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+.icon {
+  flex: none;
+  width: 24px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

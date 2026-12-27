@@ -1,52 +1,90 @@
+import { useEffect, useRef, useState } from 'react';
+import type { BookedSlot } from '../api/appointments';
+import { useBookedTimes } from '../hooks/useBookedTimes';
 import { useLanguage } from '../hooks/useLanguage';
-import type { Slot } from '../lib/schedule';
-import { BookingForm } from './BookingForm';
-import { DayPicker } from './DayPicker';
-import { TimePicker } from './TimePicker';
+import { openDays } from '../lib/schedule';
+import { BookingDetails } from './BookingDetails';
+import { BookingSteps } from './BookingSteps';
+import { BookingTicket } from './BookingTicket';
+import { TimeStep } from './TimeStep';
 import './Booking.css';
 
-interface BookingProps {
-  days: string[];
-  date: string;
-  time: string | null;
-  bookedTimes: Set<number> | null;
-  failed: boolean;
-  onChoose: (slot: Slot | { date: string; time: null }) => void;
-  onBooked: () => void;
-}
+const DAYS_SHOWN = 6;
 
-export function Booking({ days, date, time, bookedTimes, failed, onChoose, onBooked }: BookingProps) {
-  const { content } = useLanguage();
+/** The three steps of a booking: choose a time, give a name, keep the number. */
+export function Booking() {
+  const text = useLanguage().content.booking;
+  const [days] = useState(() => openDays(DAYS_SHOWN));
+  const [date, setDate] = useState(days[0]!);
+  const [time, setTime] = useState<string | null>(null);
+  const [name, setName] = useState('');
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [booking, setBooking] = useState<BookedSlot | null>(null);
+  const [justTaken, setJustTaken] = useState(false);
+  const { bookedTimes, failed, reload } = useBookedTimes(days[0]!, days.at(-1)!);
+  const card = useRef<HTMLElement>(null);
+  const shownStep = useRef(step);
+
+  // A new step starts at its top, for the eye and for a screen reader
+  useEffect(() => {
+    if (shownStep.current !== step) {
+      shownStep.current = step;
+      card.current?.focus({ preventScroll: true });
+      card.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [step]);
+
+  function choose(nextDate: string, nextTime: string | null) {
+    setDate(nextDate);
+    setTime(nextTime);
+    setJustTaken(false);
+  }
+
+  function restart() {
+    choose(date, null);
+    setName('');
+    setBooking(null);
+    setStep(1);
+  }
 
   return (
-    <section className="band booking" id="book" aria-labelledby="book-title">
-      <div className="band__content">
-        <h2 id="book-title">{content.booking.title}</h2>
-        <div className="booking__columns">
-          <div className="booking__schedule">
-            <DayPicker
-              days={days}
-              bookedTimes={bookedTimes}
-              selected={date}
-              onSelect={(next) => onChoose({ date: next, time: null })}
-            />
-            <TimePicker
-              date={date}
-              bookedTimes={bookedTimes}
-              failed={failed}
-              selected={time}
-              onSelect={(next) => onChoose({ date, time: next })}
-            />
-          </div>
-          <BookingForm
-            key={`${date} ${time}`}
-            date={date}
-            time={time}
-            onBooked={onBooked}
-            onReset={() => onChoose({ date, time: null })}
-          />
-        </div>
-      </div>
+    <section className="booking" id="book" aria-label={text.title} ref={card} tabIndex={-1}>
+      <BookingSteps current={step} />
+      {step === 1 && (
+        <TimeStep
+          days={days}
+          date={date}
+          time={time}
+          bookedTimes={bookedTimes}
+          failed={failed}
+          justTaken={justTaken}
+          onChoose={choose}
+          onContinue={() => setStep(2)}
+        />
+      )}
+      {step === 2 && time && (
+        <BookingDetails
+          date={date}
+          time={time}
+          name={name}
+          onName={setName}
+          onBack={() => setStep(1)}
+          onBooked={(slot) => {
+            setBooking(slot);
+            setStep(3);
+            reload();
+          }}
+          onTaken={() => {
+            choose(date, null);
+            setJustTaken(true);
+            setStep(1);
+            reload();
+          }}
+        />
+      )}
+      {step === 3 && time && booking && (
+        <BookingTicket id={booking.id} name={name.trim()} date={date} time={time} onDone={restart} />
+      )}
     </section>
   );
 }

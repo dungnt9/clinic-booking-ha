@@ -1,51 +1,38 @@
-/* Colours of a Vietnamese neighbourhood clinic: ochre walls, green shutters, roof tiles, morning sky */
+/* Petrol fields, white work areas, coral only where something needs attention */
 :root {
   color-scheme: light dark;
 
-  --font-sign: 'Phudu', 'Be Vietnam Pro', system-ui, sans-serif;
+  --page: light-dark(#ffffff, #0a1a20);
+  --surface: light-dark(#ffffff, #10262e);
+  --surface-hover: light-dark(#dcf1f3, #1d3f4a);
+  --surface-muted: light-dark(#eff4f5, #17323b);
+  --tint: light-dark(#d5f0f2, #17424d);
+  --line: light-dark(#dbe5e7, #24444e);
+  --line-strong: light-dark(#8ea6ac, #4d7581);
 
-  --page: #ffffff;
-  --surface: #ffffff;
-  --surface-hover: #d6e6df;
-  --surface-muted: #e9f1ed;
-  --line: #b5c8c0;
+  --ink: light-dark(#0b2229, #ebf5f6);
+  --ink-soft: light-dark(#4a636a, #a6bfc5);
+  --ink-faint: light-dark(#6a8087, #809aa1);
 
-  --ink: #14231e;
-  --ink-soft: #45584f;
-  --ink-faint: #6b7d75;
+  --action: light-dark(#07596b, #7edbe8);
+  --action-hover: light-dark(#054453, #a5e8f1);
+  --on-action: light-dark(#ffffff, #06323e);
 
-  --brand: #146049;
-  --on-brand: #ffffff;
-  --accent: #ffc83d;
-  --on-accent: #2a2005;
-  --action: #c23b1a;
-  --action-hover: #a53014;
-  --on-action: #ffffff;
-  --deep: #0d3a2f;
-  --deep-raised: #1c5445;
-  --on-deep: #f3f8f5;
-  --on-deep-soft: #b3cdc3;
+  --brand-field: light-dark(#064a5a, #07323d);
+  --field-raised: light-dark(#0c5b6d, #0e4250);
+  --field-line: light-dark(#4c8d9b, #3b6c79);
+  --on-field: #ffffff;
+  --on-field-soft: #bfdde2;
+  --accent: #ff9b80;
 
-  --field: #ffffff;
-  --on-field: #14231e;
-  --danger: #b3261e;
-  --down: #ff7a5c;
-  --server-first: #ffc83d;
-  --server-second: #7cc4f0;
+  --warning: light-dark(#ffe6df, #55251a);
+  --on-warning: light-dark(#6b1f0c, #ffd9cf);
+  --shadow: 0 1px 2px rgb(4 40 50 / 12%), 0 20px 48px rgb(4 40 50 / 16%);
 
-  --sky-top: #9fd8ea;
-  --sky-low: #fdebc3;
-  --on-sky: #14231e;
-  --sun: #fff6d6;
-  --far: #bcd9d3;
-  --wall: #ffc83d;
-  --wall-shade: #e5a51f;
-  --ground: #146049;
-  --on-ground: #ffffff;
-
-  --radius: 10px;
-  --radius-large: 20px;
-  --page-width: 1240px;
+  --radius: 12px;
+  --radius-large: 24px;
+  --hero-overlap: 88px;
+  --page-width: 1280px;
   --page-gutter: clamp(16px, 4vw, 40px);
   --content-width: calc(var(--page-width) - 2 * var(--page-gutter));
 
@@ -53,32 +40,6 @@
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
-  --space-6: 40px;
+  --space-6: 36px;
   --space-7: 64px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #0c1714;
-    --surface: #14231f;
-    --surface-hover: #24413a;
-    --surface-muted: #182b26;
-    --line: #35504a;
-
-    --ink: #eaf3ef;
-    --ink-soft: #a9beb6;
-    --ink-faint: #7b9189;
-
-    --accent: #f0b429;
-    --danger: #ff8a80;
-
-    --sky-top: #0e2136;
-    --sky-low: #2f4a5c;
-    --on-sky: #f3f8f5;
-    --sun: #f4efd9;
-    --far: #20394a;
-    --wall: #d99a1c;
-    --wall-shade: #b57c10;
-    --ground: #0a2a21;
-  }
 }

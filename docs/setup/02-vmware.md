@@ -26,7 +26,7 @@ chạy lại lệnh `curl.exe`, nó tải tiếp phần còn thiếu.
 **Cách tự động.** Mở PowerShell bằng *Run as administrator*:
 
 ```powershell
-cd C:\Projects\clinicup
+cd C:\Projects\clinic-booking-ha
 powershell -ExecutionPolicy Bypass -File scripts\workstation\install-vmware.ps1
 ```
 

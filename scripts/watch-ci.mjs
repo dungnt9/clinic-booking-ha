@@ -1,7 +1,7 @@
 // Waits for the CI run of a commit and prints each job, with the reason when one failed.
 //   node scripts/watch-ci.mjs $(git rev-parse HEAD)
 // Polls sparingly: GitHub allows 60 anonymous requests per hour.
-const api = 'https://api.github.com/repos/dungnt9/clinicup';
+const api = 'https://api.github.com/repos/dungnt9/clinic-booking-ha';
 const sha = process.argv[2];
 
 const minutes = (count) => new Promise((resolve) => setTimeout(resolve, count * 60_000));

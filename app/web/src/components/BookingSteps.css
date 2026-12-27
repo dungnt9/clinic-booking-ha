@@ -1,0 +1,50 @@
+.booking-steps {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  list-style: none;
+}
+
+.booking-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.booking-steps li[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.booking-steps__mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.booking-steps__mark .icon {
+  width: 16px;
+}
+
+li[aria-current] .booking-steps__mark,
+li[data-done='true'] .booking-steps__mark {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+@media (max-width: 560px) {
+  .booking-steps {
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.875rem;
+  }
+}

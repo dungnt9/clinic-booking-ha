@@ -1,10 +1,19 @@
 .time-picker {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
-.time-picker h4 {
-  margin-bottom: var(--space-3);
+.time-picker h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.time-picker h2::first-letter {
+  text-transform: uppercase;
+}
+
+.time-picker h3 {
+  margin-bottom: var(--space-2);
   color: var(--ink-soft);
   font-size: 0.875rem;
   font-weight: 500;
@@ -12,39 +21,37 @@
 
 .time-picker__times {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
 .time-picker__time {
   min-height: 48px;
-  border: 1px solid var(--line);
+  padding: 0;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  transition:
-    background-color 120ms ease,
-    border-color 120ms ease;
+  font-weight: 600;
+  transition: background-color 120ms ease;
 }
 
 .time-picker__time:hover:not(:disabled) {
-  border-color: var(--brand);
   background: var(--surface-hover);
 }
 
 .time-picker__time[aria-pressed='true'] {
-  border-color: var(--highlight);
-  background: var(--highlight);
-  color: var(--on-highlight);
-  font-weight: 700;
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
 }
 
 .time-picker__time:disabled {
   border-color: transparent;
   background: var(--surface-muted);
   color: var(--ink-faint);
+  font-weight: 400;
   text-decoration: line-through;
   cursor: not-allowed;
 }
@@ -53,6 +60,8 @@
   text-decoration: none;
 }
 
-.time-picker__problem {
-  color: var(--danger);
+@media (max-width: 1100px) {
+  .time-picker__times {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

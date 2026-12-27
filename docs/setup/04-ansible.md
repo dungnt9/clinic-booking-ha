@@ -3,7 +3,7 @@
 Trong Ubuntu:
 
 ```bash
-cd /mnt/c/Projects/clinicup
+cd /mnt/c/Projects/clinic-booking-ha
 python3 -m venv ~/.venvs/clinicup
 source ~/.venvs/clinicup/bin/activate
 pip install -r requirements.txt

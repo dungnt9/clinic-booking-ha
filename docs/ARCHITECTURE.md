@@ -1,4 +1,4 @@
-# Kiến trúc ClinicUp
+# Kiến trúc hệ thống
 
 Lý do của từng lựa chọn: [DECISIONS.md](DECISIONS.md).
 

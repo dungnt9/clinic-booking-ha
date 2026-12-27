@@ -5,12 +5,11 @@ import './TimePicker.css';
 interface TimePickerProps {
   date: string;
   bookedTimes: Set<number> | null;
-  failed: boolean;
   selected: string | null;
   onSelect: (time: string) => void;
 }
 
-export function TimePicker({ date, bookedTimes, failed, selected, onSelect }: TimePickerProps) {
+export function TimePicker({ date, bookedTimes, selected, onSelect }: TimePickerProps) {
   const { language, content } = useLanguage();
   const now = Date.now();
   const sessions = [
@@ -20,15 +19,10 @@ export function TimePicker({ date, bookedTimes, failed, selected, onSelect }: Ti
 
   return (
     <div className="time-picker" aria-busy={bookedTimes === null}>
-      <h3>{dayLabel(date, language).full}</h3>
-      {failed && (
-        <p className="time-picker__problem" role="status">
-          {content.booking.refreshFailed}
-        </p>
-      )}
+      <h2>{dayLabel(date, language).full}</h2>
       {sessions.map((session) => (
         <div key={session.name} role="group" aria-label={session.name}>
-          <h4>{session.name}</h4>
+          <h3>{session.name}</h3>
           <div className="time-picker__times">
             {session.times.map((time) => {
               const instant = toInstant(date, time).getTime();

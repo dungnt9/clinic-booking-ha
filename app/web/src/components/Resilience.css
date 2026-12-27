@@ -1,27 +1,25 @@
 .resilience {
-  background: var(--deep);
-  color: var(--on-deep);
-}
-
-.resilience a {
-  color: inherit;
-  text-underline-offset: 4px;
+  background: var(--brand-field);
+  color: var(--on-field);
 }
 
 .resilience__story {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: var(--space-4) var(--space-7);
 }
 
 .resilience__story p {
+  max-width: 65ch;
   margin-bottom: var(--space-4);
-  font-size: 1.125rem;
+}
+
+.resilience__story a {
+  color: inherit;
 }
 
 @media (max-width: 800px) {
   .resilience__story {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
   }
 }

@@ -4,13 +4,15 @@ export type FailureId = 'balancer' | 'app' | 'database' | 'deletion';
 
 interface Failure {
   seconds: number;
+  /** The target the failure must stay within. */
+  limitSeconds: number;
   down: MachineId[];
   takesOver: MachineId;
 }
 
 export const FAILURES: Record<FailureId, Failure> = {
-  balancer: { seconds: 4.2, down: ['lb1'], takesOver: 'lb2' },
-  app: { seconds: 6.1, down: ['app1'], takesOver: 'app2' },
-  database: { seconds: 14.1, down: ['db1'], takesOver: 'db2' },
-  deletion: { seconds: 24, down: ['db1', 'db2'], takesOver: 'backup' },
+  balancer: { seconds: 4.2, limitSeconds: 5, down: ['lb1'], takesOver: 'lb2' },
+  app: { seconds: 6.1, limitSeconds: 10, down: ['app1'], takesOver: 'app2' },
+  database: { seconds: 14.1, limitSeconds: 600, down: ['db1'], takesOver: 'db2' },
+  deletion: { seconds: 24, limitSeconds: 900, down: ['db1', 'db2'], takesOver: 'backup' },
 };

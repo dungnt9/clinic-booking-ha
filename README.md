@@ -1,15 +1,15 @@
-# ClinicUp
+# Clinic Booking, highly available
 
-[![CI](https://github.com/dungnt9/clinicup/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dungnt9/clinicup/actions/workflows/ci.yml)
+[![CI](https://github.com/dungnt9/clinic-booking-ha/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dungnt9/clinic-booking-ha/actions/workflows/ci.yml)
 
-A clinic appointment service that stays up when a server dies: highly available
-on-premises VMs, configured with Ansible.
+A clinic appointment website that keeps taking bookings when a server dies. It runs on six on-premises VMs
+configured with Ansible.
 
 **Status:** runs on six VMware VMs, with the failures below measured there. On every push, CI also
 builds the platform on six containers, kills a load balancer, an application server and the primary
 database in turn, and checks that booking works again.
 
-![Front page: a neighbourhood clinic and the next free time](docs/images/website.png)
+![Booking page: choose a day and a time, with the next free time beside it](docs/images/website.png)
 
 ![The page can break a part on paper and shows what takes over, with the measured time](docs/images/website-failures.png)
 
@@ -17,6 +17,8 @@ database in turn, and checks that booking works again.
 
 A clinic keeps its booking system on its own servers. One server failure should
 not stop patients from booking, and deleted appointments must be recoverable.
+
+The short name `clinicup` in paths, host files and database names is this system's internal identifier.
 
 ## Design
 

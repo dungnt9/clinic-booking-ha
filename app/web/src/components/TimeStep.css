@@ -1,0 +1,47 @@
+.time-step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.time-step__choice > .button {
+  margin-top: var(--space-2);
+}
+
+.time-step__time {
+  font-size: 3.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.time-step__next .button {
+  width: 100%;
+  margin-top: var(--space-4);
+}
+
+/* On a phone the chosen time and the button stay in reach of the thumb */
+@media (max-width: 900px) {
+  .time-step__time {
+    font-size: 2rem;
+  }
+
+  .time-step__choice[data-chosen='true'] {
+    position: sticky;
+    bottom: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 0 0 var(--radius-large) var(--radius-large);
+    background: var(--surface);
+  }
+
+  .time-step__choice[data-chosen='true'] .soft {
+    display: none;
+  }
+
+  .time-step__choice[data-chosen='true'] > .button {
+    margin: 0;
+  }
+}
