@@ -12,6 +12,8 @@ replica=${2:?usage: measure-database-failover.sh <primary> <replica>}
 site=https://192.168.77.10
 alertmanager=http://192.168.77.12:9093
 vmrun="/mnt/c/Program Files/VMware/VMware Workstation/vmrun.exe"
+# Windows path of the folder that holds the VMs
+vms=${CLINICUP_VMS:-D:\\VMs\\clinicup}
 label="Drill $(date +%s)"
 
 work=$(mktemp -d)
@@ -54,7 +56,7 @@ if [[ ! -s $work/attempts ]] || grep --quiet --invert-match ' 201$' "$work/attem
 fi
 
 started=$(now)
-"$vmrun" -T ws stop "D:\\VMs\\clinicup\\$primary\\$primary.vmx" hard
+"$vmrun" -T ws stop "$vms\\$primary\\$primary.vmx" hard
 powered_off=$(now)
 watch_alerts &
 watcher=$!
