@@ -5,13 +5,26 @@
 A clinic appointment website that keeps taking bookings when a server dies. It runs on six on-premises VMs
 configured with Ansible.
 
-**Status:** runs on six VMware VMs, with the failures below measured there. On every push, CI also
-builds the platform on six containers, kills a load balancer, an application server and the primary
-database in turn, and checks that booking works again.
+<p>
+  <img src="docs/images/booking.png" width="67%" alt="Booking page: choose a day and a time, with the next free time beside it">
+  <img src="docs/images/booking-phone.png" width="20%" alt="The same page on a phone, with the chosen time and the button at the bottom">
+</p>
 
-![Booking page: choose a day and a time, with the next free time beside it](docs/images/website.png)
+## What happens when something breaks
 
-![The page can break a part on paper and shows what takes over, with the measured time](docs/images/website-failures.png)
+| Failure | Response | Target | Measured on the VMs |
+|---|---|---|---|
+| Load balancer down | Keepalived moves the virtual IP | 5 s or less | 4.2 s, worst of 3 |
+| App server down | HAProxy removes it from rotation | 10 s or less | 6.1 s, worst of 3 |
+| Primary database down | Operator promotes the replica from a runbook | RTO 10 min or less | 14 s with the steps scripted, 0 of 68 confirmed bookings lost |
+| Data deleted | Point-in-time restore from backup | 15 min or less | 24 s with 30 MB of data |
+
+The page explains this to visitors too, and shows which server is answering right now:
+
+<img src="docs/images/failures.png" width="88%" alt="The page breaks a part on paper and shows what takes over, with the measured time">
+
+On every push, CI builds the platform on six containers, kills a load balancer, an application server and the
+primary database in turn, and checks that booking works again.
 
 ## The problem
 
@@ -36,13 +49,6 @@ flowchart TB
     db1 -- streaming replication --> db2[(db2: PostgreSQL replica)]
     db1 -- backups + WAL --> repo[(pgBackRest repository on lb2)]
 ```
-
-| Failure | Response | Target | Measured on the VMs |
-|---|---|---|---|
-| Load balancer down | Keepalived moves the virtual IP | 5 s or less | 4.2 s, worst of 3 |
-| App server down | HAProxy removes it from rotation | 10 s or less | 6.1 s, worst of 3 |
-| Primary database down | Operator promotes the replica from a runbook | RTO 10 min or less | 14 s with the steps scripted, 0 of 68 confirmed bookings lost |
-| Data deleted | Point-in-time restore from backup | 15 min or less | 24 s with 30 MB of data |
 
 Light load, one laptop. Full results: [acceptance results](docs/ACCEPTANCE_RESULTS.md). Measuring on real VMs
 also exposed two outages that the container tests had missed:
