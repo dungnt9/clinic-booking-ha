@@ -19,11 +19,11 @@ lỗi đầu tiên đến lúc nhận câu trả lời thành công đầu tiên
 | C4 | TESTED: primary cũ từ chối khởi động, Prometheus thấy tối đa 1 primary | Bật lại db2 sau C2 |
 | D1 | Một phần: full chạy được, timer đã đặt. Chưa chờ tới lịch đêm | `systemctl list-timers`, `pgbackrest info` |
 | D2 | TESTED: 678/678 dòng, checksum khớp, 24 giây | [Runbook khôi phục](runbooks/restore-database.md) |
-| D3 | Chỉ có unit test của luật cảnh báo | `promtool test rules` trên CI |
+| D3 | TESTED: backup bị chặn thì service báo lỗi và mốc "lần cuối thành công" không đổi. Giả mốc đó thành 27 giờ trước thì `BackupTooOld` tới Alertmanager sau 307 giây, hết sau 15 giây. Backup lỗi không báo ngay mà chờ đủ 26 giờ | `pgbackrest stop`, sửa `clinicup_backup.prom` trên lb2 |
 | E1 | TESTED: 54 giây | Dừng `appointments-api` trên app1 |
 | E2 | TESTED: 52 giây | Như C2 |
 | E3 | TESTED: tự hết sau 14 giây | Bật lại app1 |
-| E4 | 3 dashboard có trong Grafana. Chưa ai xem giao diện trên VM | API của Grafana |
+| E4 | TESTED: 3 dashboard hiển thị đủ 6 máy, không bảng nào thiếu dữ liệu | Chụp màn hình bằng trình duyệt |
 | E5 | NOT STARTED: cần bot Telegram | |
 | F1 | TESTED trên 6 máy, đăng nhập không có key bị từ chối | `sshd -T` |
 | F2 | TESTED: mỗi cổng đang lắng nghe được thử từ một máy app và từ lb2, khớp thiết kế | `ss -ltn` + kết nối thử |

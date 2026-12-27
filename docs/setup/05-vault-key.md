@@ -1,14 +1,31 @@
-# Khoá mở Ansible Vault
+# Mật khẩu của hệ thống (Ansible Vault)
 
-Mật khẩu của hệ thống nằm trong `inventories/lab/group_vars/all/vault.yml`, đã mã hoá.
-Khoá mở nằm ở `~/.config/clinicup/vault_pass` trong WSL. **Hãy sao lưu khoá này** vào trình
-quản lý mật khẩu và không đưa vào repo.
+Mật khẩu database, Grafana và chứng chỉ HTTPS nằm trong `inventories/lab/group_vars/all/vault.yml`, đã mã hoá.
+Khoá mở nằm ở `~/.config/clinicup/vault_pass` trong WSL, ngoài repo.
+
+## Người mới: tạo vault của riêng bạn
+
+File trong repo chỉ mở được bằng khoá của chủ repo, nên phải tạo file mới. Script sinh khoá, mật khẩu ngẫu nhiên
+và chứng chỉ tự ký, rồi thay `vault.yml`. Nó dừng lại nếu máy đã có khoá.
+
+```bash
+source ~/.venvs/clinicup/bin/activate
+bash scripts/workstation/create-vault.sh
+```
+
+## Xem và sửa
 
 ```bash
 export ANSIBLE_VAULT_PASSWORD_FILE=~/.config/clinicup/vault_pass
 ansible-vault view inventories/lab/group_vars/all/vault.yml
 ansible-vault edit inventories/lab/group_vars/all/vault.yml
 ```
+
+Mỗi lần mở Ubuntu phải chạy lại dòng `export`.
+
+## Sao lưu khoá
+
+Mất khoá là không mở lại được vault. Lưu một bản vào trình quản lý mật khẩu, không đưa vào repo.
 
 Bản sao trên Windows, chạy trong PowerShell tại thư mục repo:
 

@@ -1,5 +1,7 @@
 # Tạo, bật và tắt 6 VM
 
+Các script dùng ổ `D:`. Máy chỉ có ổ `C:` thì xem mục cuối.
+
 ## 1. Tải ISO Ubuntu Server
 
 ```powershell
@@ -32,16 +34,34 @@ powershell -ExecutionPolicy Bypass -File scripts\vm\create-vms.ps1     # VM thi�
 
 ## 4. Cấu hình
 
-Trong WSL, ở thư mục gốc repo:
+Build ứng dụng một lần, trong **Git Bash**, cần Docker Desktop:
+
+```bash
+bash scripts/build-app.sh
+```
+
+Rồi trong **Ubuntu**, ở thư mục gốc repo:
 
 ```bash
 source ~/.venvs/clinicup/bin/activate
 export ANSIBLE_VAULT_PASSWORD_FILE=~/.config/clinicup/vault_pass
+ssh-keyscan -t ed25519 192.168.77.{11,12,21,22,31,32} >> ~/.ssh/known_hosts     # chỉ sau khi tạo VM mới
 ansible all -m ping
 ansible-playbook playbooks/site.yml     # lần đầu khoảng 15 phút, các lần sau khoảng 3 phút
 ```
 
-## 5. Tắt
+Chạy lại lần nữa phải thấy `changed=0`.
+
+## 5. Mở thử
+
+| Trang | Địa chỉ | Đăng nhập |
+|---|---|---|
+| Đặt lịch | <https://192.168.77.10> | Không cần. Trình duyệt cảnh báo vì chứng chỉ tự ký |
+| Grafana | <http://192.168.77.12:3000> | `admin`, mật khẩu `vault_grafana_admin_password` trong [vault](05-vault-key.md) |
+| Prometheus | <http://192.168.77.12:9090> | Không cần |
+| Alertmanager | <http://192.168.77.12:9093> | Không cần |
+
+## 6. Tắt
 
 ```bash
 ansible all -b -m community.general.shutdown
@@ -52,3 +72,16 @@ ansible all -b -m community.general.shutdown
 - Mỗi lúc chỉ bật một lab: ticketrush cũng dùng mạng này (`.41` đến `.43`) và cùng RAM.
 - Không chạy `scripts/test-platform.sh` khi VM đang bật: trùng dải mạng.
 - WSL báo `Exec format error` khi gọi `.exe`: xem [sự cố](../incidents/2026-12-27-wsl-exec-format-error.md).
+
+## Máy chỉ có ổ C:
+
+```bash
+# Ubuntu: ISO gốc, rồi nơi ghi ISO tự cài
+bash scripts/vm/build-installer-iso.sh /mnt/c/VMs/iso/ubuntu-24.04.5-live-server-amd64.iso /mnt/c/VMs/clinicup/installer.iso
+export CLINICUP_VMS='C:\VMs\clinicup'       # cho measure-database-failover.sh
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\vm\create-template.ps1 -Root C:\VMs\clinicup
+powershell -ExecutionPolicy Bypass -File scripts\vm\create-vms.ps1 -Root C:\VMs\clinicup
+```

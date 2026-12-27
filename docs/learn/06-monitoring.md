@@ -15,6 +15,11 @@ Mục đích là biết hệ thống hỏng trước khi bệnh nhân gọi đi�
 - Mẫu cũ quá 5 phút coi như mất. Điều này từng làm unit test của dự án sai.
 - **Ai giám sát hệ thống giám sát?** lb2 chết thì không còn cảnh báo nào. Đây là hạn chế đã biết.
 
+## Trong dự án
+Role `roles/monitoring`, chạy trên lb2. Dashboard là file JSON trong repo, không tạo bằng tay.
+
+![Dashboard web traffic: hai app lúc vừa bật máy rồi nhận tải đều nhau](../images/grafana-web-traffic.png)
+
 ## Cách kiểm tra
 ```bash
 promtool check rules /etc/prometheus/alerts/*.yml

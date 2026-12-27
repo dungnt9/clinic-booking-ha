@@ -79,7 +79,7 @@ Detailed documents are in Vietnamese, one topic per file.
 
 - **[Learn it from the start](docs/learn/README.md)**
 - [Architecture](docs/ARCHITECTURE.md) and [design decisions](docs/DECISIONS.md)
-- [Workstation and lab setup](docs/setup/README.md)
+- [Setup from an empty Windows computer](docs/setup/README.md)
 - [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md) and [results](docs/ACCEPTANCE_RESULTS.md)
 - Runbooks: [promote the replica](docs/runbooks/promote-replica.md), [restore the database](docs/runbooks/restore-database.md)
 - [Incidents](docs/incidents/README.md) and [post-mortems](docs/postmortems/)

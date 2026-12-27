@@ -36,12 +36,13 @@ Lần ngừng thứ hai nặng thêm vì script diễn tập vẫn chạy tiếp
 - Role `postgresql` xoá mọi dòng `recovery_target*` trên replica trước khi khởi động.
 - Runbook khôi phục: thêm `ALTER SYSTEM RESET`, thêm `--target-timeline=current`, và kiểm tra lại
   `pg_is_in_recovery()` sau 2 phút.
+- Molecule clone replica từ một primary còn `recovery_target_time`. Bỏ phần sửa thì test báo đỏ vì replica tự
+  promote.
 - Tập lại trọn quy trình: khớp 678/678 dòng, mở lại dịch vụ sau 24 giây, db2 vẫn là replica khi kiểm tra
   ba lần trong hơn một phút.
 
 ## Còn thiếu
 
-- Chưa có test tự động cho lỗi này trong Molecule.
 - Chốt chặn hai primary (`postgresql-single-primary`) chỉ kiểm tra lúc khởi động, nên không ngăn được một
   replica đang chạy tự promote. `MultiplePrimaries` là lớp phát hiện duy nhất.
 

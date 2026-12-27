@@ -1,27 +1,44 @@
-# Cài đặt máy làm việc (Windows 11)
+# Cài đặt từ máy Windows trắng
 
-Làm theo thứ tự:
+Không cần có sẵn gì ngoài Windows 11. Có hai mức, làm mức 1 trước.
 
-1. [VMware và mạng](01-vmware.md)
-2. [Ubuntu trên WSL, SSH key](02-wsl.md)
-3. [Ansible và công cụ kiểm tra](03-ansible.md)
-4. [Khoá mở Ansible Vault](04-vault-key.md)
-5. [Tạo, bật và tắt 6 VM](05-lab-vms.md)
-6. [Cảnh báo Telegram](06-telegram.md), không bắt buộc
+## Mức 1: chạy thử bằng Docker
+
+Đủ để xem hệ thống chạy và các bài test, chưa cần máy ảo.
+
+1. [Git, Docker, tải repo](01-windows-tools.md)
+
+## Mức 2: lab 6 máy ảo
+
+2. [VMware và mạng](02-vmware.md)
+3. [Ubuntu trên WSL, SSH key](03-wsl.md)
+4. [Ansible](04-ansible.md)
+5. [Mật khẩu của hệ thống (Vault)](05-vault-key.md)
+6. [Tạo, bật và tắt 6 VM](06-lab-vms.md)
+7. [Cảnh báo Telegram](07-telegram.md), không bắt buộc
+
+## Máy cần có
+
+| Thứ | Mức 1 | Mức 2 |
+|---|---|---|
+| RAM | 8 GB, trống khoảng 4 GB khi chạy test toàn hệ thống | 16 GB, trống khoảng 5 GB khi bật 6 VM |
+| Ổ đĩa trống | khoảng 20 GB | khoảng 80 GB |
+| CPU | bật ảo hoá trong BIOS (Intel VT-x hoặc AMD-V) | như mức 1 |
+
+Kiểm tra ảo hoá: Task Manager → Performance → CPU, dòng *Virtualization* phải là *Enabled*.
+
+Đã chạy trên: Windows 11, i3-1125G4, 16 GB RAM. Chưa ai làm lại toàn bộ hướng dẫn trên một máy trắng thật.
 
 ## Công cụ
 
 | Công cụ | Phiên bản | Dùng để làm gì |
 |---|---|---|
+| Git for Windows | mới nhất | Tải repo; kèm Git Bash để chạy các script `.sh` |
+| Docker Desktop | mới nhất | Build app và chạy test. Node.js và .NET nằm trong container |
 | VMware Workstation Pro | 26H2 | Chạy 6 VM. Miễn phí, cần tài khoản Broadcom |
-| Ubuntu Server ISO | 24.04.5 | Hệ điều hành cho VM |
 | Ubuntu trên WSL | 24.04 | Máy điều khiển; Ansible không chạy trực tiếp trên Windows |
+| Ubuntu Server ISO | 24.04.5 | Hệ điều hành cho VM |
 | xorriso | apt Ubuntu | Đóng gói ISO cài tự động |
 | ansible-core | 2.21.7 | Cấu hình các VM |
 | ansible-lint, yamllint | 26.11.1, 1.38.0 | Kiểm tra lỗi và quy ước |
 | Molecule | 26.12.0 | Test role trong container |
-| Docker Desktop | đã có | Build app và chạy test. Node.js 24 và .NET SDK 10 nằm trong container |
-
-## Máy đã dùng
-
-i3-1125G4 (4 nhân, 8 luồng), 16 GB RAM. VM đặt ở `D:\VMs\clinicup`.

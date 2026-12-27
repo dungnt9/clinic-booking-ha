@@ -1,35 +1,46 @@
 # Ubuntu trên WSL (máy điều khiển)
 
+Ansible chạy từ đây và SSH vào 6 VM.
+
+## 1. Cài Ubuntu
+
+Trong PowerShell:
+
 ```powershell
 wsl --install Ubuntu-24.04
 ```
 
-Tạo user khi được hỏi. Sau đó, trong Ubuntu:
+Tạo user và mật khẩu khi được hỏi. Từ nay mở lại bằng `wsl -d Ubuntu-24.04`. Trong Ubuntu:
 
 ```bash
 sudo apt update
-sudo apt install -y python3-venv git openssh-client xorriso
+sudo apt install -y python3-venv git openssh-client openssl xorriso
 ```
 
-Mở `/etc/wsl.conf` bằng `sudo nano /etc/wsl.conf`. Giữ nội dung có sẵn và thêm:
+## 2. Sửa quyền của thư mục Windows
+
+Mở `sudo nano /etc/wsl.conf`, giữ nội dung có sẵn và thêm:
 
 ```ini
 [automount]
 options = "metadata,umask=022"
 ```
 
-Thiếu phần này, thư mục dưới `/mnt/c` cho mọi user ghi và Ansible sẽ bỏ qua
-`ansible.cfg`. Để áp dụng, chạy `wsl --shutdown` trong PowerShell. Lệnh này dừng
-cả Docker Desktop, nên hãy dừng container đang dùng trước.
+Thiếu phần này, thư mục dưới `/mnt/c` cho mọi user ghi và Ansible bỏ qua `ansible.cfg`. Để áp dụng, chạy
+`wsl --shutdown` trong PowerShell. Lệnh này dừng cả Docker Desktop, nên hãy dừng container đang dùng trước.
 
-## SSH key
+Kiểm tra, dòng đầu phải là `drwxr-xr-x`:
 
-Key trên máy này không có passphrase để Ansible chạy tự động; muốn đặt thêm thì
-chạy `ssh-keygen -p -f ~/.ssh/clinicup`:
+```bash
+ls -ld /mnt/c/Projects/clinicup
+```
+
+## 3. SSH key cho VM
+
+Để trống passphrase thì Ansible chạy không cần hỏi:
 
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/clinicup -C clinicup
-ls -l ~/.ssh/clinicup*
 ```
 
 Không chép `~/.ssh/clinicup` (private key) vào repo hoặc gửi cho ai.
