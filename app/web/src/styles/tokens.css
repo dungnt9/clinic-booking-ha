@@ -1,57 +1,84 @@
+/* Colours of a Vietnamese neighbourhood clinic: ochre walls, green shutters, roof tiles, morning sky */
 :root {
   color-scheme: light dark;
 
-  --page: #eef3f1;
+  --font-sign: 'Phudu', 'Be Vietnam Pro', system-ui, sans-serif;
+
+  --page: #ffffff;
   --surface: #ffffff;
-  --surface-hover: #e3ede9;
-  --surface-muted: #e2eae7;
-  --line: #cbd8d3;
+  --surface-hover: #d6e6df;
+  --surface-muted: #e9f1ed;
+  --line: #b5c8c0;
 
-  --ink: #10231e;
-  --ink-soft: #4a5f58;
-  --ink-faint: #74877f;
+  --ink: #14231e;
+  --ink-soft: #45584f;
+  --ink-faint: #6b7d75;
 
-  --brand: #0f5c4d;
+  --brand: #146049;
   --on-brand: #ffffff;
-  --highlight: #d8f26e;
-  --highlight-hover: #cbe855;
-  --on-highlight: #10231e;
+  --accent: #ffc83d;
+  --on-accent: #2a2005;
+  --action: #c23b1a;
+  --action-hover: #a53014;
+  --on-action: #ffffff;
+  --deep: #0d3a2f;
+  --deep-raised: #1c5445;
+  --on-deep: #f3f8f5;
+  --on-deep-soft: #b3cdc3;
+
   --field: #ffffff;
-  --on-field: #10231e;
+  --on-field: #14231e;
   --danger: #b3261e;
+  --down: #ff7a5c;
+  --server-first: #ffc83d;
+  --server-second: #7cc4f0;
 
-  --server-first: #0f5c4d;
-  --server-second: #5b8def;
+  --sky-top: #9fd8ea;
+  --sky-low: #fdebc3;
+  --on-sky: #14231e;
+  --sun: #fff6d6;
+  --far: #bcd9d3;
+  --wall: #ffc83d;
+  --wall-shade: #e5a51f;
+  --ground: #146049;
+  --on-ground: #ffffff;
 
-  --radius: 12px;
-  --radius-large: 24px;
-  --page-width: 1080px;
+  --radius: 10px;
+  --radius-large: 20px;
+  --page-width: 1240px;
   --page-gutter: clamp(16px, 4vw, 40px);
+  --content-width: calc(var(--page-width) - 2 * var(--page-gutter));
 
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
+  --space-6: 40px;
+  --space-7: 64px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #0c1714;
     --surface: #14231f;
-    --surface-hover: #1c312b;
-    --surface-muted: #12201c;
-    --line: #2a3f38;
+    --surface-hover: #24413a;
+    --surface-muted: #182b26;
+    --line: #35504a;
 
     --ink: #eaf3ef;
-    --ink-soft: #a5bab2;
-    --ink-faint: #6f867e;
+    --ink-soft: #a9beb6;
+    --ink-faint: #7b9189;
 
-    --brand: #14715f;
+    --accent: #f0b429;
     --danger: #ff8a80;
 
-    --server-first: #35b597;
-    --server-second: #7fa8ff;
+    --sky-top: #0e2136;
+    --sky-low: #2f4a5c;
+    --on-sky: #f3f8f5;
+    --sun: #f4efd9;
+    --far: #20394a;
+    --wall: #d99a1c;
+    --wall-shade: #b57c10;
+    --ground: #0a2a21;
   }
 }

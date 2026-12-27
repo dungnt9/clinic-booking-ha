@@ -1,46 +1,41 @@
 import { useState } from 'react';
-import { BookingForm } from './components/BookingForm';
-import { DayPicker } from './components/DayPicker';
-import { ServiceStatus } from './components/ServiceStatus';
-import { SiteHeader } from './components/SiteHeader';
-import { TimePicker } from './components/TimePicker';
+import { Booking } from './components/Booking';
+import { Hero } from './components/Hero';
+import { Preparation } from './components/Preparation';
+import { Resilience } from './components/Resilience';
+import { SiteFooter } from './components/SiteFooter';
 import { useBookedTimes } from './hooks/useBookedTimes';
-import { openDays } from './lib/schedule';
-import './styles/layout.css';
+import { nextFreeSlot, openDays, type Slot } from './lib/schedule';
 
 const DAYS_SHOWN = 6;
 
 export function App() {
   const [days] = useState(() => openDays(DAYS_SHOWN));
-  const [date, setDate] = useState(days[0]!);
-  const [time, setTime] = useState<string | null>(null);
-  const { bookedTimes, failed, reload } = useBookedTimes(date);
+  const [choice, setChoice] = useState<{ date: string; time: string | null }>({ date: days[0]!, time: null });
+  const { bookedTimes, failed, reload } = useBookedTimes(days[0]!, days.at(-1)!);
 
-  function chooseDay(nextDate: string) {
-    setDate(nextDate);
-    setTime(null);
+  function takeNextFree(slot: Slot) {
+    setChoice(slot);
+    document.getElementById('book')?.scrollIntoView();
   }
 
   return (
     <>
-      <SiteHeader />
-      <main className="page">
-        <h1>Book a visit</h1>
-        <div className="booking">
-          <section className="booking__schedule" aria-label="Choose a time">
-            <DayPicker days={days} selected={date} onSelect={chooseDay} />
-            <TimePicker date={date} bookedTimes={bookedTimes} failed={failed} selected={time} onSelect={setTime} />
-          </section>
-          <BookingForm
-            key={`${date} ${time}`}
-            date={date}
-            time={time}
-            onBooked={reload}
-            onReset={() => setTime(null)}
-          />
-        </div>
-        <ServiceStatus />
+      <Hero nextFree={bookedTimes ? nextFreeSlot(days, bookedTimes) : undefined} onTake={takeNextFree} />
+      <main>
+        <Booking
+          days={days}
+          date={choice.date}
+          time={choice.time}
+          bookedTimes={bookedTimes}
+          failed={failed}
+          onChoose={setChoice}
+          onBooked={reload}
+        />
+        <Preparation />
+        <Resilience />
       </main>
+      <SiteFooter />
     </>
   );
 }

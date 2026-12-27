@@ -1,0 +1,17 @@
+.booking__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.booking__schedule {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+@media (max-width: 800px) {
+  .booking__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

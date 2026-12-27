@@ -1,0 +1,115 @@
+import type { FailureId } from '../lib/measurements';
+
+export const vi = {
+  title: 'ClinicUp: đặt lịch khám',
+  nav: { label: 'Các phần của trang', book: 'Đặt lịch', prepare: 'Chuẩn bị', resilience: 'Khi máy chủ hỏng' },
+  language: 'Ngôn ngữ',
+  hero: {
+    title: 'Đặt giờ trước, khỏi xếp hàng từ sáng sớm',
+    lead: 'Chọn một giờ còn trống, để lại tên, rồi mang số hẹn đến quầy.',
+    nextFree: 'Giờ trống gần nhất',
+    checking: 'Đang tìm giờ trống',
+    full: 'Sáu ngày tới đã kín lịch',
+    take: 'Lấy giờ này',
+    others: 'Xem giờ khác',
+  },
+  clinic: {
+    sign: 'PHÒNG KHÁM',
+    open: 'Đang mở cửa đến 17:30',
+    closed: 'Đang nghỉ. Bạn vẫn đặt lịch được',
+    hours: 'Thứ Hai đến thứ Bảy, 08:00 đến 17:30',
+    picture: 'Mặt tiền phòng khám: tường vàng, cửa chớp xanh, một chiếc xe máy dựng trước cửa',
+  },
+  booking: {
+    title: 'Chọn ngày và giờ',
+    day: 'Ngày khám',
+    free: (count: number) => (count === 0 ? 'Kín lịch' : `Còn ${count} giờ`),
+    morning: 'Buổi sáng',
+    afternoon: 'Buổi chiều',
+    taken: 'đã có người đặt',
+    refreshFailed: 'Chưa cập nhật được giờ trống. Trang đang tự thử lại.',
+    empty: 'Chọn một giờ còn trống để tiếp tục.',
+    name: 'Họ tên người khám',
+    nameHint: 'Tên của bạn không hiện công khai.',
+    nameMissing: 'Nhập họ tên người khám',
+    submit: 'Đặt giờ này',
+    sending: 'Đang giữ chỗ…',
+    justTaken: 'Giờ này vừa có người đặt. Mời bạn chọn giờ khác.',
+    unknown: 'Chưa nhận được xác nhận. Nếu giờ này đã hiện là có người đặt, hãy gọi phòng khám để kiểm tra trước khi đặt lại.',
+  },
+  ticket: {
+    title: 'Đã giữ chỗ cho bạn',
+    number: 'Số hẹn',
+    patient: 'Người khám',
+    next: 'Tiếp theo',
+    steps: [
+      'Lưu lại số hẹn. Phòng khám không gửi tin nhắn.',
+      'Đến trước giờ hẹn 10 phút.',
+      'Đọc số hẹn ở quầy, không cần lấy số thứ tự.',
+    ],
+    calendar: 'Thêm vào lịch điện thoại',
+    again: 'Đặt thêm một lịch',
+    event: (id: number) => `Khám tại ClinicUp, số hẹn ${id}`,
+  },
+  prepare: {
+    title: 'Mang gì khi đi khám?',
+    lead: 'Chọn trường hợp của bạn. Lựa chọn này chỉ để gợi ý, không gửi cho phòng khám.',
+    group: 'Lý do đi khám',
+    visits: [
+      {
+        name: 'Khám lần đầu',
+        items: ['Giấy tờ tuỳ thân và thẻ bảo hiểm y tế nếu có', 'Tên và liều các thuốc đang uống, hoặc chụp ảnh vỏ hộp', 'Những thứ từng bị dị ứng', 'Ba điều bạn muốn hỏi bác sĩ nhất'],
+      },
+      {
+        name: 'Tái khám',
+        items: ['Đơn thuốc và giấy hẹn lần trước', 'Kết quả xét nghiệm, phim chụp đã có', 'Ghi chú: đỡ ở đâu, chưa đỡ ở đâu', 'Thuốc còn lại, nếu uống chưa hết'],
+      },
+      {
+        name: 'Đưa trẻ đi khám',
+        items: ['Giấy khai sinh hoặc mã định danh, thẻ bảo hiểm của trẻ', 'Sổ tiêm chủng', 'Cân nặng gần nhất và giờ sốt, nếu có', 'Một món đồ chơi quen để trẻ đỡ sợ'],
+      },
+      {
+        name: 'Xét nghiệm',
+        items: ['Giấy chỉ định của bác sĩ', 'Hỏi phòng khám trước có cần nhịn ăn không', 'Tên các thuốc đang uống', 'Áo dễ kéo tay lên'],
+      },
+    ],
+    emergency: 'Khó thở, đau ngực, co giật hoặc chảy máu nhiều: gọi 115 ngay, đừng chờ lịch hẹn.',
+  },
+  resilience: {
+    title: 'Cuốn sổ hẹn không được phép mất',
+    story: [
+      'Tháng 7 năm 2022, sáng thứ Bảy, một phòng khám nhỏ ở Morrinsville, New Zealand thấy máy chủ đã hỏng, và bản sao lưu hỏng theo. Hai ngày hồ sơ biến mất. Phòng khám phải nhắn tin cho bệnh nhân để hỏi lại.',
+      'ClinicUp được dựng để điều đó không lặp lại: mỗi việc có hai máy cùng gánh, và một bản sao lưu cất riêng.',
+    ],
+    source: 'Đọc câu chuyện gốc',
+    question: 'Thử làm hỏng một thứ',
+    seconds: (value: string) => `${value} giây`,
+    limit: (value: string) => `Mục tiêu: không quá ${value}`,
+    measured: 'Số đo trên 6 máy ảo ngày 27/12/2026, tải nhẹ.',
+    healthy: 'Hoạt động',
+    down: 'Hỏng',
+    emptied: 'Mất dữ liệu',
+    takesOver: 'Gánh thay',
+    tiers: { balancer: 'Cổng vào', app: 'Ứng dụng', database: 'Sổ hẹn', backup: 'Bản sao lưu' },
+    failures: {
+      balancer: { name: 'Cổng vào mất điện', limit: '5 giây', effect: 'Máy thứ hai nhận luôn địa chỉ của trang web. Người đang đặt lịch chỉ thấy trang chậm lại một chút.' },
+      app: { name: 'Một máy ứng dụng chết', limit: '10 giây', effect: 'Cổng vào nhận ra máy không trả lời và gửi mọi người sang máy còn lại.' },
+      database: { name: 'Máy giữ sổ hẹn chết', limit: '10 phút', effect: 'Bản sao đã chép sẵn từng lịch hẹn. Người trực xác nhận máy cũ đã tắt rồi mới cho bản sao lên thay, để không bao giờ có hai cuốn sổ. Lần đo: mất 0 trong 68 lịch đã xác nhận. Con số là khi các lệnh chạy bằng script.' },
+      deletion: { name: 'Ai đó xoá nhầm cả sổ', limit: '15 phút', effect: 'Bản sao cũng bị xoá theo, nên phải lấy lại từ bản sao lưu, về đúng một giây trước khi xoá. Lần đo: khớp 678 trên 678 lịch.' },
+    } satisfies Record<FailureId, { name: string; limit: string; effect: string }>,
+  },
+  status: {
+    label: 'Trạng thái dịch vụ',
+    title: 'Ngay lúc này',
+    checking: 'Đang kiểm tra dịch vụ',
+    online: (server: string, latency: number) => `Đang hoạt động. ${server} vừa trả lời sau ${latency} ms`,
+    offline: 'Chưa máy nào sẵn sàng. Trang đang tự kiểm tra lại',
+    missed: (count: number) => `không trả lời (${count})`,
+  },
+  footer: {
+    demo: 'ClinicUp là phòng khám minh hoạ cho một dự án hạ tầng. Đừng nhập thông tin sức khoẻ thật.',
+    code: 'Mã nguồn và tài liệu',
+  },
+};
+
+export type Content = typeof vi;

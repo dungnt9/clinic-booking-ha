@@ -1,0 +1,27 @@
+.resilience {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.resilience a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.resilience__story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-6);
+}
+
+.resilience__story p {
+  margin-bottom: var(--space-4);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 800px) {
+  .resilience__story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

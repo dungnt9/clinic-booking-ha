@@ -1,0 +1,58 @@
+/* A paper appointment slip: a yellow stub torn along a dotted line */
+.ticket {
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background: var(--surface-muted);
+}
+
+.ticket__stub {
+  padding: var(--space-5);
+  border-bottom: 4px dotted var(--page);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ticket h3:focus {
+  outline: none;
+}
+
+.ticket__number {
+  display: grid;
+  margin-top: var(--space-4);
+}
+
+.ticket__number strong {
+  font-family: var(--font-sign);
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.ticket__when {
+  margin-top: var(--space-3);
+  font-size: 1.125rem;
+}
+
+.ticket__next {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.ticket__next ol {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.ticket__again {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

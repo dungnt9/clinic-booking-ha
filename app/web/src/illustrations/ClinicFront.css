@@ -1,0 +1,47 @@
+.clinic {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.clinic__sun { fill: var(--sun); }
+.clinic__far { fill: var(--far); }
+.clinic__trunk { fill: #7a4b2e; }
+.clinic__leaves { fill: #1f7a55; }
+.clinic__leaves-light { fill: #46a06f; }
+.clinic__roof { fill: #b8432a; }
+.clinic__roof-line { fill: none; stroke: #8f301d; stroke-width: 3; }
+.clinic__wall { fill: var(--wall); }
+.clinic__wall-shade { fill: var(--wall-shade); }
+.clinic__base { fill: var(--wall-shade); }
+.clinic__trim { fill: #fff3d2; }
+.clinic__shutter,
+.clinic__door,
+.clinic__sign { fill: #146049; }
+.clinic__slat { fill: #0c4635; }
+.clinic__glass { fill: #35586b; }
+.clinic__frame { fill: none; stroke: #fff3d2; stroke-width: 4; }
+.clinic__doorway { fill: #1d3a44; }
+.clinic__counter { fill: #8a5532; }
+.clinic__lamp { fill: #6f7f7c; stroke: #20302c; stroke-width: 2; }
+.clinic__awning { fill: #c8421f; }
+.clinic__pot { fill: #c8421f; }
+.clinic__ground { fill: var(--ground); }
+.clinic__clock { fill: #fffdf6; stroke: #146049; stroke-width: 5; }
+.clinic__hand { stroke: #17241f; stroke-width: 4; stroke-linecap: round; }
+.clinic__tyre { fill: #cfd6d3; stroke: #17241f; stroke-width: 7; }
+.clinic__bike { fill: #2b6cb0; }
+.clinic__seat { fill: #17241f; }
+.clinic__bar { fill: none; stroke: #17241f; stroke-width: 5; stroke-linecap: round; }
+
+.clinic__sign-text {
+  fill: #ffe08a;
+  font-family: var(--font-sign);
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.clinic[data-open='true'] .clinic__glass,
+.clinic[data-open='true'] .clinic__doorway { fill: #ffe9a8; }
+.clinic[data-open='true'] .clinic__lamp { fill: #ffb400; }

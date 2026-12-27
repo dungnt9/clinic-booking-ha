@@ -1,4 +1,5 @@
-import { dayLabel, SESSIONS, toInstant } from '../lib/schedule';
+import { useLanguage } from '../hooks/useLanguage';
+import { AFTERNOON, dayLabel, MORNING, toInstant } from '../lib/schedule';
 import './TimePicker.css';
 
 interface TimePickerProps {
@@ -10,19 +11,24 @@ interface TimePickerProps {
 }
 
 export function TimePicker({ date, bookedTimes, failed, selected, onSelect }: TimePickerProps) {
+  const { language, content } = useLanguage();
   const now = Date.now();
+  const sessions = [
+    { name: content.booking.morning, times: MORNING },
+    { name: content.booking.afternoon, times: AFTERNOON },
+  ];
 
   return (
     <div className="time-picker" aria-busy={bookedTimes === null}>
-      <h2>{dayLabel(date).full}</h2>
+      <h3>{dayLabel(date, language).full}</h3>
       {failed && (
         <p className="time-picker__problem" role="status">
-          Times cannot be refreshed right now. Trying again automatically.
+          {content.booking.refreshFailed}
         </p>
       )}
-      {SESSIONS.map((session) => (
+      {sessions.map((session) => (
         <div key={session.name} role="group" aria-label={session.name}>
-          <h3>{session.name}</h3>
+          <h4>{session.name}</h4>
           <div className="time-picker__times">
             {session.times.map((time) => {
               const instant = toInstant(date, time).getTime();
@@ -33,7 +39,7 @@ export function TimePicker({ date, bookedTimes, failed, selected, onSelect }: Ti
                   type="button"
                   className="time-picker__time"
                   aria-pressed={time === selected}
-                  aria-label={taken ? `${time}, booked` : time}
+                  aria-label={taken ? `${time}, ${content.booking.taken}` : time}
                   disabled={bookedTimes === null || taken || instant <= now}
                   onClick={() => onSelect(time)}
                 >
