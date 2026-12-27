@@ -1,0 +1,25 @@
+---
+- name: Stop the primary
+  hosts: clinicup-db1
+  gather_facts: false
+  tasks:
+    - name: Stop PostgreSQL
+      ansible.builtin.service:
+        name: postgresql@16-main
+        state: stopped
+
+- name: Promote the replica
+  hosts: clinicup-db2
+  gather_facts: false
+  become: true
+  become_user: postgres
+  tasks:
+    - name: Promote
+      community.postgresql.postgresql_query:
+        query: SELECT pg_promote()
+
+    - name: Insert an appointment on the new primary
+      community.postgresql.postgresql_query:
+        login_db: clinicup
+        session_role: clinicup
+        query: INSERT INTO appointments (patient_name, scheduled_at) VALUES ('After failover', now())

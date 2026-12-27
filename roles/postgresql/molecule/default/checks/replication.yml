@@ -1,0 +1,39 @@
+---
+- name: Write through the primary
+  hosts: clinicup-db1
+  gather_facts: false
+  become: true
+  become_user: postgres
+  tasks:
+    - name: Wait for the replica to stream
+      community.postgresql.postgresql_query:
+        query: SELECT count(*) AS replicas FROM pg_stat_replication WHERE state = 'streaming'
+      register: postgresql_replicas
+      until: postgresql_replicas.query_result[0].replicas == 1
+      retries: 15
+      delay: 1
+
+    - name: Insert an appointment as the application user
+      community.postgresql.postgresql_query:
+        login_db: clinicup
+        session_role: clinicup
+        query: INSERT INTO appointments (patient_name, scheduled_at) VALUES ('Molecule', now())
+
+- name: Read from the replica
+  hosts: clinicup-db2
+  gather_facts: false
+  become: true
+  become_user: postgres
+  tasks:
+    - name: Wait for the appointment to arrive
+      community.postgresql.postgresql_query:
+        login_db: clinicup
+        query: SELECT count(*) AS appointments, pg_is_in_recovery() AS replica FROM appointments
+      register: postgresql_replica_data
+      until: postgresql_replica_data.query_result[0].appointments == 1
+      retries: 10
+      delay: 1
+
+    - name: Check that this node is read-only
+      ansible.builtin.assert:
+        that: postgresql_replica_data.query_result[0].replica

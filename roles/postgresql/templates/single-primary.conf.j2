@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+[Unit]
+# Without an address yet, the other node would look dead
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecCondition=/usr/sbin/runuser -u postgres -- /usr/local/sbin/postgresql-single-primary

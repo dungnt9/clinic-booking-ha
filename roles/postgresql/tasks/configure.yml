@@ -18,7 +18,8 @@
   notify: Reload postgresql
 
 - name: Enable PostgreSQL
-  ansible.builtin.service:
+  ansible.builtin.systemd_service:
+    daemon_reload: true
     name: "postgresql@{{ postgresql_version }}-main"
     state: started
     enabled: true

@@ -1,0 +1,20 @@
+---
+- name: Apply the role with an outdated inventory
+  hosts: clinicup-db2
+  tasks:
+    - name: Run the safety check
+      block:
+        - name: Include the guard
+          ansible.builtin.include_role:
+            name: postgresql
+            tasks_from: guard.yml
+          vars:
+            postgresql_role: replica
+      rescue:
+        - name: Remember that the guard stopped the run
+          ansible.builtin.set_fact:
+            postgresql_guard_stopped: true
+
+    - name: Check that the guard stopped the run
+      ansible.builtin.assert:
+        that: postgresql_guard_stopped | default(false)

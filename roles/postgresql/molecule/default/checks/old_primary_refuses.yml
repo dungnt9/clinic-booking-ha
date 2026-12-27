@@ -1,0 +1,21 @@
+---
+- name: Start the old primary again
+  hosts: clinicup-db1
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Start PostgreSQL
+      ansible.builtin.systemd_service:
+        name: postgresql@16-main
+        state: started
+
+    - name: Read the state of the service
+      ansible.builtin.systemd_service:
+        name: postgresql@16-main
+      register: postgresql_old_primary
+
+    - name: Check that it refused to become a second primary
+      ansible.builtin.assert:
+        that:
+          - postgresql_old_primary.status.ActiveState == 'inactive'
+          - postgresql_old_primary.status.Result == 'exec-condition'

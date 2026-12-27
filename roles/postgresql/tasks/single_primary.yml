@@ -1,0 +1,24 @@
+---
+- name: Install the check for another primary
+  ansible.builtin.template:
+    src: single-primary.sh.j2
+    dest: /usr/local/sbin/postgresql-single-primary
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Create the directory for the service settings
+  ansible.builtin.file:
+    path: "/etc/systemd/system/postgresql@{{ postgresql_version }}-main.service.d"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run the check before every start
+  ansible.builtin.template:
+    src: single-primary.conf.j2
+    dest: "/etc/systemd/system/postgresql@{{ postgresql_version }}-main.service.d/single-primary.conf"
+    owner: root
+    group: root
+    mode: "0644"

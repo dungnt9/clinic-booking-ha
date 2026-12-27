@@ -1,0 +1,18 @@
+#!/bin/sh
+# {{ ansible_managed }}
+# systemd runs this before PostgreSQL. It stops an old primary from starting next to the one that
+# replaced it. A peer that does not answer is not a primary, so a lone node can still start.
+if [ -e "{{ postgresql_data_dir }}/standby.signal" ]; then
+    exit 0
+fi
+
+for address in {{ postgresql_node_addresses | join(' ') }}; do
+    # A replication connection, because that is what pg_hba.conf allows between the nodes
+    standby=$(psql --no-psqlrc --no-password --tuples-only --no-align \
+        --command 'SHOW in_hot_standby' \
+        "host=$address user={{ postgresql_replication_user }} replication=true connect_timeout=3" 2>/dev/null)
+    if [ "$standby" = off ]; then
+        echo "$address is already the primary, not starting. See docs/runbooks/promote-replica.md" >&2
+        exit 1
+    fi
+done

@@ -16,6 +16,9 @@
   ansible.builtin.include_tasks: replica.yml
   when: postgresql_role == 'replica'
 
+- name: Refuse to start next to another primary
+  ansible.builtin.import_tasks: single_primary.yml
+
 - name: Configure the cluster
   ansible.builtin.import_tasks: configure.yml
 

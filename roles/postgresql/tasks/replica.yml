@@ -29,3 +29,11 @@
     creates: "{{ postgresql_data_dir }}/PG_VERSION"
   become: true
   become_user: postgres
+
+# A point-in-time restore leaves its target in the settings of the primary, and the clone copies it.
+# The replica would stop at that time and promote itself: two primaries.
+- name: Drop the restore target copied from the primary
+  ansible.builtin.lineinfile:
+    path: "{{ postgresql_data_dir }}/postgresql.auto.conf"
+    regexp: ^recovery_target
+    state: absent
