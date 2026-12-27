@@ -72,3 +72,12 @@ Chỉ ghi sự cố thật đã gặp. Sự cố tạo có chủ đích ở giai
 - **Khắc phục:** lấy collection từ GitHub theo tag cố định, đúng các phiên bản đã test. Cài và lint
   đạt trong lúc Galaxy vẫn trả về 503.
 - **Đánh đổi:** không còn tự nhận bản mới, phải chủ động nâng tag.
+
+## 2026-12-27: bộ cài VMware thoát sau 3 giây với mã 3010
+
+- **Triệu chứng:** script cài chạy với quyền admin, không báo lỗi, nhưng VMware không có trên máy.
+- **Điều tra:** `%TEMP%\vminst.log` ghi `Reboot required by [VC Redist]`. Log của Visual C++ ghi
+  `restart: Required`, dù phiên bản cần thiết (14.51) đã có sẵn.
+- **Nguyên nhân:** Visual C++ được cập nhật ngày 26/12 và Windows chưa khởi động lại từ đó. Bộ cài
+  VMware dừng trước khi cài phần chính.
+- **Khắc phục:** khởi động lại Windows rồi chạy lại script. Chưa kiểm chứng.
