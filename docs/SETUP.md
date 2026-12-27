@@ -164,6 +164,17 @@ ansible-vault view inventories/lab/group_vars/all/vault.yml
 ansible-vault edit inventories/lab/group_vars/all/vault.yml
 ```
 
+Bản sao trên Windows, chạy trong PowerShell tại thư mục repo:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\workstation\backup-vault-key.ps1
+powershell -ExecutionPolicy Bypass -File scripts\workstation\restore-vault-key.ps1   # khi WSL mất khoá
+```
+
+Bản sao nằm ở `%USERPROFILE%\.clinicup\vault_pass.dpapi`, chỉ mở được bằng đúng tài khoản Windows
+này trên máy này. Nó cứu được khi hỏng WSL, **không cứu được** khi hỏng ổ đĩa hoặc cài lại
+Windows. Vì vậy vẫn cần thêm một bản trong trình quản lý mật khẩu.
+
 ## 5. Cảnh báo qua Telegram (không bắt buộc)
 
 Thiếu bước này, cảnh báo chỉ hiện trên trang Alertmanager và Grafana.
