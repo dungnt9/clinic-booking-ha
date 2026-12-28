@@ -44,4 +44,4 @@ curl -s localhost:9093/api/v2/alerts | jq '.[].labels.alertname'
 
 ## Tự luyện
 1. Dừng PostgreSQL trên db2, bấm giờ đến khi có cảnh báo.
-2. Viết luật báo khi tỉ lệ lỗi 5xx vượt 5%, kèm unit test.
+2. Đọc luật `SiteReturnsErrors` và unit test của nó. Vì sao cần thêm điều kiện "trên 5 lỗi"?

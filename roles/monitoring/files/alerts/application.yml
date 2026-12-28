@@ -38,14 +38,3 @@ groups:
         annotations:
           summary: "{{ $value | humanizePercentage }} of the requests fail, patients cannot book reliably"
           runbook: docs/runbooks/site-errors-or-slow.md
-
-      - alert: SiteSlow
-        expr: >-
-          max(haproxy_backend_response_time_average_seconds{proxy="app"}) > 1
-          and sum(rate(haproxy_backend_http_responses_total{proxy="app"}[5m])) > 0
-        for: 3m
-        labels:
-          severity: warning
-        annotations:
-          summary: "The site needs {{ $value | humanizeDuration }} on average to answer"
-          runbook: docs/runbooks/site-errors-or-slow.md

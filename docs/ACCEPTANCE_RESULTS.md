@@ -47,3 +47,17 @@ thiếu bản backup đầu tiên.
 
 Vì sao có số 42,8 giây: máy chủ trả lời lỗi lần cuối ở giây 14, sau đó đúng cả 471 yêu cầu nhận được. Một yêu
 cầu ở khoảng giây 42 không tới được HAProxy nên bị tính là lỗi. Chưa rõ nguyên nhân, hai lần đo sau không lặp lại.
+
+## Deploy, kho backup thứ hai, cảnh báo website (28/12/2026)
+
+Deploy đo với 5 yêu cầu mỗi giây, lúc lb2 đang tắt.
+
+| ID | Kết quả | Đo bằng |
+|---|---|---|
+| A2 | TESTED: `changed=0` trên 6 máy sau khi thêm các phần dưới đây | `playbooks/site.yml` lần hai |
+| D4 | TESTED: tắt nguồn lb2, ghi thêm 25 lịch, xoá bảng, khôi phục từ app2: 752/752 dòng, checksum khớp, 32 giây. WAL mất 70 giây mới tới kho 2 | [Runbook khôi phục](runbooks/restore-database.md) với `--repo=2` |
+| E6 | TESTED: `SiteReturnsErrors` tới Alertmanager sau 87 giây | Đổi tên bảng `appointments` để API trả 500 |
+| H1 | TESTED: 0/283 yêu cầu lỗi | `playbooks/app.yml` |
+| H2, H3 | TESTED: bản hỏng dừng ở app1, app2 giữ bản cũ; quay lại mất 29 giây; 0/745 yêu cầu lỗi cho cả chuỗi | [Runbook deploy](runbooks/deploy-and-roll-back.md) |
+
+CI làm lại H1 đến H3 trên container ở mỗi lần push, với cả hai load balancer.

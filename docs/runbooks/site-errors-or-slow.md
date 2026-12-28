@@ -1,6 +1,7 @@
 # Runbook: website trả lỗi hoặc chậm
 
-Dùng khi nhận cảnh báo `SiteReturnsErrors` (trên 5% yêu cầu lỗi 5xx) hoặc `SiteSlow` (trung bình trên 1 giây).
+Dùng khi nhận cảnh báo `SiteReturnsErrors` (trên 5% yêu cầu lỗi 5xx), hoặc khi có người báo website chậm.
+Chậm thì [không có cảnh báo](../incidents/2026-12-28-slow-alert-stayed-silent.md). Kẹt quá 30 giây thì HAProxy trả 504, tính là lỗi.
 
 Chuẩn bị trong WSL, ở thư mục gốc repo:
 

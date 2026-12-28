@@ -55,26 +55,6 @@ tests:
         alertname: SiteReturnsErrors
         exp_alerts: []
 
-  - name: Slow answers
-    interval: 15s
-    input_series:
-      - series: haproxy_backend_http_responses_total{instance="lb1", proxy="app", code="2xx"}
-        values: 0+30x40
-      - series: haproxy_backend_response_time_average_seconds{instance="lb1", proxy="app"}
-        values: 0.02x12 3x28
-    alert_rule_test:
-      - eval_time: 4m
-        alertname: SiteSlow
-        exp_alerts: []
-      - eval_time: 8m
-        alertname: SiteSlow
-        exp_alerts:
-          - exp_labels:
-              severity: warning
-            exp_annotations:
-              summary: The site needs 3s on average to answer
-              runbook: docs/runbooks/site-errors-or-slow.md
-
   - name: One of the two backup repositories does not report
     interval: 1m
     input_series:

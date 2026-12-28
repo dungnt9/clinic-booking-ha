@@ -42,6 +42,7 @@ B1 và B4 chạy 3 lần, báo cáo cả ba số và lấy giá trị xấu nh�
 | D1 | Backup theo lịch | Full hằng tuần, differential hằng ngày, WAL liên tục |
 | D2 | Xoá bảng rồi khôi phục về ngay trước thời điểm xoá | Số dòng và checksum khớp, ≤ 15 phút |
 | D3 | Backup lỗi hoặc quá 26 giờ chưa có bản mới | Có cảnh báo |
+| D4 | Mất hẳn lb2 (kho 1), rồi xoá bảng | Khôi phục được từ kho 2 trên app2, checksum khớp, ≤ 15 phút |
 
 ## E. Giám sát
 
@@ -52,6 +53,7 @@ B1 và B4 chạy 3 lần, báo cáo cả ba số và lấy giá trị xấu nh�
 | E3 | Sự cố được khắc phục | Cảnh báo tự chuyển `resolved` |
 | E4 | Grafana | Dashboard host, HAProxy, PostgreSQL có dữ liệu, được tạo bằng code |
 | E5 | Cảnh báo tới điện thoại | Nhận được tin Telegram khi tắt DB |
+| E6 | Website trả lỗi trên 5% yêu cầu | Alertmanager nhận cảnh báo trong ≤ 2 phút |
 
 ## F. Bảo mật
 
@@ -69,3 +71,11 @@ B1 và B4 chạy 3 lần, báo cáo cả ba số và lấy giá trị xấu nh�
 | G1 | Runbook promote replica và restore, đã làm theo từng bước ít nhất một lần |
 | G2 | Ít nhất 2 post-mortem từ sự cố đã tạo và điều tra thật |
 | G3 | Mỗi phần có tài liệu học trong `docs/learn/` |
+
+## H. Deploy
+
+| ID | Tình huống | Ngưỡng |
+|---|---|---|
+| H1 | Deploy bản mới khi đang có người dùng | 0 yêu cầu lỗi |
+| H2 | Deploy bản hỏng | Dừng ở máy đầu tiên, 0 yêu cầu lỗi |
+| H3 | Quay lại bản cũ | Một lệnh, 0 yêu cầu lỗi |

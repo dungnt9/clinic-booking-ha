@@ -54,11 +54,11 @@ ansible-playbook playbooks/site.yml     # lần đầu khoảng 15 phút, các l
 
 Chạy lại lần nữa phải thấy `changed=0`.
 
-Lịch backup chạy lúc 01:00, nên lab mới chưa có bản nào và sẽ báo `BackupTooOld`. Tạo bản đầu tiên ngay:
+Lịch backup chạy lúc 01:00 và 02:00, nên lab mới chưa có bản nào và sẽ báo `BackupTooOld`. Tạo bản đầu tiên ngay, từng kho một:
 
 ```bash
-ansible lb2 -b -m command -a "systemctl start pgbackrest-backup@full"
-ansible lb2 -b --become-user pgbackrest -m command -a "pgbackrest --stanza=clinicup info"   # phải thấy: status: ok
+ansible backup -f 1 -b -m command -a "systemctl start pgbackrest-backup@full"
+ansible backup -b --become-user pgbackrest -m command -a "pgbackrest --stanza=clinicup info"   # phải thấy: status: ok
 ```
 
 ## 5. Mở thử

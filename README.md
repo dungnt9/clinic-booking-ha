@@ -18,6 +18,8 @@ configured with Ansible.
 | App server down | HAProxy removes it from rotation | 10 s or less | 6.1 s, worst of 3 |
 | Primary database down | Operator promotes the replica from a runbook | RTO 10 min or less | 14 s with the steps scripted, 0 of 68 confirmed bookings lost |
 | Data deleted | Point-in-time restore from backup | 15 min or less | 24 s with 30 MB of data |
+| Data deleted, first backup server dead too | Restore from the second, encrypted repository | 15 min or less | 32 s, every row back |
+| Broken release deployed | Deployment stops at the first server, the old release keeps serving | No failed requests | 0 of 745 failed, rollback included |
 
 Light load, one laptop. A lab rebuilt from nothing the next day gave 3.3 s, 6.4 s, and 12.6, 14.2 and 42.8 s for the
 three database runs; the last one counts a single late request that never reached the load balancer. Full results: [acceptance results](docs/ACCEPTANCE_RESULTS.md). Measuring on real VMs
@@ -53,7 +55,7 @@ flowchart TB
     app1 --> db1[(db1: PostgreSQL primary)]
     app2 --> db1
     db1 -- streaming replication --> db2[(db2: PostgreSQL replica)]
-    db1 -- backups + WAL --> repo[(pgBackRest repository on lb2)]
+    db1 -- backups + WAL --> repo[(Encrypted backups on lb2 and on app2)]
 ```
 
 Database failover is deliberately manual: with only two database nodes there is
@@ -68,6 +70,7 @@ no quorum, so automatic promotion would risk split-brain.
 | Keep serving when a load balancer dies | Keepalived |
 | Keep the data when the database server dies | PostgreSQL streaming replication |
 | Undo an accidental delete, which replication copies too | pgBackRest |
+| Release without downtime, and go back | Ansible, draining each server from HAProxy first |
 | Find out before patients call | Prometheus, Alertmanager (optional Telegram messages), Grafana |
 | Catch mistakes before they reach a server | Molecule, GitHub Actions |
 
@@ -93,6 +96,7 @@ Detailed documents are in Vietnamese, one topic per file.
 - [The website and the story behind it](docs/WEBSITE.md)
 - [Setup from an empty Windows computer](docs/setup/README.md)
 - [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md) and [results](docs/ACCEPTANCE_RESULTS.md)
-- Runbooks: [promote the replica](docs/runbooks/promote-replica.md), [restore the database](docs/runbooks/restore-database.md)
+- Runbooks: [deploy and roll back](docs/runbooks/deploy-and-roll-back.md), [errors or a slow site](docs/runbooks/site-errors-or-slow.md),
+  [promote the replica](docs/runbooks/promote-replica.md), [restore the database](docs/runbooks/restore-database.md)
 - [Incidents](docs/incidents/README.md) and [post-mortems](docs/postmortems/)
 - [Learning progress](docs/LEARNING_PROGRESS.md)

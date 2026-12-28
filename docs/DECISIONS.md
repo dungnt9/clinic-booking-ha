@@ -10,9 +10,16 @@ app thì app thành điểm chết duy nhất.
 Đủ RAM thì nên có VM riêng. lb2 được chọn vì vẫn sống khi ta tắt lb1, app hoặc
 DB, tức là các sự cố chính cần quan sát.
 
-**Đánh đổi:** lb2 chết thì mất cả giám sát lẫn kho backup. Inventory dùng group
-riêng `monitoring` và `backup`, nên chuyển sang VM khác chỉ cần đổi inventory và
-chuyển dữ liệu.
+**Đánh đổi:** lb2 chết thì mất giám sát, tức là không còn cảnh báo nào cho đến khi sửa xong.
+Backup thì không mất, vì còn kho thứ hai.
+
+## Hai kho backup, đều mã hoá
+Kho thứ hai nằm trên app2, có bản backup và WAL riêng, không chép lại từ lb2. Mã hoá vì backup chứa tên bệnh
+nhân; khoá nằm trong Ansible Vault.
+
+**Đánh đổi:** một kho chết thì WAL dồn lại trên primary cho đến khi kho đó sống lại, và WAL tới kho còn lại chậm
+hơn (70 giây khi đo). Cả hai kho vẫn ở cùng một chỗ: cháy hoặc mất trộm cả phòng máy thì mất hết. Môi trường thật
+cần thêm một bản ở nơi khác.
 
 ## Keepalived dùng unicast
 Hai LB khai báo thẳng IP của nhau, không phụ thuộc multicast của mạng ảo.

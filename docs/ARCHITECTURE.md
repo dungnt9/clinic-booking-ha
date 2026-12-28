@@ -7,9 +7,9 @@ Lý do của từng lựa chọn: [DECISIONS.md](DECISIONS.md).
 | VM | IP | RAM | vCPU | Đĩa (thin) | Vai trò |
 |---|---|---|---|---|---|
 | lb1 | 192.168.77.11 | 1 GB | 1 | 20 GB | HAProxy, Keepalived (MASTER) |
-| lb2 | 192.168.77.12 | 1.5 GB | 1 | 30 GB | HAProxy, Keepalived (BACKUP), monitoring, kho backup |
+| lb2 | 192.168.77.12 | 1.5 GB | 1 | 30 GB | HAProxy, Keepalived (BACKUP), monitoring, kho backup 1 |
 | app1 | 192.168.77.21 | 1 GB | 1 | 20 GB | .NET API |
-| app2 | 192.168.77.22 | 1 GB | 1 | 20 GB | .NET API |
+| app2 | 192.168.77.22 | 1 GB | 1 | 20 GB | .NET API, kho backup 2 |
 | db1 | 192.168.77.31 | 1 GB | 1 | 20 GB | PostgreSQL primary |
 | db2 | 192.168.77.32 | 1 GB | 1 | 20 GB | PostgreSQL replica |
 | **VIP** | 192.168.77.10 | | | | IP ảo, do Keepalived quản lý |
@@ -28,7 +28,7 @@ DHCP của VMware chỉ cấp `.128-.254` để không đụng IP tĩnh.
 | lb1, lb2 | app1, app2 | 8080 | Proxy và health check |
 | app1, app2 | db1, db2 | 5432 | Truy vấn |
 | db1 ↔ db2 | nhau | 5432 | Streaming replication |
-| db1, db2 ↔ lb2 | nhau | 22 | pgBackRest |
+| db1, db2 ↔ lb2, app2 | nhau | 22 | pgBackRest |
 | lb2 | mọi VM | 9100 | node_exporter |
 | lb2 | db1, db2 | 9187 | postgres_exporter |
 | lb2 | lb1, lb2 | 8405 | Metrics của HAProxy |

@@ -4,7 +4,15 @@ Dùng khi dữ liệu bị xoá hoặc sửa nhầm. Replica **không** cứu đ
 xoá cũng được sao chép sang nó ngay lập tức.
 
 Ví dụ giả định db1 là primary, db2 là replica. Mục tiêu: ≤ 15 phút (D2).
-Trạng thái: đã diễn tập trên VM ngày 27/12/2026, mở lại dịch vụ sau 24 giây với 30 MB dữ liệu.
+Trạng thái: đã diễn tập trên VM ngày 27/12/2026, mở lại dịch vụ sau 24 giây với 30 MB dữ liệu. Ngày 28/12/2026
+diễn tập thêm lúc lb2 đã chết, khôi phục từ app2 mất 32 giây.
+
+**lb2 chết?** Vẫn theo các bước dưới đây, chỉ khác ba chỗ:
+
+- Bước 2 và 8: làm trên app2.
+- Bước 3: `check` sẽ báo lỗi vì không tới được lb2. Thay vào đó chờ khoảng 2 phút sau `pg_switch_wal()`.
+  `systemctl stop` cũng lâu hơn, khoảng 20 giây.
+- Bước 4: thêm `--repo=2` vào lệnh `restore`.
 
 > Khôi phục đưa **cả cụm database** về thời điểm đã chọn. Mọi thay đổi sau thời điểm đó sẽ
 > mất khỏi hệ thống đang chạy.
@@ -100,7 +108,7 @@ Phải trả về `t`. Kiểm tra lại sau 2 phút, và Alertmanager không đ�
 
 ## 8. Tạo bản backup mới
 
-Trên lb2:
+Trên lb2, xong thì trên app2:
 
 ```bash
 sudo systemctl start pgbackrest-backup@full.service

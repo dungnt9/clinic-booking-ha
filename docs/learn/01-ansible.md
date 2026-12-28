@@ -17,6 +17,8 @@ ai dám dựng lại.
 ## Trong dự án
 - Vai trò primary/replica là **group**, nên failover là một thay đổi trong Git.
 - `serial: 1` ở app và load balancer: sửa từng máy, máy còn lại vẫn phục vụ.
+- Role `app` rút máy khỏi HAProxy, khởi động lại, chờ `/readyz` rồi mới làm máy tiếp theo. Vì sao cần bước chờ:
+  [sự cố bản build hỏng](../incidents/2026-12-28-broken-release-took-the-site-down.md).
 - Mật khẩu nằm trong Ansible Vault, khoá mở nằm ngoài repo.
 
 ## Cách kiểm tra
