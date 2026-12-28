@@ -27,7 +27,8 @@ Không cần có sẵn gì ngoài Windows 11. Có hai mức, làm mức 1 trư�
 
 Kiểm tra ảo hoá: Task Manager → Performance → CPU, dòng *Virtualization* phải là *Enabled*.
 
-Đã chạy trên: Windows 11, i3-1125G4, 16 GB RAM. Chưa ai làm lại toàn bộ hướng dẫn trên một máy trắng thật.
+Đã chạy trên: Windows 11, i3-1125G4, 16 GB RAM. Ngày 28/12/2026 đã làm lại bài 3 đến 6 từ đầu, với Ubuntu, bản
+clone, vault và 6 VM đều mới. Chưa làm lại: bài 1 và 2 (cài phần mềm trên một máy Windows trắng thật).
 
 ## Công cụ
 
@@ -35,7 +36,7 @@ Kiểm tra ảo hoá: Task Manager → Performance → CPU, dòng *Virtualizatio
 |---|---|---|
 | Git for Windows | mới nhất | Tải repo; kèm Git Bash để chạy các script `.sh` |
 | Docker Desktop | mới nhất | Build app và chạy test. Node.js và .NET nằm trong container |
-| VMware Workstation Pro | 26H2 | Chạy 6 VM. Miễn phí, cần tài khoản Broadcom |
+| VMware Workstation Pro | 26H2 | Chạy 6 VM. Miễn phí |
 | Ubuntu trên WSL | 24.04 | Máy điều khiển; Ansible không chạy trực tiếp trên Windows |
 | Ubuntu Server ISO | 24.04.5 | Hệ điều hành cho VM |
 | xorriso | apt Ubuntu | Đóng gói ISO cài tự động |

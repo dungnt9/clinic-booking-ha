@@ -18,6 +18,7 @@ New-Item -ItemType Directory $directory | Out-Null
 & "$vmware\vmware-vdiskmanager.exe" -c -s 20GB -a lsilogic -t 0 "$directory\template.vmdk"
 if ($LASTEXITCODE) { throw 'Could not create the disk' }
 
+# rtc: the guests read the hardware clock as UTC. By default VMware gives them Windows local time.
 @"
 .encoding = "UTF-8"
 config.version = "8"
@@ -44,6 +45,7 @@ ethernet0.virtualDev = "vmxnet3"
 ethernet0.connectionType = "nat"
 ethernet0.addressType = "generated"
 floppy0.present = "FALSE"
+rtc.diffFromUTC = "0"
 msg.autoAnswer = "TRUE"
 "@ | Set-Content -Encoding ascii $vmx
 

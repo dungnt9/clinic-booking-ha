@@ -1,4 +1,5 @@
-# Clones the template into the lab VMs and starts them with no window. Existing VMs are left as they are.
+# Clones the template into the lab VMs and starts them with no window, then waits until each one
+# answers SSH. Existing VMs are left as they are.
 # Example, first machine only: create-vms.ps1 -Name lb1
 param(
     [string[]]$Name,
@@ -38,6 +39,17 @@ users:
     ssh_authorized_keys:
       - "$publicKey"
 "@
+
+# An open port is not enough: Ubuntu opens it before the first boot has made the host keys
+function Test-Ssh($Address) {
+    $client = New-Object Net.Sockets.TcpClient
+    try {
+        if (-not $client.ConnectAsync($Address, 22).Wait(2000)) { return $false }
+        $stream = $client.GetStream()
+        $stream.ReadTimeout = 3000
+        return (New-Object IO.StreamReader $stream).ReadLine() -like 'SSH-*'
+    } catch { return $false } finally { $client.Dispose() }
+}
 
 foreach ($machine in $machines) {
     $vm = $machine.Name
@@ -79,5 +91,13 @@ network:
         & $vmrun -T ws start $vmx nogui
         if ($LASTEXITCODE) { throw "Could not start $vm" }
     }
-    "$vm $($machine.Address)"
+}
+
+foreach ($machine in $machines) {
+    $deadline = (Get-Date).AddMinutes(10)
+    while (-not (Test-Ssh $machine.Address)) {
+        if ((Get-Date) -gt $deadline) { throw "$($machine.Name) does not answer SSH after 10 minutes" }
+        Start-Sleep 2
+    }
+    "$($machine.Name) $($machine.Address) ready"
 }

@@ -19,7 +19,8 @@ configured with Ansible.
 | Primary database down | Operator promotes the replica from a runbook | RTO 10 min or less | 14 s with the steps scripted, 0 of 68 confirmed bookings lost |
 | Data deleted | Point-in-time restore from backup | 15 min or less | 24 s with 30 MB of data |
 
-Light load, one laptop. Full results: [acceptance results](docs/ACCEPTANCE_RESULTS.md). Measuring on real VMs
+Light load, one laptop. A lab rebuilt from nothing the next day gave 3.3 s, 6.4 s, and 12.6, 14.2 and 42.8 s for the
+three database runs; the last one counts a single late request that never reached the load balancer. Full results: [acceptance results](docs/ACCEPTANCE_RESULTS.md). Measuring on real VMs
 also exposed two outages that the container tests had missed:
 [a dead database that took the site down](docs/postmortems/2026-12-27-dead-database-took-the-site-down.md) and
 [a restore that created two primaries](docs/postmortems/2026-12-27-restore-created-two-primaries.md).

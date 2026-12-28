@@ -32,6 +32,8 @@ Cần khoảng 5 GB RAM trống:
 powershell -ExecutionPolicy Bypass -File scripts\vm\create-vms.ps1     # VM thiếu thì tạo mới
 ```
 
+Đợi đến khi cả 6 máy báo `ready` rồi mới sang bước 4.
+
 ## 4. Cấu hình
 
 Build ứng dụng một lần, trong **Git Bash**, cần Docker Desktop:
@@ -51,6 +53,13 @@ ansible-playbook playbooks/site.yml     # lần đầu khoảng 15 phút, các l
 ```
 
 Chạy lại lần nữa phải thấy `changed=0`.
+
+Lịch backup chạy lúc 01:00, nên lab mới chưa có bản nào và sẽ báo `BackupTooOld`. Tạo bản đầu tiên ngay:
+
+```bash
+ansible lb2 -b -m command -a "systemctl start pgbackrest-backup@full"
+ansible lb2 -b --become-user pgbackrest -m command -a "pgbackrest --stanza=clinicup info"   # phải thấy: status: ok
+```
 
 ## 5. Mở thử
 

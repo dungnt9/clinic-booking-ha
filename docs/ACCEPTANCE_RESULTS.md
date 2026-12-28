@@ -31,3 +31,19 @@ lỗi đầu tiên đến lúc nhận câu trả lời thành công đầu tiên
 | F4 | TESTED trên lb1 và db1: mã thoát 0 | `unattended-upgrade --dry-run` |
 | G1 | TESTED: đã tập cả hai, sửa cả hai sau khi tập | [runbooks](runbooks/) |
 | G2 | 2 post-mortem | [postmortems](postmortems/) |
+
+## Dựng lại từ đầu (28/12/2026)
+
+Ubuntu, bản clone, vault và 6 VM đều mới, làm theo [hướng dẫn cài đặt](setup/README.md). RAM trống có lúc chỉ
+còn 0,5 GB. Hai lỗi của hướng dẫn đã lộ ra và được sửa: [SSH quá sớm](incidents/2026-12-28-first-connection-too-early.md),
+thiếu bản backup đầu tiên.
+
+| ID | Kết quả |
+|---|---|
+| A1, A2 | 13 phút 53 giây, `failed=0`; lần hai `changed=0`, 169 giây |
+| B1, B4 | 3,3 giây; 6,4 giây (mỗi loại đo một lần) |
+| C2 | 42,8 / 12,6 / 14,2 giây. Lần đầu và lần ba app1 đang tắt sẵn |
+| C3 | Không mất lịch nào trong 55, 54 và 66 lịch đã xác nhận trước khi tắt máy |
+
+Vì sao có số 42,8 giây: máy chủ trả lời lỗi lần cuối ở giây 14, sau đó đúng cả 471 yêu cầu nhận được. Một yêu
+cầu ở khoảng giây 42 không tới được HAProxy nên bị tính là lỗi. Chưa rõ nguyên nhân, hai lần đo sau không lặp lại.

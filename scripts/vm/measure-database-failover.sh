@@ -25,9 +25,10 @@ psql_on() {
     grep --invert-match '|'
 }
 
-# Books one new time after another. Every attempt is logged: end time, time slot, status.
+# Books one new time after another. Each second of the clock owns 100 times, so runs never share one.
+# Every attempt is logged: end time, time slot, status.
 writer() {
-  local slot=$(($(date -d '2040-01-01T00:00:00Z' +%s) + ($(date +%s) % 100000000) * 60)) status when
+  local slot=$(($(date -d '2040-01-01T00:00:00Z' +%s) + ($(date +%s) % 10000000) * 6000)) status when
   while [[ ! -e $work/stop ]]; do
     slot=$((slot + 60))
     when=$(date -u -d "@$slot" +%Y-%m-%dT%H:%M:%SZ)
