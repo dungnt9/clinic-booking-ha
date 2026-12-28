@@ -1,34 +1,14 @@
 ---
-- name: Find the checksum of the release archive
+- name: Look for the release on this server
   ansible.builtin.stat:
-    path: "{{ app_archive }}"
-    checksum_algorithm: sha256
-  register: app_archive_file
-  delegate_to: localhost
-  become: false
+    path: "{{ app_release_dir }}/AppointmentsApi"
+  register: app_release_file
 
-- name: Stop when the release has not been built
+- name: Stop when this server does not have the release
   ansible.builtin.assert:
-    that: app_archive_file.stat.exists
-    fail_msg: "{{ app_archive }} not found, run scripts/build-app.sh first"
+    that: app_release_file.stat.exists
+    fail_msg: "{{ app_release_dir }} not found, list the releases with ls -lt {{ app_install_dir }}/releases"
     quiet: true
-
-# One directory per build: a new build never overwrites the files of the running one
-- name: Create the release directory
-  ansible.builtin.file:
-    path: "{{ app_release_dir }}"
-    state: directory
-    owner: root
-    group: root
-    mode: "0755"
-
-- name: Unpack the release
-  ansible.builtin.unarchive:
-    src: "{{ app_archive }}"
-    dest: "{{ app_release_dir }}"
-    owner: root
-    group: root
-    creates: "{{ app_release_dir }}/AppointmentsApi"
 
 - name: Point the service at this release
   ansible.builtin.file:

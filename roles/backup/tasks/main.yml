@@ -3,7 +3,8 @@
   ansible.builtin.assert:
     that:
       - backup_role in ['repository', 'database']
-      - backup_repository_host | length > 0
+      - backup_repository_hosts | length > 0
+      - backup_encryption_passphrase | length > 0 or backup_role != 'repository'
       - backup_database_hosts | length > 0
     quiet: true
 

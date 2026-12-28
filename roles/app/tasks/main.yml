@@ -9,8 +9,26 @@
 - name: Create the service account
   ansible.builtin.import_tasks: user.yml
 
-- name: Install the release
+# The socket is missing on the first installation, before the load balancers are configured
+- name: Find the load balancers in use
+  ansible.builtin.stat:
+    path: "{{ app_haproxy_socket }}"
+  loop: "{{ app_loadbalancers }}"
+  delegate_to: "{{ item }}"
+  register: app_haproxy_sockets
+
+- name: Unpack the new release
+  ansible.builtin.include_tasks: unpack.yml
+  when: app_release | length == 0
+
+- name: Switch to the release
   ansible.builtin.import_tasks: release.yml
 
 - name: Configure the service
   ansible.builtin.import_tasks: service.yml
+
+- name: Restart the service now if something changed
+  ansible.builtin.meta: flush_handlers
+
+- name: Check this server and send it traffic
+  ansible.builtin.import_tasks: rotation.yml

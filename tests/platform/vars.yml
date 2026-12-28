@@ -13,3 +13,4 @@ clinicup_admin_sources:
 vault_clinicup_database_password: platform-test-only
 vault_postgresql_replication_password: platform-test-only
 vault_grafana_admin_password: platform-test-only
+vault_backup_encryption_passphrase: platform-test-only

@@ -8,15 +8,16 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: "The last successful backup is {{ $value | humanizeDuration }} old"
+          summary: "The last successful backup on {{ $labels.instance }} is {{ $value | humanizeDuration }} old"
 
       - alert: BackupMetricMissing
-        expr: absent(clinicup_backup_last_success_timestamp_seconds)
+        # Two repositories: the group "backup" in the inventory
+        expr: (count(clinicup_backup_last_success_timestamp_seconds) or vector(0)) < 2
         for: 30m
         labels:
           severity: warning
         annotations:
-          summary: The age of the last backup is unknown
+          summary: The age of a backup is unknown, one of the two repositories does not report
 
       - alert: WalArchivingFails
         expr: increase(pg_stat_archiver_failed_count[15m]) > 0

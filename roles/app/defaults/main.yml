@@ -8,6 +8,13 @@ app_config_dir: /etc/appointments-api
 # Release archive on the control node, built by scripts/build-app.sh
 app_archive: "{{ playbook_dir }}/../dist/appointments-api.tar.gz"
 
+# A release already on the servers, to go back to it. Empty installs app_archive.
+app_release: ""
+
+# Inventory names of the load balancers that send traffic here, and the name of their backend
+app_loadbalancers: []
+app_backend: app
+
 app_database_hosts: []
 app_database_name: clinicup
 app_database_user: clinicup

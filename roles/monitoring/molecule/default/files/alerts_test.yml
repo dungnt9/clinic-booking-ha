@@ -26,6 +26,67 @@ tests:
         alertname: AppDown
         exp_alerts: []
 
+  - name: One request in ten fails
+    interval: 15s
+    input_series:
+      - series: haproxy_backend_http_responses_total{instance="lb1", proxy="app", code="2xx"}
+        values: 0+135x40
+      - series: haproxy_backend_http_responses_total{instance="lb1", proxy="app", code="5xx"}
+        values: 0+15x40
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: SiteReturnsErrors
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+            exp_annotations:
+              summary: 10% of the requests fail, patients cannot book reliably
+              runbook: docs/runbooks/site-errors-or-slow.md
+
+  - name: A single failed request at night
+    interval: 15s
+    input_series:
+      - series: haproxy_backend_http_responses_total{instance="lb1", proxy="app", code="2xx"}
+        values: 0+0x40
+      - series: haproxy_backend_http_responses_total{instance="lb1", proxy="app", code="5xx"}
+        values: 0x10 1x30
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: SiteReturnsErrors
+        exp_alerts: []
+
+  - name: Slow answers
+    interval: 15s
+    input_series:
+      - series: haproxy_backend_http_responses_total{instance="lb1", proxy="app", code="2xx"}
+        values: 0+30x40
+      - series: haproxy_backend_response_time_average_seconds{instance="lb1", proxy="app"}
+        values: 0.02x12 3x28
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: SiteSlow
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: SiteSlow
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: The site needs 3s on average to answer
+              runbook: docs/runbooks/site-errors-or-slow.md
+
+  - name: One of the two backup repositories does not report
+    interval: 1m
+    input_series:
+      - series: clinicup_backup_last_success_timestamp_seconds{instance="lb2"}
+        values: 0x60
+    promql_expr_test:
+      - expr: count(ALERTS{alertname="BackupMetricMissing", alertstate="firing"})
+        eval_time: 45m
+        exp_samples:
+          - labels: "{}"
+            value: 1
+
   - name: Primary database down
     interval: 15s
     input_series:

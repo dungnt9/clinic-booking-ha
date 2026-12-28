@@ -1,6 +1,8 @@
 # {{ ansible_managed }}
 [global]
 repo1-path={{ backup_repository_dir }}
+repo1-cipher-type=aes-256-cbc
+repo1-cipher-pass={{ backup_encryption_passphrase }}
 repo1-retention-full={{ backup_retention_full }}
 start-fast=y
 compress-type=zst

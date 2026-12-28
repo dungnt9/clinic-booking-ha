@@ -1,0 +1,27 @@
+---
+# Runs every time, not only after a restart: a server that an earlier, failed deployment left out of
+# rotation is checked again and comes back. A release that never gets ready stops the playbook here,
+# before it touches the next server.
+- name: Wait until this server can take traffic
+  ansible.builtin.uri:
+    url: http://127.0.0.1:{{ app_port }}/readyz
+  register: app_ready
+  until: app_ready is succeeded
+  retries: 20
+  delay: 1
+
+- name: Put this server into rotation
+  community.general.haproxy:
+    state: enabled
+    wait: true
+    wait_interval: 1
+    wait_retries: 15
+    host: "{{ inventory_hostname }}"
+    backend: "{{ app_backend }}"
+    socket: "{{ app_haproxy_socket }}"
+    fail_on_not_found: true
+  loop: "{{ app_active_loadbalancers }}"
+  delegate_to: "{{ item }}"
+  register: app_rotation
+  # The module also compares the number of open connections
+  changed_when: app_rotation.state_before[0].status != app_rotation.state_after[0].status

@@ -1,2 +1,4 @@
 ---
-app_release_dir: "{{ app_install_dir }}/releases/{{ app_archive_file.stat.checksum[:12] }}"
+app_release_dir: "{{ app_install_dir }}/releases/{{ app_release or app_archive_file.stat.checksum[:12] }}"
+app_haproxy_socket: /run/haproxy/admin.sock
+app_active_loadbalancers: "{{ app_haproxy_sockets.results | selectattr('stat.exists') | map(attribute='item') }}"

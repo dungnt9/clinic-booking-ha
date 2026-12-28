@@ -21,5 +21,6 @@ phân tích dài hơn trong [postmortems/](../postmortems/).
 | 27/12 | [WSL báo `Exec format error` khi gọi `vmrun.exe`](2026-12-27-wsl-exec-format-error.md) |
 | 28/12 | [VM khởi động với giờ nhanh 7 tiếng](2026-12-28-vm-clock-seven-hours-ahead.md) |
 | 28/12 | [Ansible báo `Host key verification failed` ngay sau khi tạo VM](2026-12-28-first-connection-too-early.md) |
+| 28/12 | [Bản build hỏng làm sập cả website, Ansible vẫn báo thành công](2026-12-28-broken-release-took-the-site-down.md) |
 | 27/12 | Post-mortem: [Database cũ đã tắt vẫn làm sập website](../postmortems/2026-12-27-dead-database-took-the-site-down.md) |
 | 27/12 | Post-mortem: [Khôi phục dữ liệu xong thì có hai primary](../postmortems/2026-12-27-restore-created-two-primaries.md) |

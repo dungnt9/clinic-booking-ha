@@ -1,0 +1,4 @@
+---
+# An hour after lb2: only one backup can run on a database at a time
+backup_full_schedule: Sun *-*-* 02:00:00
+backup_diff_schedule: Mon..Sat *-*-* 02:00:00

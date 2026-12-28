@@ -26,6 +26,7 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 825 -subj /CN=clinicup.lab \
   echo "vault_clinicup_database_password: $(openssl rand -hex 24)"
   echo "vault_postgresql_replication_password: $(openssl rand -hex 24)"
   echo "vault_grafana_admin_password: $(openssl rand -hex 24)"
+  echo "vault_backup_encryption_passphrase: $(openssl rand -hex 32)"
   echo 'vault_haproxy_tls_certificate: |'
   sed 's/^/  /' "$work/tls.crt" "$work/tls.key"
 } >"$work/vault.yml"

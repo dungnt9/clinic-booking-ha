@@ -1,0 +1,31 @@
+---
+- name: Find the checksum of the release archive
+  ansible.builtin.stat:
+    path: "{{ app_archive }}"
+    checksum_algorithm: sha256
+  register: app_archive_file
+  delegate_to: localhost
+  become: false
+
+- name: Stop when the release has not been built
+  ansible.builtin.assert:
+    that: app_archive_file.stat.exists
+    fail_msg: "{{ app_archive }} not found, run scripts/build-app.sh first"
+    quiet: true
+
+# One directory per build: a new build never overwrites the files of the running one
+- name: Create the release directory
+  ansible.builtin.file:
+    path: "{{ app_release_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Unpack the release
+  ansible.builtin.unarchive:
+    src: "{{ app_archive }}"
+    dest: "{{ app_release_dir }}"
+    owner: root
+    group: root
+    creates: "{{ app_release_dir }}/AppointmentsApi"

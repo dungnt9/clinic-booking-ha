@@ -4,6 +4,8 @@ global
     user haproxy
     group haproxy
     maxconn 2000
+    # Root only. Deployments use it to take an application server out of rotation
+    stats socket /run/haproxy/admin.sock mode 600 level admin
     ssl-default-bind-options ssl-min-ver TLSv1.2
 
 defaults

@@ -1,7 +1,10 @@
 # {{ ansible_managed }}
 [global]
-repo1-host={{ hostvars[backup_repository_host]['backup_address'] }}
-repo1-host-user={{ backup_repository_user }}
+# WAL goes to every repository
+{% for host in backup_repository_hosts %}
+repo{{ loop.index }}-host={{ hostvars[host]['backup_address'] }}
+repo{{ loop.index }}-host-user={{ backup_repository_user }}
+{% endfor %}
 compress-type=zst
 log-level-console=info
 log-level-file=detail

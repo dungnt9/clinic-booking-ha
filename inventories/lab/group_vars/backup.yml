@@ -1,3 +1,4 @@
 ---
 backup_role: repository
 backup_metrics_dir: /var/lib/node_exporter
+backup_encryption_passphrase: "{{ vault_backup_encryption_passphrase }}"

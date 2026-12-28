@@ -25,3 +25,27 @@ groups:
           severity: warning
         annotations:
           summary: "HAProxy on {{ $labels.instance }} is down, the site has no spare load balancer"
+
+      # What patients see, whatever the cause. At least 5 errors, so that one bad request at night stays quiet
+      - alert: SiteReturnsErrors
+        expr: >-
+          sum(rate(haproxy_backend_http_responses_total{proxy="app", code="5xx"}[5m]))
+          / sum(rate(haproxy_backend_http_responses_total{proxy="app"}[5m])) > 0.05
+          and sum(increase(haproxy_backend_http_responses_total{proxy="app", code="5xx"}[5m])) > 5
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of the requests fail, patients cannot book reliably"
+          runbook: docs/runbooks/site-errors-or-slow.md
+
+      - alert: SiteSlow
+        expr: >-
+          max(haproxy_backend_response_time_average_seconds{proxy="app"}) > 1
+          and sum(rate(haproxy_backend_http_responses_total{proxy="app"}[5m])) > 0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The site needs {{ $value | humanizeDuration }} on average to answer"
+          runbook: docs/runbooks/site-errors-or-slow.md

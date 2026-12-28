@@ -30,7 +30,9 @@ provisioner:
     group_vars:
       all:
         backup_address: "{{ ansible_facts['default_ipv4']['address'] }}"
-        backup_repository_host: clinicup-bk-repo
+        backup_repository_hosts:
+          - clinicup-bk-repo
+        backup_encryption_passphrase: molecule-only-passphrase
         backup_metrics_dir: /var/lib/node_exporter
         backup_database_hosts:
           - clinicup-bk-db

@@ -1,0 +1,20 @@
+---
+- name: Take this server out of rotation and let its requests finish
+  community.general.haproxy:
+    state: disabled
+    drain: true
+    wait: true
+    wait_interval: 1
+    wait_retries: 30
+    host: "{{ inventory_hostname }}"
+    backend: "{{ app_backend }}"
+    socket: "{{ app_haproxy_socket }}"
+    fail_on_not_found: true
+  loop: "{{ app_active_loadbalancers }}"
+  delegate_to: "{{ item }}"
+
+- name: Restart the service
+  ansible.builtin.systemd_service:
+    name: "{{ app_name }}"
+    state: restarted
+    daemon_reload: true
