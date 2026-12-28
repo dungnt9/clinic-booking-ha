@@ -16,6 +16,18 @@ receivers:
       - bot_token: "{{ monitoring_telegram_bot_token }}"
         chat_id: {{ monitoring_telegram_chat_id }}
         send_resolved: true
+        parse_mode: HTML
+        # Fits a phone screen. The default text prints every label.
+        # <code> stops Telegram from turning a .md file into a link to a website
+{% raw %}
+        message: |-
+          {{ range .Alerts -}}
+          {{ if eq .Status "firing" }}🔴 LỖI{{ else }}🟢 HẾT LỖI{{ end }}: <b>{{ .Labels.alertname }}</b> ({{ .Labels.severity }})
+          {{ if eq .Status "resolved" }}Trước đó: {{ end }}{{ .Annotations.summary }}
+          {{ if and (eq .Status "firing") .Annotations.runbook }}Runbook: <code>{{ .Annotations.runbook }}</code>
+          {{ end }}
+          {{ end }}
+{% endraw %}
 {% endif %}
 
 inhibit_rules:

@@ -13,3 +13,13 @@ Thiếu bước này, cảnh báo chỉ hiện trên trang Alertmanager và Graf
    ```
 
 4. Chạy `ansible-playbook playbooks/monitoring.yml`.
+
+Thử: tắt một VM. Trong khoảng một phút phải có tin như dưới đây, và một tin `HẾT LỖI` sau khi bật lại:
+
+```text
+🔴 LỖI: PostgresDown (critical)
+PostgreSQL on db2 is down
+Runbook: docs/runbooks/promote-replica.md
+```
+
+Mẫu tin nằm trong `roles/monitoring/templates/alertmanager.yml.j2`.
