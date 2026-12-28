@@ -1,9 +1,11 @@
 # {{ ansible_managed }}
+{# The databases ask for a repository by its number, so this host must use the same one #}
+{% set repo = 'repo' ~ (backup_repository_hosts.index(inventory_hostname) + 1) %}
 [global]
-repo1-path={{ backup_repository_dir }}
-repo1-cipher-type=aes-256-cbc
-repo1-cipher-pass={{ backup_encryption_passphrase }}
-repo1-retention-full={{ backup_retention_full }}
+{{ repo }}-path={{ backup_repository_dir }}
+{{ repo }}-cipher-type=aes-256-cbc
+{{ repo }}-cipher-pass={{ backup_encryption_passphrase }}
+{{ repo }}-retention-full={{ backup_retention_full }}
 start-fast=y
 compress-type=zst
 log-level-console=info
