@@ -25,10 +25,31 @@ Không cần có sẵn gì ngoài Windows 11. Có hai mức, làm mức 1 trư�
 | Ổ đĩa trống | khoảng 20 GB | khoảng 80 GB |
 | CPU | bật ảo hoá trong BIOS (Intel VT-x hoặc AMD-V) | như mức 1 |
 
-Kiểm tra ảo hoá: Task Manager → Performance → CPU, dòng *Virtualization* phải là *Enabled*.
+Kiểm tra trước khi cài: mở **PowerShell**, dán cả khối. Nó chỉ đọc thông tin, không đổi gì trên máy.
 
-Đã chạy trên: Windows 11, i3-1125G4, 16 GB RAM. Ngày 28/12/2026 đã làm lại bài 3 đến 6 từ đầu, với Ubuntu, bản
-clone, vault và 6 VM đều mới. Chưa làm lại: bài 1 và 2 (cài phần mềm trên một máy Windows trắng thật).
+```powershell
+$c = Get-CimInstance Win32_ComputerSystem
+[pscustomobject]@{
+  Windows  = (Get-CimInstance Win32_OperatingSystem).Caption
+  RamGB    = [math]::Round($c.TotalPhysicalMemory / 1GB)
+  AoHoa    = $c.HypervisorPresent -or (Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled
+  Winget   = [bool](Get-Command winget -ErrorAction SilentlyContinue)
+  OTrongGB = (Get-PSDrive -PSProvider FileSystem | Where-Object Used | ForEach-Object { "$($_.Name): $([math]::Floor($_.Free / 1GB))" }) -join ', '
+} | Format-List
+```
+
+- `AoHoa` là `False`: khởi động lại, vào BIOS (thường là F2 hoặc Del), bật *Intel VT-x* hoặc *AMD SVM*.
+- `Winget` là `False`: mở Microsoft Store, cập nhật **App Installer**.
+
+## Phần nào đã chạy thử từ đầu
+
+| Bài | Trạng thái |
+|---|---|
+| 1, 2 | Các phần mềm đã cài và chạy trên máy này. **Chưa** cài lại trên Windows trắng thật. Link tải, tên gói và checksum ISO kiểm tra ngày 29/12/2026 |
+| 3 đến 6 | Đã làm lại từ đầu ngày 28/12/2026 với Ubuntu, bản clone, vault và 6 VM đều mới. Kho backup thứ hai và cách deploy mới được thêm sau lần đó: đã chạy trên 6 VM cũ, và trên máy trắng dạng container trong CI |
+| 7 | Đã nhận tin báo lỗi và hết lỗi thật trên Telegram |
+
+Máy đã dùng: Windows 11, i3-1125G4, 16 GB RAM.
 
 ## Gõ lệnh ở đâu
 

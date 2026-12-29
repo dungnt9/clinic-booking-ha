@@ -59,7 +59,7 @@ sau lần thành công đầu tiên ([post-mortem](../postmortems/2026-12-27-dea
 ## 5. Cập nhật inventory
 
 Trong `inventories/lab/hosts.yml`, chuyển db2 sang `database_primary`, db1 sang
-`database_replica`, rồi commit. Nếu quên, role `postgresql` sẽ dừng lại và báo lỗi thay
+`database_replica`, rồi commit (lần đầu dùng Git thì khai báo `git config --global user.name` và `user.email` trước). Nếu quên, role `postgresql` sẽ dừng lại và báo lỗi thay
 vì ghi đè dữ liệu.
 
 ## 6. Đưa db1 trở lại làm replica
