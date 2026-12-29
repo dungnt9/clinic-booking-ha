@@ -46,7 +46,7 @@ $c = Get-CimInstance Win32_ComputerSystem
 | Bài | Trạng thái |
 |---|---|
 | 1, 2 | Các phần mềm đã cài và chạy trên máy này. **Chưa** cài lại trên Windows trắng thật. Link tải, tên gói và checksum ISO kiểm tra ngày 29/12/2026 |
-| 3 đến 6 | Đã làm lại từ đầu ngày 28/12/2026 với Ubuntu, bản clone, vault và 6 VM đều mới. Kho backup thứ hai và cách deploy mới được thêm sau lần đó: đã chạy trên 6 VM cũ, và trên máy trắng dạng container trong CI |
+| 3 đến 6 | Đã làm lại từ đầu ngày 28 và 29/12/2026 với Ubuntu, bản clone, vault và 6 VM đều mới: [kết quả](../ACCEPTANCE_RESULTS.md). Lần 29/12 dùng lại VM mẫu đã có |
 | 7 | Đã nhận tin báo lỗi và hết lỗi thật trên Telegram |
 
 Máy đã dùng: Windows 11, i3-1125G4, 16 GB RAM.

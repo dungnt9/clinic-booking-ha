@@ -62,6 +62,8 @@ ansible backup -f 1 -b -m command -a "systemctl start pgbackrest-backup@full"
 ansible backup -b --become-user pgbackrest -m command -a "pgbackrest --stanza=clinicup info"   # phải thấy: status: ok
 ```
 
+Cảnh báo tự hết sau vài phút, vì tuổi của backup chỉ được đo 5 phút một lần.
+
 ## 5. Vào từng máy
 
 Trong Ubuntu, dùng tên đã đặt ở [bài 3](03-wsl.md):

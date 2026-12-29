@@ -61,3 +61,13 @@ Deploy đo với 5 yêu cầu mỗi giây, lúc lb2 đang tắt.
 | H2, H3 | TESTED: bản hỏng dừng ở app1, app2 giữ bản cũ; quay lại mất 29 giây; 0/745 yêu cầu lỗi cho cả chuỗi | [Runbook deploy](runbooks/deploy-and-roll-back.md) |
 
 CI làm lại H1 đến H3 trên container ở mỗi lần push, với cả hai load balancer.
+
+## Dựng lại từ đầu lần hai (29/12/2026)
+
+Ubuntu, bản clone, vault và 6 VM đều mới, sau khi đã có kho backup thứ hai và cách deploy mới. VM mẫu dùng lại.
+
+| ID | Kết quả |
+|---|---|
+| A1, A2 | 12 phút 42 giây, `failed=0`; lần hai `changed=0`, 261 giây |
+| D1 | Bản full đầu tiên thành công ở cả hai kho, đều mã hoá |
+| Dùng thử | Trang web trả 200, đặt một lịch được 201, `ssh lb1` vào được |
