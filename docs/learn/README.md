@@ -3,10 +3,13 @@
 Mỗi bài một chủ đề, đọc 10 đến 15 phút, cùng một khung: là gì → nguyên lý → trong dự án → cách kiểm tra →
 troubleshooting → câu hỏi phỏng vấn → tự luyện.
 
+Lệnh ghi "trên lb1" nghĩa là vào máy đó trước: [cách vào từng máy](../setup/06-lab-vms.md#5-vào-từng-máy).
+
 ## 1. Hiểu bài toán
 
-1. [README của repo](../../README.md): hệ thống làm gì, sơ đồ.
-2. [Kiến trúc](../ARCHITECTURE.md): máy nào, cổng nào.
+1. [Từ cần biết trước](00-terms.md): VM, SSH, VIP, WAL...
+2. [README của repo](../../README.md): hệ thống làm gì, sơ đồ.
+3. [Kiến trúc](../ARCHITECTURE.md): máy nào, cổng nào.
 
 ## 2. Học từng phần
 

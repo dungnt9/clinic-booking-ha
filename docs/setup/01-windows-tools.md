@@ -10,6 +10,8 @@ winget install -e --id Git.Git
 winget install -e --id Docker.DockerDesktop
 ```
 
+Windows hỏi *Do you want to allow this app to make changes* thì chọn **Yes**.
+
 Mở Docker Desktop một lần, chờ đến khi báo *Engine running*. Mở PowerShell mới rồi kiểm tra:
 
 ```powershell

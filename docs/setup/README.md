@@ -30,6 +30,16 @@ Kiểm tra ảo hoá: Task Manager → Performance → CPU, dòng *Virtualizatio
 Đã chạy trên: Windows 11, i3-1125G4, 16 GB RAM. Ngày 28/12/2026 đã làm lại bài 3 đến 6 từ đầu, với Ubuntu, bản
 clone, vault và 6 VM đều mới. Chưa làm lại: bài 1 và 2 (cài phần mềm trên một máy Windows trắng thật).
 
+## Gõ lệnh ở đâu
+
+Có ba cửa sổ dòng lệnh, mở từ menu Start. Mỗi bước đều ghi rõ dùng cửa sổ nào; gõ nhầm chỗ là lỗi hay gặp nhất.
+
+| Cửa sổ | Nhận ra bằng dấu nhắc | Ổ `C:\Projects` viết là |
+|---|---|---|
+| PowerShell | `PS C:\>` | `C:\Projects` |
+| Git Bash | có chữ `MINGW64` | `/c/Projects` |
+| Ubuntu | `ten@may:~$` | `/mnt/c/Projects` |
+
 ## Công cụ
 
 | Công cụ | Phiên bản | Dùng để làm gì |

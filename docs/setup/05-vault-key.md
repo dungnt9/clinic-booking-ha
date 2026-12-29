@@ -13,6 +13,8 @@ source ~/.venvs/clinicup/bin/activate
 bash scripts/workstation/create-vault.sh
 ```
 
+`git status` sẽ báo `vault.yml` đã đổi. Đúng như vậy: đó là vault của bạn, đừng khôi phục lại bản cũ.
+
 ## Xem và sửa
 
 ```bash

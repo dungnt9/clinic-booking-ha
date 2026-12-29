@@ -43,4 +43,27 @@ ls -ld /mnt/c/Projects/clinic-booking-ha
 ssh-keygen -t ed25519 -f ~/.ssh/clinicup -C clinicup
 ```
 
+Đặt tên ngắn cho 6 máy, để sau này chỉ cần gõ `ssh lb1`:
+
+```bash
+cat >> ~/.ssh/config <<'END'
+Host lb1
+  HostName 192.168.77.11
+Host lb2
+  HostName 192.168.77.12
+Host app1
+  HostName 192.168.77.21
+Host app2
+  HostName 192.168.77.22
+Host db1
+  HostName 192.168.77.31
+Host db2
+  HostName 192.168.77.32
+Host lb1 lb2 app1 app2 db1 db2 192.168.77.*
+  User ops
+  IdentityFile ~/.ssh/clinicup
+END
+chmod 600 ~/.ssh/config
+```
+
 Không chép `~/.ssh/clinicup` (private key) vào repo hoặc gửi cho ai.

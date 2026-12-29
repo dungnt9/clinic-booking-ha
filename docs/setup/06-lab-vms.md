@@ -1,6 +1,7 @@
 # Tạo, bật và tắt 6 VM
 
-Các script dùng ổ `D:`. Máy chỉ có ổ `C:` thì xem mục cuối.
+Các script dùng ổ `D:`. Máy chỉ có ổ `C:` thì xem mục cuối. Mọi lệnh chạy ở thư mục gốc repo: `cd C:\Projects\clinic-booking-ha`
+trong PowerShell, `cd /mnt/c/Projects/clinic-booking-ha` trong Ubuntu.
 
 ## 1. Tải ISO Ubuntu Server
 
@@ -61,7 +62,19 @@ ansible backup -f 1 -b -m command -a "systemctl start pgbackrest-backup@full"
 ansible backup -b --become-user pgbackrest -m command -a "pgbackrest --stanza=clinicup info"   # phải thấy: status: ok
 ```
 
-## 5. Mở thử
+## 5. Vào từng máy
+
+Trong Ubuntu, dùng tên đã đặt ở [bài 3](03-wsl.md):
+
+```bash
+ssh lb1                                  # dấu nhắc đổi thành ops@lb1
+systemctl status haproxy --no-pager      # lệnh này chạy trên lb1
+exit                                     # quay về Ubuntu
+```
+
+`sudo` trên các VM không hỏi mật khẩu.
+
+## 6. Mở thử
 
 | Trang | Địa chỉ | Đăng nhập |
 |---|---|---|
@@ -70,7 +83,7 @@ ansible backup -b --become-user pgbackrest -m command -a "pgbackrest --stanza=cl
 | Prometheus | <http://192.168.77.12:9090> | Không cần |
 | Alertmanager | <http://192.168.77.12:9093> | Không cần |
 
-## 6. Tắt
+## 7. Tắt
 
 ```bash
 ansible all -b -m community.general.shutdown
